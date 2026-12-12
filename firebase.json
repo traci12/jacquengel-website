@@ -1,0 +1,20 @@
+{
+  "hosting": {
+    "site": "jacquengel-website",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "build_site.py",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "headers": [
+      {
+        "source": "**/*.@(jpg|png|webp|svg)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      }
+    ]
+  }
+}
