@@ -1,0 +1,318 @@
+"""Generates the JacqueNgel static pages (shared header/footer, menu from data)."""
+import sys, html, pathlib
+OUT = pathlib.Path(sys.argv[1])
+
+ADDRESS = "Rodriguez St., Centro 6, Claveria, Cagayan"
+FB_URL = "https://www.facebook.com/jacquengel"
+FB_TEXT = "facebook.com/jacquengel"
+
+FB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg>'
+PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
+CUP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9zM3 20h16v2H3v-2zM8 2c1 1 1 2 0 3s-1 2 0 3H6.5c-1-1-1-2 0-3s1-2 0-3H8zm4 0c1 1 1 2 0 3s-1 2 0 3h-1.5c-1-1-1-2 0-3s1-2 0-3H12z"/></svg>'
+
+PAGES = [("index.html", "Home"), ("menu.html", "Menu"), ("about.html", "About"), ("contact.html", "Contact")]
+
+
+def page(filename, title, desc, body):
+    nav = "\n".join(
+        f'        <a href="{f}"{" aria-current=\"page\"" if f == filename else ""}>{n}</a>' for f, n in PAGES)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="">
+        <span>JACQUENGEL</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+{nav}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+{body}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <a href="{FB_URL}" target="_blank" rel="noopener">{FB_SVG}{FB_TEXT}</a>
+      <span class="dot">&middot;</span>
+      <span>&copy; <span data-year>2026</span> JacqueNgel. All rights reserved.</span>
+      <span class="dot">&middot;</span>
+      <a href="contact.html">{PIN_SVG}{ADDRESS}</a>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>
+"""
+
+
+# ---------------- Menu data (from "JacqueNgel full menu" board) ----------------
+# item: (name, description, photo or None, [(size, price), ...])
+O16 = "16 oz"
+MENU_LEFT = [
+    ("classic", "Classic", [
+        ("Iced Café Latte", "Smooth coffee over chilled milk and ice — simple, refreshing, and balanced.", "iced-cafe-latte", [(O16, 70)]),
+        ("Iced Vanilla Latte", "Fragrant vanilla syrup blended with coffee and milk for a light, mellow flavor.", "iced-vanilla-latte", [(O16, 80)]),
+        ("Iced Caramel Latte", "Sweet caramel mixed with coffee and creamy milk for a comforting treat.", "iced-caramel-latte", [(O16, 80)]),
+        ("Iced Hazelnut Latte", "Nutty aroma and rich coffee combined for a smooth, toasty finish.", "iced-hazelnut-latte", [(O16, 80)]),
+        ("Iced Mocha Latte", "Coffee with chocolate and milk — a cool, chocolatey delight.", "iced-mocha-latte", [(O16, 80)]),
+        ("Iced Butterscotch Latte", "Butterscotch syrup with coffee and milk — caramelized and cozy.", "iced-butterscotch-latte", [(O16, 80)]),
+    ]),
+    ("milk-tea-latte", "Milk Tea Latte", [
+        ("Matcha Latte", "Earthy Japanese matcha whisked with fresh milk — rich, creamy, and calming in every sip.", "matcha-latte", [(O16, 70)]),
+        ("Thai Latte", "Authentic Thai black tea brewed to perfection, sweetened and blended with creamy milk for that signature orange glow.", "thai-latte", [(O16, 70)]),
+        ("Strawberry Matcha Latte", "Layers of sweet strawberry puree, fresh milk, and earthy matcha — a beautiful mix of fruit and tea in one cup.", "strawberry-matcha-latte", [(O16, 80)]),
+        ("Mango Thai Latte", "A tropical twist on Thai tea — smooth caramel tea flavor meets sweet, sunny mango for a refreshing fusion.", "mango-thai-latte", [(O16, 80)]),
+    ]),
+    ("fruit-milk", "Fruit Milk", [
+        ("Strawberry Milk", "Sweet and refreshing — made with fresh strawberry puree blended in creamy milk.", "strawberry-milk", [(O16, 70)]),
+        ("Blueberry Milk", "Smooth and slightly tangy — rich blueberry flavor swirled in chilled milk for a cool, fruity treat.", "blueberry-milk", [(O16, 70)]),
+        ("Mango Milk", "Tropical goodness in a glass — ripe mango blended with milk for a creamy, sunshine-sweet drink.", "mango-milk", [(O16, 70)]),
+    ]),
+    ("iced-tea", "Iced Tea", [
+        ("Classic Black Tea", "Black tea leaves, brewed and sweetened.", None, [(O16, 50)]),
+        ("Classic Thai Tea", "Thai tea leaves, brewed strong and sweetened.", None, [(O16, 50)]),
+        ("Classic Green Tea", "Green tea leaves, brewed light and sweetened.", None, [(O16, 50)]),
+        ("Calamansi Iced Tea", "Black tea with fresh calamansi, sweetened.", None, [(O16, 55)]),
+        ("Honey Calamansi Iced Tea", "Black tea with fresh calamansi and honey.", None, [(O16, 60)]),
+    ]),
+]
+SML = lambda s, m, l: [("Small", s), ("Medium", m), ("Large", l)]
+SODA = [("8 oz", 40), (O16, 70)]
+MENU_RIGHT = [
+    ("fruit-soda", "Fruit Soda", [
+        ("Strawberry Soda", "Fizzy soda swirled with sweet strawberry jam.", None, SODA),
+        ("Blueberry Soda", "Fizzy soda swirled with tangy blueberry jam.", None, SODA),
+        ("Mango Soda", "Fizzy soda swirled with tropical mango jam.", None, SODA),
+    ]),
+    ("main-dish", "Main Dish", [
+        ("Fried Chicken with Rice", "Crispy fried chicken with a cup of plain rice and ketchup or mustard sauce.", "fried-chicken-rice", [("", 100)]),
+        ("Fried Chicken & Salad", "Crispy fried chicken with a fresh fruit and veggie salad and ketchup or mustard sauce.", "fried-chicken-salad", [("", 150)]),
+        ("Fried Porkchop with Rice", "Crispy fried porkchop with a cup of plain rice and ketchup or mustard sauce.", "fried-porkchop-rice", [("", 100)]),
+        ("Fried Porkchop & Salad", "Crispy fried porkchop with a fresh fruit and veggie salad and ketchup or mustard sauce.", "fried-porkchop-salad", [("", 150)]),
+    ]),
+    ("nachos", "Nachos", [
+        ("Overload", "Crunchy nachos with savory pork, cucumber and tomatoes, plus garlic or cheese sauce.", "nachos-overload", SML(75, 100, 120)),
+    ]),
+    ("french-fries", "French Fries", [
+        ("Regular", "Crispy golden fries in your choice of cheese, sour cream or barbeque flavor.", "fries-regular", SML(30, 50, 75)),
+        ("Overload", "Golden fries with savory pork, cucumber and tomatoes, plus garlic or cheese sauce.", "fries-overload", SML(75, 100, 120)),
+    ]),
+    ("cookies", "Cookies", [
+        ("Chocolate Cookies", "A classic cookie loaded with chocolate chips in every bite.", "chocolate-cookies", [("", 35)]),
+        ("Rolled Oat Cookies", "Hearty rolled oats with walnuts and chocolate chips, chewy, nutty and sweet.", "rolled-oat-cookies", [("", 40)]),
+    ]),
+    ("cupcakes", "Cupcakes", [
+        ("Banana Carrot Cupcake", "Soft banana carrot cupcake topped with chocolate chips and walnuts.", "banana-carrot-cupcake", [("", 40)]),
+    ]),
+    ("per-serving", "Per Serving", [
+        ("Bread Pudding", "Soft, rich bread pudding topped with glazed fruits and walnuts.", "bread-pudding", [("", 60)]),
+        ("Lasagna", "Layers of pasta with savory meat, mushrooms and carrots in a hearty sauce.", "lasagna", [("", 150)]),
+    ]),
+]
+
+# Featured Menu tiles = the menu's section headers. (id, name, image, is_illustration)
+FEATURED = [
+    ("classic", "Classic", "menu/iced-caramel-latte.jpg", False),
+    ("milk-tea-latte", "Milk Tea Latte", "menu/thai-latte.jpg", False),
+    ("fruit-milk", "Fruit Milk", "menu/strawberry-milk.jpg", False),
+    ("iced-tea", "Iced Tea", "cup-iced.png", True),
+    ("fruit-soda", "Fruit Soda", "cup-iced.png", True),
+    ("main-dish", "Main Dish", "menu/fried-chicken-rice.jpg", False),
+    ("nachos", "Nachos", "menu/nachos-overload.jpg", False),
+    ("french-fries", "French Fries", "menu/fries-regular.jpg", False),
+    ("cookies", "Cookies", "menu/chocolate-cookies.jpg", False),
+    ("cupcakes", "Cupcakes", "menu/banana-carrot-cupcake.jpg", False),
+    ("per-serving", "Per Serving", "menu/lasagna.jpg", False),
+]
+
+e = html.escape
+
+
+def render_item(name, desc, photo, prices):
+    if photo:
+        img = f'<div class="item__img"><img src="assets/menu/{photo}.jpg" alt="{e(name)}" loading="lazy"></div>'
+    else:
+        img = '<div class="item__img item__img--none"><img src="assets/cup-iced.png" alt="" loading="lazy"></div>'
+    rows = "".join(f'<span class="size">{e(s)}</span><span class="price">&#8369;{p}</span>' for s, p in prices)
+    return f"""            <li class="item">
+              {img}
+              <div><h3>{e(name)}</h3><p>{e(desc)}</p></div>
+              <div class="prices">{rows}</div>
+            </li>"""
+
+
+def render_col(sections):
+    out = []
+    for sid, title, items in sections:
+        lis = "\n".join(render_item(*it) for it in items)
+        out.append(f"""        <section class="menu-section" id="{sid}">
+          <h2 class="script-title">{e(title)}</h2>
+          <ul class="menu-list">
+{lis}
+          </ul>
+        </section>""")
+    return "\n".join(out)
+
+
+# ---------------- Pages ----------------
+featured_tiles = "\n".join(
+    f"""          <li class="cat"><a href="menu.html#{sid}">
+            <span class="cat__img{' cat__img--illus' if illus else ''}"><img src="assets/{img}" alt="" loading="lazy"></span>
+            <span class="cat__name">{e(name)}</span>
+          </a></li>""" for sid, name, img, illus in FEATURED)
+
+home = f"""    <section class="hero">
+      <div class="wrap" style="position:relative">
+        <img class="hero__cup hero__cup--hot" src="assets/cup-hot.png" alt="">
+        <img class="hero__cup hero__cup--iced" src="assets/cup-iced.png" alt="">
+        <img class="hero__logo" src="assets/logo.png" alt="JacqueNgel logo">
+        <h1>Welcome to JacqueNgel</h1>
+        <p>Handcrafted coffee, milk tea lattes, fruit drinks and comfort food &mdash; made fresh in Claveria, Cagayan.</p>
+        <div class="hero__actions">
+          <a class="btn" href="menu.html">View Our Menu</a>
+          <a class="btn btn--ghost" href="contact.html">Visit Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured" aria-labelledby="featured-title">
+      <div class="wrap">
+        <div class="featured__head">
+          <h2 id="featured-title">Featured Menu</h2>
+          <a href="menu.html">View All</a>
+        </div>
+        <div class="carousel">
+          <button class="carousel__btn carousel__btn--prev" aria-label="Previous">&#8249;</button>
+          <ul class="carousel__track">
+{featured_tiles}
+          </ul>
+          <button class="carousel__btn carousel__btn--next" aria-label="Next">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights">
+      <div class="wrap highlights__grid">
+        <div class="card">
+          <h3>Coffee &amp; Lattes</h3>
+          <p>Iced café lattes in vanilla, caramel, hazelnut, mocha and butterscotch &mdash; smooth, cold and balanced.</p>
+        </div>
+        <div class="card">
+          <h3>Tea &amp; Fruit Drinks</h3>
+          <p>Matcha and Thai lattes, fruit milks, fruit sodas and classic iced teas for every kind of craving.</p>
+        </div>
+        <div class="card">
+          <h3>Food &amp; Treats</h3>
+          <p>Fried chicken and porkchop meals, nachos, fries, lasagna, cookies, cupcakes and bread pudding.</p>
+        </div>
+      </div>
+    </section>"""
+
+menu = f"""    <section class="page-hero">
+      <div class="wrap">
+        <h1 class="script-title">Our Menu</h1>
+        <p>Drinks, meals and sweet treats &mdash; all prices in Philippine pesos.</p>
+      </div>
+    </section>
+
+    <div class="wrap menu-grid">
+      <img class="stain" src="assets/stains.png" alt="" style="left:28%;top:55%">
+      <div class="menu-col">
+{render_col(MENU_LEFT)}
+      </div>
+      <div class="menu-col">
+{render_col(MENU_RIGHT)}
+      </div>
+      <img class="stain" src="assets/stains.png" alt="" style="right:-6%;top:6%">
+    </div>"""
+
+about = """    <section class="page-hero">
+      <div class="wrap">
+        <h1 class="script-title">About Us</h1>
+      </div>
+    </section>
+
+    <div class="wrap about">
+      <div class="about__text">
+        <p><strong>JacqueNgel</strong> is a neighborhood café on Rodriguez St. in Centro 6, Claveria, Cagayan &mdash; a cozy spot to slow down over a cold latte or share a hearty meal with friends and family.</p>
+        <p>Our drinks are made to order: iced coffee lattes, matcha and Thai milk tea, creamy fruit milks, fizzy fruit sodas and classic brewed iced teas. When you're hungry, we've got crispy fried chicken and porkchop meals, loaded nachos and fries, lasagna, and homemade-style cookies, cupcakes and bread pudding.</p>
+        <p>Whether you're grabbing a quick drink or staying a while, we'd love to have you. Come say hi!</p>
+        <p><a class="btn" href="menu.html">See the Menu</a></p>
+      </div>
+      <div class="about__photos" aria-hidden="true">
+        <img src="assets/menu/iced-caramel-latte.jpg" alt="">
+        <img src="assets/menu/matcha-latte.jpg" alt="">
+        <img src="assets/menu/strawberry-milk.jpg" alt="">
+        <img src="assets/menu/fried-chicken-salad.jpg" alt="">
+        <img src="assets/menu/lasagna.jpg" alt="">
+        <img src="assets/menu/chocolate-cookies.jpg" alt="">
+      </div>
+    </div>"""
+
+map_q = "Claveria%2C+Cagayan%2C+Philippines"  # street not found by Google; replace with exact pin later
+contact = f"""    <section class="page-hero">
+      <div class="wrap">
+        <h1 class="script-title">Visit Us</h1>
+        <p>Drop by for a drink or a meal, or message us on Facebook.</p>
+      </div>
+    </section>
+
+    <div class="wrap contact">
+      <div class="contact__info">
+        <div class="card">
+          <span class="icon">{PIN_SVG}</span>
+          <div>
+            <h2>Location</h2>
+            <p>{ADDRESS}</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query={map_q}" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="icon">{FB_SVG}</span>
+          <div>
+            <h2>Facebook</h2>
+            <p>Follow us for news and new drinks, or send us a message.</p>
+            <a href="{FB_URL}" target="_blank" rel="noopener">{FB_TEXT}</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="icon">{CUP_SVG}</span>
+          <div>
+            <h2>Hungry already?</h2>
+            <p>Browse drinks, meals and treats before you come.</p>
+            <a href="menu.html">View our menu</a>
+          </div>
+        </div>
+      </div>
+      <div class="map">
+        <iframe title="Map to JacqueNgel" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q={map_q}&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </div>"""
+
+files = {
+    "index.html": ("JacqueNgel — Café in Claveria, Cagayan", "JacqueNgel café: coffee, milk tea, fruit drinks and comfort food in Claveria, Cagayan.", home),
+    "menu.html": ("Menu — JacqueNgel", "The JacqueNgel menu: coffee lattes, milk tea, fruit milk, iced tea, fruit soda, meals and treats.", menu),
+    "about.html": ("About — JacqueNgel", "About JacqueNgel, a café in Claveria, Cagayan.", about),
+    "contact.html": ("Contact — JacqueNgel", "Find JacqueNgel at Rodriguez St., Centro 6, Claveria, Cagayan.", contact),
+}
+for fn, (t, d, b) in files.items():
+    (OUT / fn).write_text(page(fn, t, d, b), encoding="utf-8")
+    print("wrote", fn)

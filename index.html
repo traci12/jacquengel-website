@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JacqueNgel — Café in Claveria, Cagayan</title>
+  <meta name="description" content="JacqueNgel café: coffee, milk tea, fruit drinks and comfort food in Claveria, Cagayan.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="">
+        <span>JACQUENGEL</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap" style="position:relative">
+        <img class="hero__cup hero__cup--hot" src="assets/cup-hot.png" alt="">
+        <img class="hero__cup hero__cup--iced" src="assets/cup-iced.png" alt="">
+        <img class="hero__logo" src="assets/logo.png" alt="JacqueNgel logo">
+        <h1>Welcome to JacqueNgel</h1>
+        <p>Handcrafted coffee, milk tea lattes, fruit drinks and comfort food &mdash; made fresh in Claveria, Cagayan.</p>
+        <div class="hero__actions">
+          <a class="btn" href="menu.html">View Our Menu</a>
+          <a class="btn btn--ghost" href="contact.html">Visit Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured" aria-labelledby="featured-title">
+      <div class="wrap">
+        <div class="featured__head">
+          <h2 id="featured-title">Featured Menu</h2>
+          <a href="menu.html">View All</a>
+        </div>
+        <div class="carousel">
+          <button class="carousel__btn carousel__btn--prev" aria-label="Previous">&#8249;</button>
+          <ul class="carousel__track">
+          <li class="cat"><a href="menu.html#classic">
+            <span class="cat__img"><img src="assets/menu/iced-caramel-latte.jpg" alt="" loading="lazy"></span>
+            <span class="cat__name">Classic</span>
+          </a></li>
+          <li class="cat"><a href="menu.html#milk-tea-latte">
+            <span class="cat__img"><img src="assets/menu/thai-latte.jpg" alt="" loading="lazy"></span>
+            <span class="cat__name">Milk Tea Latte</span>
+          </a></li>
+          <li class="cat"><a href="menu.html#fruit-milk">
+            <span class="cat__img"><img src="assets/menu/strawberry-milk.jpg" alt="" loading="lazy"></span>
+            <span class="cat__name">Fruit Milk</span>
+          </a></li>
+          <li class="cat"><a href="menu.html#iced-tea">
+            <span class="cat__img cat__img--illus"><img src="assets/cup-iced.png" alt="" loading="lazy"></span>
+            <span class="cat__name">Iced Tea</span>
+          </a></li>
+          <li class="cat"><a href="menu.html#fruit-soda">
+            <span class="cat__img cat__img--illus"><img src="assets/cup-iced.png" alt="" loading="lazy"></span>
+            <span class="cat__name">Fruit Soda</span>
+          </a></li>
+          <li class="cat"><a href="menu.html#main-dish">
+            <span class="cat__img"><img src="assets/menu/fried-chicken-rice.jpg" alt="" loading="lazy"></span>
+            <span class="cat__name">Main Dish</span>
+          </a></li>
+          <li class="cat"><a href="menu.html#nachos">
+            <span class="cat__img"><img src="assets/menu/nachos-overload.jpg" alt="" loading="lazy"></span>
+            <span class="cat__name">Nachos</span>
+          </a></li>
+          <li class="cat"><a href="menu.html#french-fries">
+            <span class="cat__img"><img src="assets/menu/fries-regular.jpg" alt="" loading="lazy"></span>
+            <span class="cat__name">French Fries</span>
+          </a></li>
+          <li class="cat"><a href="menu.html#cookies">
+            <span class="cat__img"><img src="assets/menu/chocolate-cookies.jpg" alt="" loading="lazy"></span>
+            <span class="cat__name">Cookies</span>
+          </a></li>
+          <li class="cat"><a href="menu.html#cupcakes">
+            <span class="cat__img"><img src="assets/menu/banana-carrot-cupcake.jpg" alt="" loading="lazy"></span>
+            <span class="cat__name">Cupcakes</span>
+          </a></li>
+          <li class="cat"><a href="menu.html#per-serving">
+            <span class="cat__img"><img src="assets/menu/lasagna.jpg" alt="" loading="lazy"></span>
+            <span class="cat__name">Per Serving</span>
+          </a></li>
+          </ul>
+          <button class="carousel__btn carousel__btn--next" aria-label="Next">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights">
+      <div class="wrap highlights__grid">
+        <div class="card">
+          <h3>Coffee &amp; Lattes</h3>
+          <p>Iced café lattes in vanilla, caramel, hazelnut, mocha and butterscotch &mdash; smooth, cold and balanced.</p>
+        </div>
+        <div class="card">
+          <h3>Tea &amp; Fruit Drinks</h3>
+          <p>Matcha and Thai lattes, fruit milks, fruit sodas and classic iced teas for every kind of craving.</p>
+        </div>
+        <div class="card">
+          <h3>Food &amp; Treats</h3>
+          <p>Fried chicken and porkchop meals, nachos, fries, lasagna, cookies, cupcakes and bread pudding.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <a href="https://www.facebook.com/jacquengel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg>facebook.com/jacquengel</a>
+      <span class="dot">&middot;</span>
+      <span>&copy; <span data-year>2026</span> JacqueNgel. All rights reserved.</span>
+      <span class="dot">&middot;</span>
+      <a href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Rodriguez St., Centro 6, Claveria, Cagayan</a>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>
