@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "jacquengel-website",
+    "site": "jacquengel",
     "public": ".",
     "ignore": [
       "firebase.json",
