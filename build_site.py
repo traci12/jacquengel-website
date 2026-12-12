@@ -266,7 +266,8 @@ about = """    <section class="page-hero">
       </div>
     </div>"""
 
-map_q = "Claveria%2C+Cagayan%2C+Philippines"  # street not found by Google; replace with exact pin later
+PIN = "18.6108531,121.0857476"  # JacqueNgel pin on Google Maps
+PLACE_CID = "17739842546133205343"  # Google Maps place id (cid) for JacqueNgel
 contact = f"""    <section class="page-hero">
       <div class="wrap">
         <h1 class="script-title">Visit Us</h1>
@@ -281,7 +282,7 @@ contact = f"""    <section class="page-hero">
           <div>
             <h2>Location</h2>
             <p>{ADDRESS}</p>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query={map_q}" target="_blank" rel="noopener">Get directions</a>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination={PIN}" target="_blank" rel="noopener">Get directions</a> &middot; <a href="https://maps.google.com/?cid={PLACE_CID}" target="_blank" rel="noopener">View on Google Maps</a>
           </div>
         </div>
         <div class="card">
@@ -303,7 +304,7 @@ contact = f"""    <section class="page-hero">
       </div>
       <div class="map">
         <iframe title="Map to JacqueNgel" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q={map_q}&amp;z=16&amp;output=embed"></iframe>
+          src="https://maps.google.com/maps?q={PIN}&amp;z=17&amp;output=embed"></iframe>
       </div>
     </div>"""
 
