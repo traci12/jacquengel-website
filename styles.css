@@ -256,3 +256,9 @@ a { color: inherit; }
   .item__img { width: 56px; height: 56px; }
   .site-footer .dot { display: none; }
 }
+
+/* ---------- Menu page: PDF downloads ---------- */
+.downloads { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 1.4rem; }
+.downloads .btn { display: inline-flex; align-items: center; gap: .55rem; flex-wrap: wrap; justify-content: center; }
+.downloads svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
+.downloads small { font-weight: 400; font-size: .8rem; opacity: .8; }

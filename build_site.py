@@ -8,6 +8,7 @@ FB_TEXT = "facebook.com/jacquengel"
 
 FB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg>'
 PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
+DL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM4 18h16v2H4v-2z"/></svg>'
 CUP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9zM3 20h16v2H3v-2zM8 2c1 1 1 2 0 3s-1 2 0 3H6.5c-1-1-1-2 0-3s1-2 0-3H8zm4 0c1 1 1 2 0 3s-1 2 0 3h-1.5c-1-1-1-2 0-3s1-2 0-3H12z"/></svg>'
 
 PAGES = [("index.html", "Home"), ("menu.html", "Menu"), ("about.html", "About"), ("contact.html", "Contact")]
@@ -229,6 +230,10 @@ menu = f"""    <section class="page-hero">
       <div class="wrap">
         <h1 class="script-title">Our Menu</h1>
         <p>Drinks, meals and sweet treats &mdash; all prices in Philippine pesos.</p>
+        <div class="downloads">
+          <a class="btn" href="assets/downloads/jacquengel-full-menu.pdf" download>{DL_SVG}Download Full Menu <small>PDF &middot; 1 page &middot; 1.5 MB</small></a>
+          <a class="btn btn--ghost" href="assets/downloads/jacquengel-menu-book.pdf" download>{DL_SVG}Download Menu Book <small>PDF &middot; 4 pages &middot; 3.5 MB</small></a>
+        </div>
       </div>
     </section>
 
