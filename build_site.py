@@ -265,23 +265,6 @@ home = f"""    <section class="scene" data-scene>
         </ul>
         <div class="wrap"><div class="gallery__bar"><span data-bar></span></div></div>
       </div>
-    </section>
-
-    <section class="highlights">
-      <div class="wrap highlights__grid">
-        <div class="card">
-          <h3>Coffee &amp; Lattes</h3>
-          <p>Iced café lattes in vanilla, caramel, hazelnut, mocha and butterscotch &mdash; smooth, cold and balanced.</p>
-        </div>
-        <div class="card">
-          <h3>Tea &amp; Fruit Drinks</h3>
-          <p>Matcha and Thai lattes, fruit milks, fruit sodas and classic iced teas for every kind of craving.</p>
-        </div>
-        <div class="card">
-          <h3>Food &amp; Treats</h3>
-          <p>Fried chicken and porkchop meals, nachos, fries, lasagna, cookies, cupcakes and bread pudding.</p>
-        </div>
-      </div>
     </section>"""
 
 menu = f"""    <section class="page-hero">
