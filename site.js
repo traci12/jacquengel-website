@@ -222,3 +222,26 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
     setTimeout(() => { btn.classList.remove('is-done'); label.textContent = 'Copy address'; }, 2500);
   });
 });
+
+
+// Get directions: start the route from the visitor's current location.
+document.querySelectorAll('[data-directions]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    if (!navigator.geolocation) return; // Google Maps will ask for a starting point
+    e.preventDefault();
+    const base = link.href;
+    const label = link.textContent;
+    // Open the tab right away so pop-up blockers allow it, then point it at the route.
+    const tab = window.open('', '_blank');
+    link.textContent = 'Finding you…';
+    const go = (url) => {
+      link.textContent = label;
+      if (tab && !tab.closed) tab.location.href = url; else window.location.href = url;
+    };
+    navigator.geolocation.getCurrentPosition(
+      (pos) => go(`${base}&origin=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`),
+      () => go(base), // location refused or unavailable: Google uses "Your location" or asks
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 },
+    );
+  });
+});

@@ -355,7 +355,7 @@ contact = f"""    <section class="sec sec--contact" id="contact">
           </div>
           <p class="visit__addr">{PIN_SVG}<span>Rodriguez St., Centro 6,<br>Claveria, Cagayan</span></p>
           <div class="visit__actions">
-            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination={PIN}" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>Get directions</a>
             <a class="btn btn--ghost" href="https://maps.google.com/?cid={PLACE_CID}" target="_blank" rel="noopener">Open in Google Maps</a>
           </div>
           <button class="visit__copy" type="button" data-copy="JacqueNgel, Rodriguez St., Centro 6, Claveria, Cagayan">
