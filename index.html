@@ -67,32 +67,31 @@
   </header>
 
   <main>
-    <section class="hero hero--parallax" data-hero>
-      <div class="hero__layers" aria-hidden="true">
-        <img class="layer layer--stain layer--stain-a" src="assets/stains.webp" alt="" data-speed="-0.12" data-depth="8">
-        <img class="layer layer--stain layer--stain-b" src="assets/stains.webp" alt="" data-speed="0.18" data-depth="14">
-        <img class="layer layer--photo layer--p1" src="assets/menu/iced-caramel-latte.jpg" alt="" data-speed="0.42" data-depth="34">
-        <img class="layer layer--photo layer--p2" src="assets/menu/strawberry-milk.jpg" alt="" data-speed="0.3" data-depth="26">
-        <img class="layer layer--photo layer--p3" src="assets/menu/nachos-overload.jpg" alt="" data-speed="0.55" data-depth="42">
-        <img class="layer layer--photo layer--p4" src="assets/menu/matcha-latte.jpg" alt="" data-speed="0.24" data-depth="20">
-        <img class="layer hero__cup hero__cup--hot" src="assets/cup-hot.webp" alt="" data-speed="0.32" data-depth="24">
-        <img class="layer hero__cup hero__cup--iced" src="assets/cup-iced.webp" alt="" data-speed="0.5" data-depth="36">
-      </div>
-      <div class="wrap hero__content" data-hero-content>
-        <img class="hero__logo" src="assets/logo.webp" alt="JacqueNgel logo">
-        <h1>Welcome to JacqueNgel</h1>
-        <p>Handcrafted coffee, milk tea lattes, fruit drinks and comfort food &mdash; made fresh in Claveria, Cagayan.</p>
-        <div class="hero__actions">
-          <a class="btn" href="menu.html">View Our Menu</a>
-          <a class="btn btn--ghost" href="contact.html">Visit Us</a>
+    <section class="scene" data-scene>
+      <div class="scene__sticky">
+        <img class="sc-stain sc-stain--a" src="assets/stains.webp" alt="" aria-hidden="true" data-x="-7" data-y="-9" data-s="1.5" data-r="-20">
+        <img class="sc-stain sc-stain--b" src="assets/stains.webp" alt="" aria-hidden="true" data-x="8" data-y="10" data-s="1.6" data-r="30">
+        <div class="scene__title" data-x="0" data-y="-14" data-s="0.86" data-fade>
+          <img class="hero__logo" src="assets/logo.webp" alt="JacqueNgel logo">
+          <h1>Welcome to JacqueNgel</h1>
+          <p>Handcrafted coffee, milk tea lattes, fruit drinks and comfort food &mdash; made fresh in Claveria, Cagayan.</p>
+          <div class="hero__actions">
+            <a class="btn" href="menu.html">View Our Menu</a>
+            <a class="btn btn--ghost" href="contact.html">Visit Us</a>
+          </div>
         </div>
+        <div class="sc-layer" aria-hidden="true">
+        <img class="sc-cup sc-cup--hot" src="assets/cup-hot.webp" alt="" data-x="-15" data-y="6" data-s="1.45" data-r="-12">
+        <img class="sc-cup sc-cup--iced" src="assets/cup-iced.webp" alt="" data-x="15" data-y="-4" data-s="1.5" data-r="12">
+        <img class="sc-photo sc-p1" src="assets/menu/iced-caramel-latte.jpg" alt="" data-x="-23" data-y="-20" data-s="1.7" data-r="-24">
+        <img class="sc-photo sc-p2" src="assets/menu/strawberry-milk.jpg" alt="" data-x="22" data-y="-22" data-s="1.6" data-r="22">
+        <img class="sc-photo sc-p3" src="assets/menu/nachos-overload.jpg" alt="" data-x="-25" data-y="19" data-s="1.8" data-r="18">
+        <img class="sc-photo sc-p4" src="assets/menu/fried-chicken-rice.jpg" alt="" data-x="24" data-y="20" data-s="1.7" data-r="-20">
+        <img class="sc-photo sc-p5" src="assets/menu/matcha-latte.jpg" alt="" data-x="-7" data-y="-30" data-s="1.4" data-r="-10">
+        <img class="sc-photo sc-p6" src="assets/menu/chocolate-cookies.jpg" alt="" data-x="8" data-y="31" data-s="1.5" data-r="14">
+        </div>
+        <a class="hero__scroll" href="#featured-title" aria-label="Scroll to the featured menu"><span></span></a>
       </div>
-      <a class="hero__scroll" href="#featured-title" aria-label="Scroll to the featured menu"><span></span></a>
-    </section>
-
-    <section class="marquee" aria-hidden="true">
-      <div class="marquee__row" data-marquee="1">Iced Coffee &bull; Milk Tea Latte &bull; Fruit Milk &bull; Iced Tea &bull; Fruit Soda &bull; Iced Coffee &bull; Milk Tea Latte &bull; Fruit Milk &bull; Iced Tea &bull; Fruit Soda &bull;</div>
-      <div class="marquee__row marquee__row--alt" data-marquee="-1">Fried Chicken &bull; Nachos &bull; French Fries &bull; Cookies &bull; Lasagna &bull; Fried Chicken &bull; Nachos &bull; French Fries &bull; Cookies &bull; Lasagna &bull;</div>
     </section>
 
     <section class="featured" aria-labelledby="featured-title">
