@@ -341,36 +341,46 @@ contact = f"""    <section class="sec sec--contact" id="contact">
         <p class="sec-hero__sub" data-anim="up">Drop by for a drink or a meal, or message us on Facebook.</p>
       </div>
     </header>
-    <div class="wrap contact">
-      <div class="contact__info">
-        <div class="card">
-          <span class="icon">{PIN_SVG}</span>
-          <div>
-            <h2>Location</h2>
-            <p>{ADDRESS}</p>
-            <a href="https://www.google.com/maps/dir/?api=1&amp;destination={PIN}" target="_blank" rel="noopener">Get directions</a> &middot; <a href="https://maps.google.com/?cid={PLACE_CID}" target="_blank" rel="noopener">View on Google Maps</a>
+    <div class="wrap visit">
+      <div class="visit__map" data-anim="zoom">
+        <iframe title="Map showing JacqueNgel on Rodriguez St., Centro 6, Claveria, Cagayan" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=JacqueNgel&amp;ll={PIN}&amp;z=17&amp;output=embed"></iframe>
+        <div class="visit__panel" data-anim="left">
+          <div class="visit__brand">
+            <img src="assets/logo.webp" alt="" width="56" height="56">
+            <div>
+              <h3>JacqueNgel</h3>
+              <p>Café &middot; Claveria, Cagayan</p>
+            </div>
           </div>
-        </div>
-        <div class="card">
-          <span class="icon">{FB_SVG}</span>
-          <div>
-            <h2>Facebook</h2>
-            <p>Follow us for news and new drinks, or send us a message.</p>
-            <a href="{FB_URL}" target="_blank" rel="noopener">{FB_TEXT}</a>
+          <p class="visit__addr">{PIN_SVG}<span>Rodriguez St., Centro 6,<br>Claveria, Cagayan</span></p>
+          <div class="visit__actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination={PIN}" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn btn--ghost" href="https://maps.google.com/?cid={PLACE_CID}" target="_blank" rel="noopener">Open in Google Maps</a>
           </div>
-        </div>
-        <div class="card">
-          <span class="icon">{CUP_SVG}</span>
-          <div>
-            <h2>Hungry already?</h2>
-            <p>Browse drinks, meals and treats before you come.</p>
-            <a href="#menu">View our menu</a>
-          </div>
+          <button class="visit__copy" type="button" data-copy="JacqueNgel, Rodriguez St., Centro 6, Claveria, Cagayan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h9a2 2 0 0 1 2 2v11h-2V5H8V3zm-3 4h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v11h9V9H5z"/></svg>
+            <span data-copy-label>Copy address</span>
+          </button>
         </div>
       </div>
-      <div class="map">
-        <iframe title="Map to JacqueNgel" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q={PIN}&amp;z=17&amp;output=embed"></iframe>
+
+      <div class="visit__cards">
+        <a class="vcard" href="https://m.me/jacquengel" target="_blank" rel="noopener" data-anim="up">
+          <span class="vcard__icon">{FB_SVG}</span>
+          <span><strong>Message us</strong><small>Ask about orders and new drinks on Facebook Messenger.</small></span>
+          <span class="vcard__go" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="vcard" href="{FB_URL}" target="_blank" rel="noopener" data-anim="up" style="--d:.08s">
+          <span class="vcard__icon">{FB_SVG}</span>
+          <span><strong>Follow our page</strong><small>{FB_TEXT}</small></span>
+          <span class="vcard__go" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="vcard" href="#menu" data-anim="up" style="--d:.16s">
+          <span class="vcard__icon">{CUP_SVG}</span>
+          <span><strong>See the menu</strong><small>Drinks, meals and treats before you come.</small></span>
+          <span class="vcard__go" aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     </div>
     </section>"""

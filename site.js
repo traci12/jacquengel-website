@@ -79,8 +79,6 @@ document.querySelectorAll('.carousel').forEach(carousel => {
     mark('.menu-col:last-of-type .item', 'reveal--right');
     mark('.menu-section .script-title');
     mark('.about__text > *');
-    mark('.contact .card', 'reveal--left');
-    mark('.map', 'reveal--zoom');
     const io = new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
@@ -209,3 +207,18 @@ document.querySelectorAll('.carousel').forEach(carousel => {
   window.addEventListener('resize', measure);
   measure();
 })();
+
+
+// Copy the address
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const label = btn.querySelector('[data-copy-label]');
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.classList.add('is-done'); label.textContent = 'Address copied!';
+    } catch {
+      label.textContent = btn.dataset.copy;
+    }
+    setTimeout(() => { btn.classList.remove('is-done'); label.textContent = 'Copy address'; }, 2500);
+  });
+});
