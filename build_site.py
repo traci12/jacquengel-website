@@ -52,7 +52,7 @@ def page(filename, title, desc, body):
     <div class="wrap site-footer__inner">
       <a href="{FB_URL}" target="_blank" rel="noopener">{FB_SVG}{FB_TEXT}</a>
       <span class="dot">&middot;</span>
-      <span>&copy; <span data-year>2026</span> JacqueNgel. All rights reserved.</span>
+      <span>&copy; 2027 JacqueNgel. All rights reserved.</span>
       <span class="dot">&middot;</span>
       <a href="contact.html">{PIN_SVG}{ADDRESS}</a>
     </div>
@@ -87,20 +87,18 @@ MENU_LEFT = [
         ("Mango Milk", "Tropical goodness in a glass — ripe mango blended with milk for a creamy, sunshine-sweet drink.", "mango-milk", [(O16, 70)]),
     ]),
     ("iced-tea", "Iced Tea", [
-        ("Classic Black Tea", "Black tea leaves, brewed and sweetened.", None, [(O16, 50)]),
-        ("Classic Thai Tea", "Thai tea leaves, brewed strong and sweetened.", None, [(O16, 50)]),
-        ("Classic Green Tea", "Green tea leaves, brewed light and sweetened.", None, [(O16, 50)]),
-        ("Calamansi Iced Tea", "Black tea with fresh calamansi, sweetened.", None, [(O16, 55)]),
-        ("Honey Calamansi Iced Tea", "Black tea with fresh calamansi and honey.", None, [(O16, 60)]),
+        ("Classic Iced Tea", "Freshly brewed black tea, lightly sweetened and poured over ice — crisp, cool, and refreshing.", "classic-iced-tea", [(O16, 50)]),
+        ("Iced Milk Tea", "Smooth black tea blended with creamy milk and a touch of sweetness for a rich, mellow sip.", "iced-milk-tea", [(O16, 55)]),
+        ("Honey Calamansi Iced Tea", "Black tea with freshly squeezed calamansi and real honey — tangy, naturally sweet, and thirst-quenching.", "honey-calamansi-iced-tea", [(O16, 60)]),
     ]),
 ]
 SML = lambda s, m, l: [("Small", s), ("Medium", m), ("Large", l)]
 SODA = [("8 oz", 40), (O16, 70)]
 MENU_RIGHT = [
     ("fruit-soda", "Fruit Soda", [
-        ("Strawberry Soda", "Fizzy soda swirled with sweet strawberry jam.", None, SODA),
-        ("Blueberry Soda", "Fizzy soda swirled with tangy blueberry jam.", None, SODA),
-        ("Mango Soda", "Fizzy soda swirled with tropical mango jam.", None, SODA),
+        ("Strawberry Soda", "Fizzy soda swirled with sweet strawberry flavor.", "strawberry-soda", SODA),
+        ("Blueberry Soda", "Fizzy soda swirled with tangy blueberry flavor.", "blueberry-soda", SODA),
+        ("Mango Soda", "Fizzy soda swirled with tropical mango flavor.", "mango-soda", SODA),
     ]),
     ("main-dish", "Main Dish", [
         ("Fried Chicken with Rice", "Crispy fried chicken with a cup of plain rice and ketchup or mustard sauce.", "fried-chicken-rice", [("", 100)]),

@@ -8,8 +8,6 @@ if (toggle && nav) {
   });
 }
 
-// Footer year
-document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
 // Featured Menu carousel arrows
 document.querySelectorAll('.carousel').forEach(carousel => {
