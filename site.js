@@ -95,3 +95,51 @@ document.querySelectorAll('.carousel').forEach(carousel => {
     });
   }
 })();
+
+
+// ---------- Featured Menu: pinned horizontal gallery ----------
+(() => {
+  const gallery = document.querySelector('[data-gallery]');
+  if (!gallery) return;
+  const track = gallery.querySelector('[data-track]');
+  const bar = gallery.querySelector('[data-bar]');
+  const cards = [...track.children];
+  const phone = window.matchMedia('(max-width: 760px)');
+  let queued = false;
+
+  const size = () => {
+    // Desktop/tablet: tall section so vertical scrolling drives the sideways slide.
+    gallery.style.height = phone.matches ? '' : `${track.scrollWidth - window.innerWidth + window.innerHeight}px`;
+    request();
+  };
+  const render = () => {
+    queued = false;
+    const vw = window.innerWidth;
+    let p;
+    if (phone.matches) {
+      track.style.transform = '';
+      const max = track.scrollWidth - track.clientWidth;
+      p = max > 0 ? track.scrollLeft / max : 0;
+    } else {
+      const r = gallery.getBoundingClientRect();
+      const run = Math.max(1, r.height - window.innerHeight);
+      p = Math.min(1, Math.max(0, -r.top / run));
+      track.style.transform = `translate3d(${(-p * (track.scrollWidth - vw)).toFixed(1)}px, 0, 0)`;
+    }
+    bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    for (const c of cards) {
+      const b = c.getBoundingClientRect();
+      const d = ((b.left + b.width / 2) - vw / 2) / vw; // -0.5 … 0.5 across the screen
+      c.style.transform = `translate3d(0, ${(Math.abs(d) * 46).toFixed(1)}px, 0) rotate(${(d * 6).toFixed(2)}deg)`;
+      const img = c.querySelector('[data-inner]');
+      if (img) img.style.transform = `translate3d(${(-d * 18).toFixed(2)}%, 0, 0)`;
+    }
+  };
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
+  window.addEventListener('scroll', request, { passive: true });
+  track.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', size);
+  phone.addEventListener?.('change', size);
+  window.addEventListener('load', size);
+  size();
+})();

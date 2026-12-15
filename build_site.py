@@ -216,11 +216,13 @@ def render_col(sections):
 
 
 # ---------------- Pages ----------------
+MIN_PRICE = {sid: min(pr for it in items for _, pr in it[3]) for col in (MENU_LEFT, MENU_RIGHT) for sid, _, items in col}
 featured_tiles = "\n".join(
-    f"""          <li class="cat"><a href="menu.html#{sid}">
-            <span class="cat__img{' cat__img--illus' if illus else ''}"><img src="assets/{img}" alt="" loading="lazy"></span>
-            <span class="cat__name">{e(name)}</span>
-          </a></li>""" for sid, name, img, illus in FEATURED)
+    f"""          <li class="gcard"><a href="menu.html#{sid}">
+            <span class="gcard__img"><img src="assets/{img}" alt="" loading="lazy" data-inner></span>
+            <span class="gcard__meta"><span class="gcard__num">{i:02d}</span><span class="gcard__from">from &#8369;{MIN_PRICE[sid]}</span></span>
+            <span class="gcard__name">{e(name)}</span>
+          </a></li>""" for i, (sid, name, img, illus) in enumerate(FEATURED, 1))
 
 home = f"""    <section class="scene" data-scene>
       <div class="scene__sticky">
@@ -249,19 +251,19 @@ home = f"""    <section class="scene" data-scene>
       </div>
     </section>
 
-    <section class="featured" aria-labelledby="featured-title">
-      <div class="wrap">
-        <div class="featured__head">
-          <h2 id="featured-title">Featured Menu</h2>
-          <a href="menu.html">View All</a>
+    <section class="gallery" data-gallery aria-labelledby="featured-title">
+      <div class="gallery__sticky">
+        <div class="wrap gallery__head">
+          <div>
+            <p class="gallery__eyebrow">Featured Menu</p>
+            <h2 id="featured-title">Something for every craving</h2>
+          </div>
+          <a class="btn btn--ghost" href="menu.html">View all</a>
         </div>
-        <div class="carousel">
-          <button class="carousel__btn carousel__btn--prev" aria-label="Previous">&#8249;</button>
-          <ul class="carousel__track">
+        <ul class="gallery__track" data-track>
 {featured_tiles}
-          </ul>
-          <button class="carousel__btn carousel__btn--next" aria-label="Next">&#8250;</button>
-        </div>
+        </ul>
+        <div class="wrap"><div class="gallery__bar"><span data-bar></span></div></div>
       </div>
     </section>
 
