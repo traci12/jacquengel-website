@@ -67,20 +67,26 @@ document.querySelectorAll('.carousel').forEach(carousel => {
   }
   request();
 
-  // Reveal sections as they scroll into view
+  // Reveal elements as they scroll into view
   if (!calm) {
-    const targets = document.querySelectorAll(
-      '.featured__head, .carousel__track li, .card, .menu-section, .page-hero, .about__text, .about__photos img, .contact > *, .map'
-    );
+    const mark = (sel, cls) => document.querySelectorAll(sel).forEach((el) => {
+      const i = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+      el.style.setProperty('--d', `${Math.min(i, 8) * 0.07}s`);
+      el.classList.add('reveal');
+      if (cls) el.classList.add(cls);
+    });
+    mark('.menu-col:first-of-type .item', 'reveal--left');
+    mark('.menu-col:last-of-type .item', 'reveal--right');
+    mark('.menu-section .script-title');
+    mark('.about__text > *');
+    mark('.contact .card', 'reveal--left');
+    mark('.map', 'reveal--zoom');
     const io = new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    targets.forEach((el) => {
-      const i = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
-      el.style.setProperty('--d', `${Math.min(i, 8) * 0.06}s`);
-      el.classList.add('reveal');
-      io.observe(el);
-    });
+    document.querySelectorAll('.reveal, [data-anim]').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('[data-anim]').forEach((el) => el.classList.add('is-in'));
   }
 
   // Featured tiles tilt toward the pointer
@@ -143,4 +149,63 @@ document.querySelectorAll('.carousel').forEach(carousel => {
   phone.addEventListener?.('change', size);
   window.addEventListener('load', size);
   size();
+})();
+
+
+// ---------- One page: progress bar, active section, section parallax ----------
+(() => {
+  const bar = document.querySelector('[data-progress]');
+  const header = document.querySelector('.site-header');
+  const links = [...document.querySelectorAll('[data-spy]')];
+  const sections = links.map((a) => document.getElementById(a.dataset.spy)).filter(Boolean);
+  const chips = [...document.querySelectorAll('[data-chip]')];
+  const cats = chips.map((c) => document.getElementById(c.dataset.chip)).filter(Boolean);
+  const drift = [...document.querySelectorAll('[data-py], [data-px]')];
+  const nav = document.querySelector('.nav');
+  const toggle = document.querySelector('.nav-toggle');
+  let queued = false, lastChip = null;
+
+  // Close the phone menu after picking a section
+  links.forEach((a) => a.addEventListener('click', () => {
+    nav?.classList.remove('is-open'); toggle?.setAttribute('aria-expanded', 'false');
+  }));
+
+  const render = () => {
+    queued = false;
+    const y = window.scrollY, vh = window.innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? (y / max).toFixed(4) : 0})`;
+    header?.classList.toggle('is-scrolled', y > 10);
+
+    // Which section is in view
+    let current = sections[0]?.id;
+    for (const s of sections) if (s.getBoundingClientRect().top <= vh * 0.35) current = s.id;
+    links.forEach((a) => a.dataset.spy === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+
+    // Which menu category is in view
+    let cat = null;
+    for (const s of cats) if (s.getBoundingClientRect().top <= 180) cat = s.id;
+    if (cat !== lastChip) {
+      lastChip = cat;
+      chips.forEach((c) => c.classList.toggle('is-active', c.dataset.chip === cat));
+      const on = chips.find((c) => c.dataset.chip === cat);
+      if (on) on.parentElement.scrollTo({ left: on.offsetLeft - 24, behavior: 'smooth' });
+    }
+
+    // Elements that drift with scroll relative to their place on screen
+    for (const el of drift) {
+      const r = el.parentElement.getBoundingClientRect();
+      const off = (r.top + r.height / 2) - vh / 2;
+      const py = parseFloat(el.dataset.py) || 0, px = parseFloat(el.dataset.px) || 0;
+      el.style.transform = `translate3d(${(off * px).toFixed(1)}px, ${(off * py).toFixed(1)}px, 0)`;
+    }
+  };
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
+  const measure = () => {
+    if (header) document.documentElement.style.setProperty('--hh', `${header.offsetHeight}px`);
+    request();
+  };
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', measure);
+  measure();
 })();

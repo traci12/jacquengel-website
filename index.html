@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JacqueNgel — Café in Claveria, Cagayan</title>
-  <meta name="description" content="JacqueNgel café: coffee, milk tea, fruit drinks and comfort food in Claveria, Cagayan.">
+  <meta name="description" content="JacqueNgel café in Claveria, Cagayan: iced coffee, milk tea lattes, fruit drinks, meals and treats. See the menu and find us.">
   <link rel="canonical" href="https://jacquengel.web.app/">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JacqueNgel">
   <meta property="og:title" content="JacqueNgel — Café in Claveria, Cagayan">
-  <meta property="og:description" content="JacqueNgel café: coffee, milk tea, fruit drinks and comfort food in Claveria, Cagayan.">
+  <meta property="og:description" content="JacqueNgel café in Claveria, Cagayan: iced coffee, milk tea lattes, fruit drinks, meals and treats. See the menu and find us.">
   <meta property="og:url" content="https://jacquengel.web.app/">
   <meta property="og:image" content="https://jacquengel.web.app/assets/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -50,24 +50,25 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
   <header class="site-header">
     <div class="wrap site-header__inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="#home">
         <img src="assets/logo.webp" alt="">
         <span>JACQUENGEL</span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
       <nav class="nav" id="site-nav" aria-label="Main">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+        <a href="#home" data-spy="home" aria-current="true">Home</a>
+        <a href="#menu" data-spy="menu">Menu</a>
+        <a href="#about" data-spy="about">About</a>
+        <a href="#contact" data-spy="contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="scene" data-scene>
+    <section class="scene" id="home" data-scene>
       <div class="scene__sticky">
         <img class="sc-stain sc-stain--a" src="assets/stains.webp" alt="" aria-hidden="true" data-x="-7" data-y="-9" data-s="1.5" data-r="-20">
         <img class="sc-stain sc-stain--b" src="assets/stains.webp" alt="" aria-hidden="true" data-x="8" data-y="10" data-s="1.6" data-r="30">
@@ -76,8 +77,8 @@
           <h1>Welcome to JacqueNgel</h1>
           <p>Handcrafted coffee, milk tea lattes, fruit drinks and comfort food &mdash; made fresh in Claveria, Cagayan.</p>
           <div class="hero__actions">
-            <a class="btn" href="menu.html">View Our Menu</a>
-            <a class="btn btn--ghost" href="contact.html">Visit Us</a>
+            <a class="btn" href="#menu">View Our Menu</a>
+            <a class="btn btn--ghost" href="#contact">Visit Us</a>
           </div>
         </div>
         <div class="sc-layer" aria-hidden="true">
@@ -101,60 +102,60 @@
             <p class="gallery__eyebrow">Featured Menu</p>
             <h2 id="featured-title">Something for every craving</h2>
           </div>
-          <a class="btn btn--ghost" href="menu.html">View all</a>
+          <a class="btn btn--ghost" href="#menu">View all</a>
         </div>
         <ul class="gallery__track" data-track>
-          <li class="gcard"><a href="menu.html#classic">
+          <li class="gcard"><a href="#classic">
             <span class="gcard__img"><img src="assets/menu/iced-caramel-latte.jpg" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">01</span><span class="gcard__from">from &#8369;70</span></span>
             <span class="gcard__name">Classic</span>
           </a></li>
-          <li class="gcard"><a href="menu.html#milk-tea-latte">
+          <li class="gcard"><a href="#milk-tea-latte">
             <span class="gcard__img"><img src="assets/menu/thai-latte.jpg" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">02</span><span class="gcard__from">from &#8369;70</span></span>
             <span class="gcard__name">Milk Tea Latte</span>
           </a></li>
-          <li class="gcard"><a href="menu.html#fruit-milk">
+          <li class="gcard"><a href="#fruit-milk">
             <span class="gcard__img"><img src="assets/menu/strawberry-milk.jpg" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">03</span><span class="gcard__from">from &#8369;70</span></span>
             <span class="gcard__name">Fruit Milk</span>
           </a></li>
-          <li class="gcard"><a href="menu.html#iced-tea">
+          <li class="gcard"><a href="#iced-tea">
             <span class="gcard__img"><img src="assets/menu/classic-iced-tea.jpg" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">04</span><span class="gcard__from">from &#8369;50</span></span>
             <span class="gcard__name">Iced Tea</span>
           </a></li>
-          <li class="gcard"><a href="menu.html#fruit-soda">
+          <li class="gcard"><a href="#fruit-soda">
             <span class="gcard__img"><img src="assets/menu/strawberry-soda.jpg" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">05</span><span class="gcard__from">from &#8369;40</span></span>
             <span class="gcard__name">Fruit Soda</span>
           </a></li>
-          <li class="gcard"><a href="menu.html#main-dish">
+          <li class="gcard"><a href="#main-dish">
             <span class="gcard__img"><img src="assets/menu/fried-chicken-rice.jpg" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">06</span><span class="gcard__from">from &#8369;100</span></span>
             <span class="gcard__name">Main Dish</span>
           </a></li>
-          <li class="gcard"><a href="menu.html#nachos">
+          <li class="gcard"><a href="#nachos">
             <span class="gcard__img"><img src="assets/menu/nachos-overload.jpg" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">07</span><span class="gcard__from">from &#8369;75</span></span>
             <span class="gcard__name">Nachos</span>
           </a></li>
-          <li class="gcard"><a href="menu.html#french-fries">
+          <li class="gcard"><a href="#french-fries">
             <span class="gcard__img"><img src="assets/menu/fries-regular.jpg" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">08</span><span class="gcard__from">from &#8369;30</span></span>
             <span class="gcard__name">French Fries</span>
           </a></li>
-          <li class="gcard"><a href="menu.html#cookies">
+          <li class="gcard"><a href="#cookies">
             <span class="gcard__img"><img src="assets/menu/chocolate-cookies.jpg" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">09</span><span class="gcard__from">from &#8369;35</span></span>
             <span class="gcard__name">Cookies</span>
           </a></li>
-          <li class="gcard"><a href="menu.html#cupcakes">
+          <li class="gcard"><a href="#cupcakes">
             <span class="gcard__img"><img src="assets/menu/banana-carrot-cupcake.jpg" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">10</span><span class="gcard__from">from &#8369;40</span></span>
             <span class="gcard__name">Cupcakes</span>
           </a></li>
-          <li class="gcard"><a href="menu.html#per-serving">
+          <li class="gcard"><a href="#per-serving">
             <span class="gcard__img"><img src="assets/menu/lasagna.jpg" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">11</span><span class="gcard__from">from &#8369;60</span></span>
             <span class="gcard__name">Per Serving</span>
@@ -162,6 +163,329 @@
         </ul>
         <div class="wrap"><div class="gallery__bar"><span data-bar></span></div></div>
       </div>
+    </section>
+
+    <section class="sec sec--menu" id="menu">
+    <header class="sec-hero">
+      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Menu</span>
+      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
+      <div class="wrap">
+        <p class="sec-hero__eyebrow" data-anim="up">Drinks &middot; Meals &middot; Treats</p>
+        <h2 class="script-title" data-anim="up">Our Menu</h2>
+        <p class="sec-hero__sub" data-anim="up">All prices in Philippine pesos.</p>
+      </div>
+    </header>
+    <nav class="menu-chips" aria-label="Menu sections">
+      <div class="wrap menu-chips__row" data-chips>
+        <a class="chip" href="#classic" data-chip="classic">Classic</a>
+        <a class="chip" href="#milk-tea-latte" data-chip="milk-tea-latte">Milk Tea Latte</a>
+        <a class="chip" href="#fruit-milk" data-chip="fruit-milk">Fruit Milk</a>
+        <a class="chip" href="#iced-tea" data-chip="iced-tea">Iced Tea</a>
+        <a class="chip" href="#fruit-soda" data-chip="fruit-soda">Fruit Soda</a>
+        <a class="chip" href="#main-dish" data-chip="main-dish">Main Dish</a>
+        <a class="chip" href="#nachos" data-chip="nachos">Nachos</a>
+        <a class="chip" href="#french-fries" data-chip="french-fries">French Fries</a>
+        <a class="chip" href="#cookies" data-chip="cookies">Cookies</a>
+        <a class="chip" href="#cupcakes" data-chip="cupcakes">Cupcakes</a>
+        <a class="chip" href="#per-serving" data-chip="per-serving">Per Serving</a>
+      </div>
+    </nav>
+    <div class="wrap menu-grid">
+      <img class="stain" src="assets/stains.webp" alt="" style="left:28%;top:55%">
+      <div class="menu-col">
+        <section class="menu-section" id="classic">
+          <h2 class="script-title">Classic</h2>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/iced-cafe-latte.jpg" alt="Iced Café Latte" loading="lazy"></div>
+              <div><h3>Iced Café Latte</h3><p>Smooth coffee over chilled milk and ice — simple, refreshing, and balanced.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;70</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/iced-vanilla-latte.jpg" alt="Iced Vanilla Latte" loading="lazy"></div>
+              <div><h3>Iced Vanilla Latte</h3><p>Fragrant vanilla syrup blended with coffee and milk for a light, mellow flavor.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;80</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/iced-caramel-latte.jpg" alt="Iced Caramel Latte" loading="lazy"></div>
+              <div><h3>Iced Caramel Latte</h3><p>Sweet caramel mixed with coffee and creamy milk for a comforting treat.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;80</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/iced-hazelnut-latte.jpg" alt="Iced Hazelnut Latte" loading="lazy"></div>
+              <div><h3>Iced Hazelnut Latte</h3><p>Nutty aroma and rich coffee combined for a smooth, toasty finish.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;80</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/iced-mocha-latte.jpg" alt="Iced Mocha Latte" loading="lazy"></div>
+              <div><h3>Iced Mocha Latte</h3><p>Coffee with chocolate and milk — a cool, chocolatey delight.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;80</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/iced-butterscotch-latte.jpg" alt="Iced Butterscotch Latte" loading="lazy"></div>
+              <div><h3>Iced Butterscotch Latte</h3><p>Butterscotch syrup with coffee and milk — caramelized and cozy.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;80</span></div>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="milk-tea-latte">
+          <h2 class="script-title">Milk Tea Latte</h2>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/matcha-latte.jpg" alt="Matcha Latte" loading="lazy"></div>
+              <div><h3>Matcha Latte</h3><p>Earthy Japanese matcha whisked with fresh milk — rich, creamy, and calming in every sip.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;70</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/thai-latte.jpg" alt="Thai Latte" loading="lazy"></div>
+              <div><h3>Thai Latte</h3><p>Authentic Thai black tea brewed to perfection, sweetened and blended with creamy milk for that signature orange glow.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;70</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/strawberry-matcha-latte.jpg" alt="Strawberry Matcha Latte" loading="lazy"></div>
+              <div><h3>Strawberry Matcha Latte</h3><p>Layers of sweet strawberry puree, fresh milk, and earthy matcha — a beautiful mix of fruit and tea in one cup.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;80</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/mango-thai-latte.jpg" alt="Mango Thai Latte" loading="lazy"></div>
+              <div><h3>Mango Thai Latte</h3><p>A tropical twist on Thai tea — smooth caramel tea flavor meets sweet, sunny mango for a refreshing fusion.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;80</span></div>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="fruit-milk">
+          <h2 class="script-title">Fruit Milk</h2>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/strawberry-milk.jpg" alt="Strawberry Milk" loading="lazy"></div>
+              <div><h3>Strawberry Milk</h3><p>Sweet and refreshing — made with fresh strawberry puree blended in creamy milk.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;70</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/blueberry-milk.jpg" alt="Blueberry Milk" loading="lazy"></div>
+              <div><h3>Blueberry Milk</h3><p>Smooth and slightly tangy — rich blueberry flavor swirled in chilled milk for a cool, fruity treat.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;70</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/mango-milk.jpg" alt="Mango Milk" loading="lazy"></div>
+              <div><h3>Mango Milk</h3><p>Tropical goodness in a glass — ripe mango blended with milk for a creamy, sunshine-sweet drink.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;70</span></div>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="iced-tea">
+          <h2 class="script-title">Iced Tea</h2>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/classic-iced-tea.jpg" alt="Classic Iced Tea" loading="lazy"></div>
+              <div><h3>Classic Iced Tea</h3><p>Freshly brewed black tea, lightly sweetened and poured over ice — crisp, cool, and refreshing.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;50</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/iced-milk-tea.jpg" alt="Iced Milk Tea" loading="lazy"></div>
+              <div><h3>Iced Milk Tea</h3><p>Smooth black tea blended with creamy milk and a touch of sweetness for a rich, mellow sip.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;55</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/honey-calamansi-iced-tea.jpg" alt="Honey Calamansi Iced Tea" loading="lazy"></div>
+              <div><h3>Honey Calamansi Iced Tea</h3><p>Black tea with freshly squeezed calamansi and real honey — tangy, naturally sweet, and thirst-quenching.</p></div>
+              <div class="prices"><span class="size">16 oz</span><span class="price">&#8369;60</span></div>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <div class="menu-col">
+        <section class="menu-section" id="fruit-soda">
+          <h2 class="script-title">Fruit Soda</h2>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/strawberry-soda.jpg" alt="Strawberry Soda" loading="lazy"></div>
+              <div><h3>Strawberry Soda</h3><p>Fizzy soda swirled with sweet strawberry flavor.</p></div>
+              <div class="prices"><span class="size">8 oz</span><span class="price">&#8369;40</span><span class="size">16 oz</span><span class="price">&#8369;70</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/blueberry-soda.jpg" alt="Blueberry Soda" loading="lazy"></div>
+              <div><h3>Blueberry Soda</h3><p>Fizzy soda swirled with tangy blueberry flavor.</p></div>
+              <div class="prices"><span class="size">8 oz</span><span class="price">&#8369;40</span><span class="size">16 oz</span><span class="price">&#8369;70</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/mango-soda.jpg" alt="Mango Soda" loading="lazy"></div>
+              <div><h3>Mango Soda</h3><p>Fizzy soda swirled with tropical mango flavor.</p></div>
+              <div class="prices"><span class="size">8 oz</span><span class="price">&#8369;40</span><span class="size">16 oz</span><span class="price">&#8369;70</span></div>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="main-dish">
+          <h2 class="script-title">Main Dish</h2>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/fried-chicken-rice.jpg" alt="Fried Chicken with Rice" loading="lazy"></div>
+              <div><h3>Fried Chicken with Rice</h3><p>Crispy fried chicken with a cup of plain rice and ketchup or mustard sauce.</p></div>
+              <div class="prices"><span class="size"></span><span class="price">&#8369;100</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/fried-chicken-salad.jpg" alt="Fried Chicken &amp; Salad" loading="lazy"></div>
+              <div><h3>Fried Chicken &amp; Salad</h3><p>Crispy fried chicken with a fresh fruit and veggie salad and ketchup or mustard sauce.</p></div>
+              <div class="prices"><span class="size"></span><span class="price">&#8369;150</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/fried-porkchop-rice.jpg" alt="Fried Porkchop with Rice" loading="lazy"></div>
+              <div><h3>Fried Porkchop with Rice</h3><p>Crispy fried porkchop with a cup of plain rice and ketchup or mustard sauce.</p></div>
+              <div class="prices"><span class="size"></span><span class="price">&#8369;100</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/fried-porkchop-salad.jpg" alt="Fried Porkchop &amp; Salad" loading="lazy"></div>
+              <div><h3>Fried Porkchop &amp; Salad</h3><p>Crispy fried porkchop with a fresh fruit and veggie salad and ketchup or mustard sauce.</p></div>
+              <div class="prices"><span class="size"></span><span class="price">&#8369;150</span></div>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="nachos">
+          <h2 class="script-title">Nachos</h2>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/nachos-overload.jpg" alt="Overload" loading="lazy"></div>
+              <div><h3>Overload</h3><p>Crunchy nachos with savory pork, cucumber and tomatoes, plus garlic or cheese sauce.</p></div>
+              <div class="prices"><span class="size">Small</span><span class="price">&#8369;75</span><span class="size">Medium</span><span class="price">&#8369;100</span><span class="size">Large</span><span class="price">&#8369;120</span></div>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="french-fries">
+          <h2 class="script-title">French Fries</h2>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/fries-regular.jpg" alt="Regular" loading="lazy"></div>
+              <div><h3>Regular</h3><p>Crispy golden fries in your choice of cheese, sour cream or barbeque flavor.</p></div>
+              <div class="prices"><span class="size">Small</span><span class="price">&#8369;30</span><span class="size">Medium</span><span class="price">&#8369;50</span><span class="size">Large</span><span class="price">&#8369;75</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/fries-overload.jpg" alt="Overload" loading="lazy"></div>
+              <div><h3>Overload</h3><p>Golden fries with savory pork, cucumber and tomatoes, plus garlic or cheese sauce.</p></div>
+              <div class="prices"><span class="size">Small</span><span class="price">&#8369;75</span><span class="size">Medium</span><span class="price">&#8369;100</span><span class="size">Large</span><span class="price">&#8369;120</span></div>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="cookies">
+          <h2 class="script-title">Cookies</h2>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/chocolate-cookies.jpg" alt="Chocolate Cookies" loading="lazy"></div>
+              <div><h3>Chocolate Cookies</h3><p>A classic cookie loaded with chocolate chips in every bite.</p></div>
+              <div class="prices"><span class="size"></span><span class="price">&#8369;35</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/rolled-oat-cookies.jpg" alt="Rolled Oat Cookies" loading="lazy"></div>
+              <div><h3>Rolled Oat Cookies</h3><p>Hearty rolled oats with walnuts and chocolate chips, chewy, nutty and sweet.</p></div>
+              <div class="prices"><span class="size"></span><span class="price">&#8369;40</span></div>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="cupcakes">
+          <h2 class="script-title">Cupcakes</h2>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/banana-carrot-cupcake.jpg" alt="Banana Carrot Cupcake" loading="lazy"></div>
+              <div><h3>Banana Carrot Cupcake</h3><p>Soft banana carrot cupcake topped with chocolate chips and walnuts.</p></div>
+              <div class="prices"><span class="size"></span><span class="price">&#8369;40</span></div>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section" id="per-serving">
+          <h2 class="script-title">Per Serving</h2>
+          <ul class="menu-list">
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/bread-pudding.jpg" alt="Bread Pudding" loading="lazy"></div>
+              <div><h3>Bread Pudding</h3><p>Soft, rich bread pudding topped with glazed fruits and walnuts.</p></div>
+              <div class="prices"><span class="size"></span><span class="price">&#8369;60</span></div>
+            </li>
+            <li class="item">
+              <div class="item__img"><img src="assets/menu/lasagna.jpg" alt="Lasagna" loading="lazy"></div>
+              <div><h3>Lasagna</h3><p>Layers of pasta with savory meat, mushrooms and carrots in a hearty sauce.</p></div>
+              <div class="prices"><span class="size"></span><span class="price">&#8369;150</span></div>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <img class="stain" src="assets/stains.webp" alt="" style="right:-6%;top:6%">
+    </div>
+    </section>
+
+    <section class="sec sec--about" id="about">
+    <header class="sec-hero">
+      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Story</span>
+      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
+      <div class="wrap">
+        <p class="sec-hero__eyebrow" data-anim="up">Our story</p>
+        <h2 class="script-title" data-anim="up">About Us</h2>
+        
+      </div>
+    </header>
+    <div class="wrap about">
+      <div class="about__text">
+        <p><strong>JacqueNgel</strong> is a neighborhood café on Rodriguez St. in Centro 6, Claveria, Cagayan &mdash; a cozy spot to slow down over a cold latte or share a hearty meal with friends and family.</p>
+        <p>Our drinks are made to order: iced coffee lattes, matcha and Thai milk tea, creamy fruit milks, fizzy fruit sodas and classic brewed iced teas. When you're hungry, we've got crispy fried chicken and porkchop meals, loaded nachos and fries, lasagna, and homemade-style cookies, cupcakes and bread pudding.</p>
+        <p>Whether you're grabbing a quick drink or staying a while, we'd love to have you. Come say hi!</p>
+        <p><a class="btn" href="#menu">See the Menu</a></p>
+      </div>
+      <div class="about__photos" aria-hidden="true">
+        <div class="about__col" data-py="-0.12">
+          <img src="assets/menu/iced-caramel-latte.jpg" alt="" loading="lazy">
+          <img src="assets/menu/fried-chicken-salad.jpg" alt="" loading="lazy">
+        </div>
+        <div class="about__col" data-py="0.1">
+          <img src="assets/menu/matcha-latte.jpg" alt="" loading="lazy">
+          <img src="assets/menu/lasagna.jpg" alt="" loading="lazy">
+        </div>
+        <div class="about__col" data-py="-0.2">
+          <img src="assets/menu/strawberry-milk.jpg" alt="" loading="lazy">
+          <img src="assets/menu/chocolate-cookies.jpg" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <section class="sec sec--contact" id="contact">
+    <header class="sec-hero">
+      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Visit</span>
+      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
+      <div class="wrap">
+        <p class="sec-hero__eyebrow" data-anim="up">Find us</p>
+        <h2 class="script-title" data-anim="up">Visit Us</h2>
+        <p class="sec-hero__sub" data-anim="up">Drop by for a drink or a meal, or message us on Facebook.</p>
+      </div>
+    </header>
+    <div class="wrap contact">
+      <div class="contact__info">
+        <div class="card">
+          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+          <div>
+            <h2>Location</h2>
+            <p>Rodriguez St., Centro 6, Claveria, Cagayan</p>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=18.6108531,121.0857476" target="_blank" rel="noopener">Get directions</a> &middot; <a href="https://maps.google.com/?cid=17739842546133205343" target="_blank" rel="noopener">View on Google Maps</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg></span>
+          <div>
+            <h2>Facebook</h2>
+            <p>Follow us for news and new drinks, or send us a message.</p>
+            <a href="https://www.facebook.com/jacquengel" target="_blank" rel="noopener">facebook.com/jacquengel</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9zM3 20h16v2H3v-2zM8 2c1 1 1 2 0 3s-1 2 0 3H6.5c-1-1-1-2 0-3s1-2 0-3H8zm4 0c1 1 1 2 0 3s-1 2 0 3h-1.5c-1-1-1-2 0-3s1-2 0-3H12z"/></svg></span>
+          <div>
+            <h2>Hungry already?</h2>
+            <p>Browse drinks, meals and treats before you come.</p>
+            <a href="#menu">View our menu</a>
+          </div>
+        </div>
+      </div>
+      <div class="map">
+        <iframe title="Map to JacqueNgel" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=18.6108531,121.0857476&amp;z=17&amp;output=embed"></iframe>
+      </div>
+    </div>
     </section>
   </main>
 
@@ -171,7 +495,7 @@
       <span class="dot">&middot;</span>
       <span>&copy; 2027 JacqueNgel. All rights reserved.</span>
       <span class="dot">&middot;</span>
-      <a href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Rodriguez St., Centro 6, Claveria, Cagayan</a>
+      <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Rodriguez St., Centro 6, Claveria, Cagayan</a>
     </div>
   </footer>
   <script src="site.js"></script>

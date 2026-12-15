@@ -20,6 +20,38 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/menu",
+        "destination": "/#menu",
+        "type": 301
+      },
+      {
+        "source": "/about",
+        "destination": "/#about",
+        "type": 301
+      },
+      {
+        "source": "/contact",
+        "destination": "/#contact",
+        "type": 301
+      },
+      {
+        "source": "/menu.html",
+        "destination": "/#menu",
+        "type": 301
+      },
+      {
+        "source": "/about.html",
+        "destination": "/#about",
+        "type": 301
+      },
+      {
+        "source": "/contact.html",
+        "destination": "/#contact",
+        "type": 301
+      }
     ]
   }
 }

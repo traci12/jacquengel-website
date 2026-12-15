@@ -13,7 +13,7 @@ CUP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 
 SITE = "https://jacquengel.web.app"
 PIN_LAT, PIN_LNG = 18.6108531, 121.0857476
 PLACE_URL = "https://maps.google.com/?cid=17739842546133205343"
-CLEAN = {"index.html": "/", "menu.html": "/menu", "about.html": "/about", "contact.html": "/contact"}
+CLEAN = {"index.html": "/"}
 
 # Business details Google reads for Search and Maps.
 BUSINESS_JSON = """{
@@ -40,12 +40,12 @@ BUSINESS_JSON = """{
   "sameAs": ["https://www.facebook.com/jacquengel"]
 }""" % {"site": SITE, "lat": PIN_LAT, "lng": PIN_LNG, "map": PLACE_URL}
 
-PAGES = [("index.html", "Home"), ("menu.html", "Menu"), ("about.html", "About"), ("contact.html", "Contact")]
+PAGES = [("home", "Home"), ("menu", "Menu"), ("about", "About"), ("contact", "Contact")]
 
 
 def page(filename, title, desc, body):
     nav = "\n".join(
-        f'        <a href="{f}"{" aria-current=\"page\"" if f == filename else ""}>{n}</a>' for f, n in PAGES)
+        f'        <a href="#{f}" data-spy="{f}"{" aria-current=\"true\"" if f == "home" else ""}>{n}</a>' for f, n in PAGES)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -76,9 +76,10 @@ def page(filename, title, desc, body):
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
   <header class="site-header">
     <div class="wrap site-header__inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="#home">
         <img src="assets/logo.webp" alt="">
         <span>JACQUENGEL</span>
       </a>
@@ -99,7 +100,7 @@ def page(filename, title, desc, body):
       <span class="dot">&middot;</span>
       <span>&copy; 2027 JacqueNgel. All rights reserved.</span>
       <span class="dot">&middot;</span>
-      <a href="contact.html">{PIN_SVG}{ADDRESS}</a>
+      <a href="#contact">{PIN_SVG}{ADDRESS}</a>
     </div>
   </footer>
   <script src="site.js"></script>
@@ -218,13 +219,13 @@ def render_col(sections):
 # ---------------- Pages ----------------
 MIN_PRICE = {sid: min(pr for it in items for _, pr in it[3]) for col in (MENU_LEFT, MENU_RIGHT) for sid, _, items in col}
 featured_tiles = "\n".join(
-    f"""          <li class="gcard"><a href="menu.html#{sid}">
+    f"""          <li class="gcard"><a href="#{sid}">
             <span class="gcard__img"><img src="assets/{img}" alt="" loading="lazy" data-inner></span>
             <span class="gcard__meta"><span class="gcard__num">{i:02d}</span><span class="gcard__from">from &#8369;{MIN_PRICE[sid]}</span></span>
             <span class="gcard__name">{e(name)}</span>
           </a></li>""" for i, (sid, name, img, illus) in enumerate(FEATURED, 1))
 
-home = f"""    <section class="scene" data-scene>
+home = f"""    <section class="scene" id="home" data-scene>
       <div class="scene__sticky">
         <img class="sc-stain sc-stain--a" src="assets/stains.webp" alt="" aria-hidden="true" data-x="-7" data-y="-9" data-s="1.5" data-r="-20">
         <img class="sc-stain sc-stain--b" src="assets/stains.webp" alt="" aria-hidden="true" data-x="8" data-y="10" data-s="1.6" data-r="30">
@@ -233,8 +234,8 @@ home = f"""    <section class="scene" data-scene>
           <h1>Welcome to JacqueNgel</h1>
           <p>Handcrafted coffee, milk tea lattes, fruit drinks and comfort food &mdash; made fresh in Claveria, Cagayan.</p>
           <div class="hero__actions">
-            <a class="btn" href="menu.html">View Our Menu</a>
-            <a class="btn btn--ghost" href="contact.html">Visit Us</a>
+            <a class="btn" href="#menu">View Our Menu</a>
+            <a class="btn btn--ghost" href="#contact">Visit Us</a>
           </div>
         </div>
         <div class="sc-layer" aria-hidden="true">
@@ -258,7 +259,7 @@ home = f"""    <section class="scene" data-scene>
             <p class="gallery__eyebrow">Featured Menu</p>
             <h2 id="featured-title">Something for every craving</h2>
           </div>
-          <a class="btn btn--ghost" href="menu.html">View all</a>
+          <a class="btn btn--ghost" href="#menu">View all</a>
         </div>
         <ul class="gallery__track" data-track>
 {featured_tiles}
@@ -267,13 +268,21 @@ home = f"""    <section class="scene" data-scene>
       </div>
     </section>"""
 
-menu = f"""    <section class="page-hero">
+menu = f"""    <section class="sec sec--menu" id="menu">
+    <header class="sec-hero">
+      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Menu</span>
+      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
-        <h1 class="script-title">Our Menu</h1>
-        <p>Drinks, meals and sweet treats &mdash; all prices in Philippine pesos.</p>
+        <p class="sec-hero__eyebrow" data-anim="up">Drinks &middot; Meals &middot; Treats</p>
+        <h2 class="script-title" data-anim="up">Our Menu</h2>
+        <p class="sec-hero__sub" data-anim="up">All prices in Philippine pesos.</p>
       </div>
-    </section>
-
+    </header>
+    <nav class="menu-chips" aria-label="Menu sections">
+      <div class="wrap menu-chips__row" data-chips>
+{{CHIPS}}
+      </div>
+    </nav>
     <div class="wrap menu-grid">
       <img class="stain" src="assets/stains.webp" alt="" style="left:28%;top:55%">
       <div class="menu-col">
@@ -283,40 +292,55 @@ menu = f"""    <section class="page-hero">
 {render_col(MENU_RIGHT)}
       </div>
       <img class="stain" src="assets/stains.webp" alt="" style="right:-6%;top:6%">
-    </div>"""
+    </div>
+    </section>"""
 
-about = """    <section class="page-hero">
+about = """    <section class="sec sec--about" id="about">
+    <header class="sec-hero">
+      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Story</span>
+      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
-        <h1 class="script-title">About Us</h1>
+        <p class="sec-hero__eyebrow" data-anim="up">Our story</p>
+        <h2 class="script-title" data-anim="up">About Us</h2>
+        
       </div>
-    </section>
-
+    </header>
     <div class="wrap about">
       <div class="about__text">
         <p><strong>JacqueNgel</strong> is a neighborhood café on Rodriguez St. in Centro 6, Claveria, Cagayan &mdash; a cozy spot to slow down over a cold latte or share a hearty meal with friends and family.</p>
         <p>Our drinks are made to order: iced coffee lattes, matcha and Thai milk tea, creamy fruit milks, fizzy fruit sodas and classic brewed iced teas. When you're hungry, we've got crispy fried chicken and porkchop meals, loaded nachos and fries, lasagna, and homemade-style cookies, cupcakes and bread pudding.</p>
         <p>Whether you're grabbing a quick drink or staying a while, we'd love to have you. Come say hi!</p>
-        <p><a class="btn" href="menu.html">See the Menu</a></p>
+        <p><a class="btn" href="#menu">See the Menu</a></p>
       </div>
       <div class="about__photos" aria-hidden="true">
-        <img src="assets/menu/iced-caramel-latte.jpg" alt="">
-        <img src="assets/menu/matcha-latte.jpg" alt="">
-        <img src="assets/menu/strawberry-milk.jpg" alt="">
-        <img src="assets/menu/fried-chicken-salad.jpg" alt="">
-        <img src="assets/menu/lasagna.jpg" alt="">
-        <img src="assets/menu/chocolate-cookies.jpg" alt="">
+        <div class="about__col" data-py="-0.12">
+          <img src="assets/menu/iced-caramel-latte.jpg" alt="" loading="lazy">
+          <img src="assets/menu/fried-chicken-salad.jpg" alt="" loading="lazy">
+        </div>
+        <div class="about__col" data-py="0.1">
+          <img src="assets/menu/matcha-latte.jpg" alt="" loading="lazy">
+          <img src="assets/menu/lasagna.jpg" alt="" loading="lazy">
+        </div>
+        <div class="about__col" data-py="-0.2">
+          <img src="assets/menu/strawberry-milk.jpg" alt="" loading="lazy">
+          <img src="assets/menu/chocolate-cookies.jpg" alt="" loading="lazy">
+        </div>
       </div>
-    </div>"""
+    </div>
+    </section>"""
 
 PIN = "18.6108531,121.0857476"  # JacqueNgel pin on Google Maps
 PLACE_CID = "17739842546133205343"  # Google Maps place id (cid) for JacqueNgel
-contact = f"""    <section class="page-hero">
+contact = f"""    <section class="sec sec--contact" id="contact">
+    <header class="sec-hero">
+      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Visit</span>
+      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
-        <h1 class="script-title">Visit Us</h1>
-        <p>Drop by for a drink or a meal, or message us on Facebook.</p>
+        <p class="sec-hero__eyebrow" data-anim="up">Find us</p>
+        <h2 class="script-title" data-anim="up">Visit Us</h2>
+        <p class="sec-hero__sub" data-anim="up">Drop by for a drink or a meal, or message us on Facebook.</p>
       </div>
-    </section>
-
+    </header>
     <div class="wrap contact">
       <div class="contact__info">
         <div class="card">
@@ -340,7 +364,7 @@ contact = f"""    <section class="page-hero">
           <div>
             <h2>Hungry already?</h2>
             <p>Browse drinks, meals and treats before you come.</p>
-            <a href="menu.html">View our menu</a>
+            <a href="#menu">View our menu</a>
           </div>
         </div>
       </div>
@@ -348,14 +372,14 @@ contact = f"""    <section class="page-hero">
         <iframe title="Map to JacqueNgel" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           src="https://maps.google.com/maps?q={PIN}&amp;z=17&amp;output=embed"></iframe>
       </div>
-    </div>"""
+    </div>
+    </section>"""
 
-files = {
-    "index.html": ("JacqueNgel — Café in Claveria, Cagayan", "JacqueNgel café: coffee, milk tea, fruit drinks and comfort food in Claveria, Cagayan.", home),
-    "menu.html": ("Menu — JacqueNgel", "The JacqueNgel menu: coffee lattes, milk tea, fruit milk, iced tea, fruit soda, meals and treats.", menu),
-    "about.html": ("About — JacqueNgel", "About JacqueNgel, a café in Claveria, Cagayan.", about),
-    "contact.html": ("Contact — JacqueNgel", "Find JacqueNgel at Rodriguez St., Centro 6, Claveria, Cagayan.", contact),
-}
-for fn, (t, d, b) in files.items():
-    (OUT / fn).write_text(page(fn, t, d, b), encoding="utf-8")
-    print("wrote", fn)
+CHIPS = "\n".join(f'        <a class="chip" href="#{sid}" data-chip="{sid}">{e(title)}</a>' for col in (MENU_LEFT, MENU_RIGHT) for sid, title, _ in col)
+ORDER = [sid for sid, *_ in FEATURED]
+CHIPS = "\n".join(sorted(CHIPS.split("\n"), key=lambda l: ORDER.index(l.split('data-chip="')[1].split('"')[0]) if l.split('data-chip="')[1].split('"')[0] in ORDER else 99))
+menu = menu.replace("{CHIPS}", CHIPS)
+body = home + "\n\n" + menu + "\n\n" + about + "\n\n" + contact
+(OUT / "index.html").write_text(page("index.html", "JacqueNgel — Café in Claveria, Cagayan",
+    "JacqueNgel café in Claveria, Cagayan: iced coffee, milk tea lattes, fruit drinks, meals and treats. See the menu and find us.", body), encoding="utf-8")
+print("wrote index.html")
