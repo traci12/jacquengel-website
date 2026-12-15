@@ -130,9 +130,10 @@ document.querySelectorAll('.carousel').forEach(carousel => {
     for (const c of cards) {
       const b = c.getBoundingClientRect();
       const d = ((b.left + b.width / 2) - vw / 2) / vw; // -0.5 … 0.5 across the screen
-      c.style.transform = `translate3d(0, ${(Math.abs(d) * 46).toFixed(1)}px, 0) rotate(${(d * 6).toFixed(2)}deg)`;
-      const img = c.querySelector('[data-inner]');
-      if (img) img.style.transform = `translate3d(${(-d * 18).toFixed(2)}%, 0, 0)`;
+      // Cards fade and shrink toward the screen edges, full and sharp in the middle.
+      const far = Math.min(1, Math.abs(d) * 2);
+      c.style.opacity = (1 - far * 0.85).toFixed(3);
+      c.style.transform = `translate3d(0, ${(far * 30).toFixed(1)}px, 0) scale(${(1 - far * 0.22).toFixed(3)})`;
     }
   };
   const request = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
