@@ -11,6 +11,36 @@ PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-
 DL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM4 18h16v2H4v-2z"/></svg>'
 CUP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9zM3 20h16v2H3v-2zM8 2c1 1 1 2 0 3s-1 2 0 3H6.5c-1-1-1-2 0-3s1-2 0-3H8zm4 0c1 1 1 2 0 3s-1 2 0 3h-1.5c-1-1-1-2 0-3s1-2 0-3H12z"/></svg>'
 
+SITE = "https://jacquengel.web.app"
+PIN_LAT, PIN_LNG = 18.6108531, 121.0857476
+PLACE_URL = "https://maps.google.com/?cid=17739842546133205343"
+CLEAN = {"index.html": "/", "menu.html": "/menu", "about.html": "/about", "contact.html": "/contact"}
+
+# Business details Google reads for Search and Maps.
+BUSINESS_JSON = """{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "JacqueNgel",
+  "url": "%(site)s/",
+  "logo": "%(site)s/assets/logo.png",
+  "image": "%(site)s/assets/share.jpg",
+  "description": "Café in Claveria, Cagayan serving iced coffee, milk tea lattes, fruit milk, iced tea, fruit soda and comfort food.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rodriguez St., Centro 6",
+    "addressLocality": "Claveria",
+    "addressRegion": "Cagayan",
+    "addressCountry": "PH"
+  },
+  "geo": {"@type": "GeoCoordinates", "latitude": %(lat)s, "longitude": %(lng)s},
+  "hasMap": "%(map)s",
+  "hasMenu": "%(site)s/menu",
+  "servesCuisine": ["Coffee", "Milk tea", "Filipino"],
+  "priceRange": "₱30–₱150",
+  "currenciesAccepted": "PHP",
+  "sameAs": ["https://www.facebook.com/jacquengel"]
+}""" % {"site": SITE, "lat": PIN_LAT, "lng": PIN_LNG, "map": PLACE_URL}
+
 PAGES = [("index.html", "Home"), ("menu.html", "Menu"), ("about.html", "About"), ("contact.html", "Contact")]
 
 
@@ -24,7 +54,23 @@ def page(filename, title, desc, body):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{desc}">
-  <link rel="icon" href="assets/logo.png">
+  <link rel="canonical" href="{SITE}{CLEAN[filename]}">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#311402">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JacqueNgel">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="{SITE}{CLEAN[filename]}">
+  <meta property="og:image" content="{SITE}/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_PH">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{BUSINESS_JSON}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
@@ -34,7 +80,7 @@ def page(filename, title, desc, body):
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html">
-        <img src="assets/logo.png" alt="">
+        <img src="assets/logo.webp" alt="">
         <span>JACQUENGEL</span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
@@ -148,7 +194,7 @@ def render_item(name, desc, photo, prices):
     if photo:
         img = f'<div class="item__img"><img src="assets/menu/{photo}.jpg" alt="{e(name)}" loading="lazy"></div>'
     else:
-        img = '<div class="item__img item__img--none"><img src="assets/cup-iced.png" alt="" loading="lazy"></div>'
+        img = '<div class="item__img item__img--none"><img src="assets/cup-iced.webp" alt="" loading="lazy"></div>'
     rows = "".join(f'<span class="size">{e(s)}</span><span class="price">&#8369;{p}</span>' for s, p in prices)
     return f"""            <li class="item">
               {img}
@@ -179,9 +225,9 @@ featured_tiles = "\n".join(
 
 home = f"""    <section class="hero">
       <div class="wrap" style="position:relative">
-        <img class="hero__cup hero__cup--hot" src="assets/cup-hot.png" alt="">
-        <img class="hero__cup hero__cup--iced" src="assets/cup-iced.png" alt="">
-        <img class="hero__logo" src="assets/logo.png" alt="JacqueNgel logo">
+        <img class="hero__cup hero__cup--hot" src="assets/cup-hot.webp" alt="">
+        <img class="hero__cup hero__cup--iced" src="assets/cup-iced.webp" alt="">
+        <img class="hero__logo" src="assets/logo.webp" alt="JacqueNgel logo">
         <h1>Welcome to JacqueNgel</h1>
         <p>Handcrafted coffee, milk tea lattes, fruit drinks and comfort food &mdash; made fresh in Claveria, Cagayan.</p>
         <div class="hero__actions">
@@ -236,14 +282,14 @@ menu = f"""    <section class="page-hero">
     </section>
 
     <div class="wrap menu-grid">
-      <img class="stain" src="assets/stains.png" alt="" style="left:28%;top:55%">
+      <img class="stain" src="assets/stains.webp" alt="" style="left:28%;top:55%">
       <div class="menu-col">
 {render_col(MENU_LEFT)}
       </div>
       <div class="menu-col">
 {render_col(MENU_RIGHT)}
       </div>
-      <img class="stain" src="assets/stains.png" alt="" style="right:-6%;top:6%">
+      <img class="stain" src="assets/stains.webp" alt="" style="right:-6%;top:6%">
     </div>"""
 
 about = """    <section class="page-hero">

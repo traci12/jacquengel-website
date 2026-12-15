@@ -17,7 +17,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
   font-family: Roboto, system-ui, sans-serif;
   color: var(--ink);
-  background: var(--paper) url("assets/paper.jpg") center top / cover fixed;
+  background: var(--paper) url("assets/paper.webp") center top / cover fixed;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   display: flex; flex-direction: column;
@@ -36,7 +36,7 @@ a { color: inherit; }
 /* ---------- Top header (the brown doodle strip) ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 20;
-  background: var(--strip) url("assets/doodles.jpg") center / 420px auto repeat;
+  background: var(--strip) url("assets/doodles.webp") center / 420px auto repeat;
   box-shadow: 0 3px 14px rgba(0, 0, 0, .3);
 }
 .site-header__inner {
