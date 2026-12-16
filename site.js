@@ -247,13 +247,19 @@ document.querySelectorAll('[data-directions]').forEach((link) => {
 });
 
 
-// Flip the sample rewards card; it also turns once on its own when first seen.
+// Flip the sample rewards card: tap shows the back, tap again shows the front.
 document.querySelectorAll('[data-flip]').forEach((card) => {
-  card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+  let tapped = false;
+  card.addEventListener('click', () => { tapped = true; card.classList.toggle('is-flipped'); });
+  // A one-time hint flip when first seen, skipped once the visitor taps.
   const io = new IntersectionObserver(([en]) => {
     if (!en.isIntersecting) return;
     io.disconnect();
-    setTimeout(() => { card.classList.add('is-flipped'); setTimeout(() => card.classList.remove('is-flipped'), 1800); }, 900);
+    setTimeout(() => {
+      if (tapped) return;
+      card.classList.add('is-flipped');
+      setTimeout(() => { if (!tapped) card.classList.remove('is-flipped'); }, 1800);
+    }, 900);
   }, { threshold: 0.6 });
   io.observe(card);
 });
