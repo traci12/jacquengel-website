@@ -40,7 +40,7 @@ BUSINESS_JSON = """{
   "sameAs": ["https://www.facebook.com/jacquengel"]
 }""" % {"site": SITE, "lat": PIN_LAT, "lng": PIN_LNG, "map": PLACE_URL}
 
-PAGES = [("home", "Home"), ("menu", "Menu"), ("about", "About"), ("contact", "Contact")]
+PAGES = [("home", "Home"), ("menu", "Menu"), ("about", "About"), ("rewards", "Rewards"), ("contact", "Contact")]
 
 
 def page(filename, title, desc, body):
@@ -331,6 +331,59 @@ about = """    <section class="sec sec--about" id="about">
 
 PIN = "18.6108531,121.0857476"  # JacqueNgel pin on Google Maps
 PLACE_CID = "17739842546133205343"  # Google Maps place id (cid) for JacqueNgel
+rewards = """    <section class="sec sec--rewards" id="rewards">
+    <header class="sec-hero">
+      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Rewards</span>
+      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
+      <div class="wrap">
+        <p class="sec-hero__eyebrow" data-anim="up">Loyalty card</p>
+        <h2 class="script-title" data-anim="up">JacqueNgel Rewards</h2>
+        <p class="sec-hero__sub" data-anim="up">Every order brings you closer to your next treat. Collect points with your Rewards Value Card and use them like cash on your next visit.</p>
+      </div>
+    </header>
+    <div class="wrap rewards">
+      <div class="rewards__card" data-anim="zoom">
+        <button class="flip" type="button" data-flip aria-label="Flip the sample card to see the other side">
+          <span class="flip__inner">
+            <img class="flip__face flip__front" src="assets/rewards/sample-card-front.webp" width="694" height="454" alt="Front of the JacqueNgel Rewards Value Card">
+            <img class="flip__face flip__back" src="assets/rewards/sample-card-back.webp" width="694" height="454" alt="Back of the JacqueNgel Rewards Value Card with menu QR code, earning rules and barcode">
+          </span>
+        </button>
+        <p class="rewards__badge">Sample card &middot; tap to flip</p>
+        <div class="rewards__dl">
+          <a class="btn" href="assets/rewards/sample-card-front.png" download="jacquengel-sample-rewards-card-front.png">Download front</a>
+          <a class="btn btn--ghost" href="assets/rewards/sample-card-back.png" download="jacquengel-sample-rewards-card-back.png">Download back</a>
+        </div>
+        <p class="rewards__note">This is a <strong>sample</strong> for reference only. Its barcode is not a working card and can't earn or spend points. Get your own card at the counter.</p>
+      </div>
+
+      <div class="rewards__info">
+        <ol class="steps">
+          <li data-anim="up"><span class="steps__n">1</span><div><h3>Get your card</h3><p>Ask our cashier for a JacqueNgel Rewards Value Card. Each card has its own barcode and code starting with <strong>JN</strong>.</p></div></li>
+          <li data-anim="up" style="--d:.08s"><span class="steps__n">2</span><div><h3>Earn as you order</h3><p>Show your card every time you order. You earn <strong>1 point for every &#8369;100</strong> you pay. Extra pesos carry over, so &#8369;150 today and &#8369;50 next time still adds up to another point.</p></div></li>
+          <li data-anim="up" style="--d:.16s"><span class="steps__n">3</span><div><h3>Spend like cash</h3><p>Each point is worth <strong>&#8369;1 off</strong>. Tell the cashier how many points to use and they come straight off your bill.</p></div></li>
+        </ol>
+        <div class="rewards__facts" data-anim="up">
+          <div><strong>&#8369;100</strong><span>= 1 point</span></div>
+          <div><strong>1 point</strong><span>= &#8369;1 off</span></div>
+          <div><strong>0</strong><span>sign-up needed</span></div>
+        </div>
+        <details class="faq" data-anim="up">
+          <summary>How do I check my points?</summary>
+          <p>Hand your card to the cashier. They scan the barcode and tell you your balance before you pay.</p>
+        </details>
+        <details class="faq" data-anim="up">
+          <summary>What if I lose my card?</summary>
+          <p>Points stay on the card, so keep it safe like cash. Cards are non-transferable and remain the property of JacqueNgel.</p>
+        </details>
+        <details class="faq" data-anim="up">
+          <summary>What's the QR code on the back for?</summary>
+          <p>Scan it with your phone camera to open our menu at jacquengel.web.app.</p>
+        </details>
+      </div>
+    </div>
+    </section>"""
+
 contact = f"""    <section class="sec sec--contact" id="contact">
     <header class="sec-hero">
       <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Visit</span>
@@ -389,7 +442,7 @@ CHIPS = "\n".join(f'        <a class="chip" href="#{sid}" data-chip="{sid}">{e(t
 ORDER = [sid for sid, *_ in FEATURED]
 CHIPS = "\n".join(sorted(CHIPS.split("\n"), key=lambda l: ORDER.index(l.split('data-chip="')[1].split('"')[0]) if l.split('data-chip="')[1].split('"')[0] in ORDER else 99))
 menu = menu.replace("{CHIPS}", CHIPS)
-body = home + "\n\n" + menu + "\n\n" + about + "\n\n" + contact
+body = home + "\n\n" + menu + "\n\n" + about + "\n\n" + rewards + "\n\n" + contact
 (OUT / "index.html").write_text(page("index.html", "JacqueNgel — Café in Claveria, Cagayan",
     "JacqueNgel café in Claveria, Cagayan: iced coffee, milk tea lattes, fruit drinks, meals and treats. See the menu and find us.", body), encoding="utf-8")
 print("wrote index.html")

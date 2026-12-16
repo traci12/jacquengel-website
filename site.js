@@ -245,3 +245,15 @@ document.querySelectorAll('[data-directions]').forEach((link) => {
     );
   });
 });
+
+
+// Flip the sample rewards card; it also turns once on its own when first seen.
+document.querySelectorAll('[data-flip]').forEach((card) => {
+  card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+  const io = new IntersectionObserver(([en]) => {
+    if (!en.isIntersecting) return;
+    io.disconnect();
+    setTimeout(() => { card.classList.add('is-flipped'); setTimeout(() => card.classList.remove('is-flipped'), 1800); }, 900);
+  }, { threshold: 0.6 });
+  io.observe(card);
+});
