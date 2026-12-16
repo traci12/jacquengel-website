@@ -354,7 +354,7 @@ rewards = """    <section class="sec sec--rewards" id="rewards">
           <a class="btn" href="assets/rewards/sample-card-front.png" download="jacquengel-sample-rewards-card-front.png">Download front</a>
           <a class="btn btn--ghost" href="assets/rewards/sample-card-back.png" download="jacquengel-sample-rewards-card-back.png">Download back</a>
         </div>
-        <p class="rewards__note">This is a <strong>sample</strong> for reference only. Its barcode is not a working card and can't earn or spend points. Get your own card at the counter.</p>
+        <p class="rewards__note">This is a <strong>sample</strong> of our Rewards Value Card for reference. Get your own card at the counter.</p>
       </div>
 
       <div class="rewards__info">
