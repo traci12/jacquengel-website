@@ -598,3 +598,116 @@ img { max-width: 100%; height: auto; }
   .sc-cup--iced { top: 11%; right: -3%; width: 56px; }
   .sc-p3, .sc-p4 { bottom: 2%; }
 }
+
+/* ================= Visual redesign (UI UX Pro Max: Soft UI Evolution + Bento) ================= */
+:root {
+  --shadow-1: 0 1px 2px rgba(47,27,11,.06), 0 4px 12px rgba(47,27,11,.08);
+  --shadow-2: 0 2px 4px rgba(47,27,11,.08), 0 14px 32px rgba(47,27,11,.16);
+  --line: rgba(88,35,24,.12);
+}
+
+/* ---------- Menu: photo cards by category ---------- */
+.menu-cats { display: grid; gap: clamp(2.2rem, 5vw, 3.5rem); padding: 1.5rem 0 3rem; }
+.mcat__head { display: flex; align-items: center; gap: .9rem; padding-bottom: .9rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
+.mcat__thumb { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, var(--shadow-1); }
+.mcat__head .script-title { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.1; }
+.mcat__meta { margin-left: auto; font-weight: 700; font-size: .9rem; color: var(--accent-text); white-space: nowrap; }
+.mcat__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
+.mcard {
+  display: grid; grid-template-columns: 104px 1fr; gap: 1rem; padding: .8rem; align-items: start;
+  background: rgba(255,255,255,.82); border-radius: 18px; box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s;
+}
+.mcard:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); background: #fff; }
+.mcard__img { width: 104px; height: 104px; border-radius: 14px; overflow: hidden; background: #efe9e3; }
+.mcard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
+.mcard:hover .mcard__img img { transform: scale(1.08); }
+.mcard__img--none { display: grid; place-items: center; }
+.mcard__img--none img { width: 56%; height: auto; object-fit: contain; opacity: .5; }
+.mcard__body h4 { margin: .15rem 0 .3rem; font-size: 1.08rem; line-height: 1.25; color: var(--ink); }
+.mcard__body p { margin: 0; font-size: .93rem; line-height: 1.45; color: #4a3424; }
+.mcard__prices { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.mcard__price {
+  display: inline-flex; align-items: baseline; gap: .35rem; padding: .3rem .7rem; border-radius: 999px;
+  background: var(--heading); color: #fff; font-weight: 700; font-size: .98rem;
+}
+.mcard__price small { font-size: .74rem; font-weight: 700; color: var(--gold-soft); }
+.motion .mcard.reveal.is-in:hover { transform: translateY(-3px); }
+@media (max-width: 600px) {
+  .mcard { grid-template-columns: 84px 1fr; gap: .8rem; padding: .7rem; }
+  .mcard__img { width: 84px; height: 84px; }
+  .mcat__thumb { width: 42px; height: 42px; }
+  .mcat__meta { font-size: .8rem; }
+}
+
+/* ---------- About: bento grid ---------- */
+.bento {
+  display: grid; gap: 1rem; padding-bottom: 1rem;
+  grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(170px, auto);
+}
+.bento__story {
+  grid-column: span 2; grid-row: span 2; padding: clamp(1.4rem, 3vw, 2.2rem);
+  background: rgba(255,255,255,.85); border-radius: 24px; box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line);
+}
+.bento__story p { margin: 0 0 1rem; line-height: 1.6; }
+.bento__lead { font-family: var(--script); font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.3 !important; color: var(--heading); }
+.bento__tile { margin: 0; border-radius: 24px; overflow: hidden; position: relative; box-shadow: var(--shadow-1); }
+.bento__photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
+.bento__photo:hover img { transform: scale(1.06); }
+.bento__photo--big { grid-column: span 2; }
+.bento__photo figcaption {
+  position: absolute; left: .8rem; bottom: .8rem; padding: .35rem .8rem; border-radius: 999px;
+  background: rgba(49,20,2,.78); color: #fff; font-weight: 700; font-size: .85rem; backdrop-filter: blur(6px);
+}
+.bento__stat { display: flex; flex-direction: column; justify-content: center; padding: 1.4rem; background: var(--gold); color: var(--strip); }
+.bento__stat strong { font-family: var(--script); font-weight: 400; font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1; }
+.bento__stat span { font-weight: 700; margin-top: .3rem; }
+.bento__stat--dark { background: var(--strip) url("assets/doodles.webp") center / 300px auto; color: #fff; }
+.bento__stat--dark strong { color: var(--gold-soft); }
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(150px, auto); }
+  .bento__story, .bento__photo--big { grid-column: span 2; }
+  .bento__story { grid-row: auto; }
+}
+
+/* ---------- Rewards: dark band so the page alternates light / dark ---------- */
+.sec--rewards { background: var(--strip) url("assets/doodles.webp") center / 460px auto; color: var(--cream); padding-bottom: 5rem; }
+.sec--rewards::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 25% 40%, rgba(233,185,141,.18), transparent 60%); pointer-events: none; }
+.sec--rewards .sec-hero__word { -webkit-text-stroke-color: rgba(233,185,141,.18); }
+.sec--rewards .sec-hero__stain { opacity: .12; }
+.sec--rewards .sec-hero__eyebrow { color: var(--gold); }
+.sec--rewards .script-title { color: #fff; }
+.sec--rewards .sec-hero__sub { color: var(--cream); }
+.sec--rewards .rewards { position: relative; }
+.sec--rewards .rewards__badge { background: var(--gold); color: var(--strip); }
+.sec--rewards .rewards__note { color: var(--cream); opacity: 1; }
+.sec--rewards .flip__face { box-shadow: 0 24px 50px rgba(0,0,0,.5); }
+.sec--rewards .rewards__facts div { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(233,185,141,.35); }
+.sec--rewards .faq { background: rgba(255,255,255,.92); }
+
+/* ---------- Footer: three columns ---------- */
+.site-footer { font-size: 1rem; }
+.foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; padding: 3rem 0 2rem; }
+.foot .brand img { width: 52px; }
+.foot .brand span { font-size: 1.7rem; }
+.foot__brand p { margin: .9rem 0; max-width: 22rem; line-height: 1.55; color: var(--cream); opacity: .9; }
+.foot__col h2 { margin: 0 0 .6rem; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.foot__col { display: flex; flex-direction: column; align-items: flex-start; }
+.foot__col p { display: flex; gap: .5rem; margin: 0 0 .4rem; line-height: 1.5; }
+.foot__col p svg { margin-top: 3px; }
+.site-footer .foot a { color: var(--cream); }
+.site-footer .foot a:hover { color: var(--gold-soft); }
+.foot__bar { border-top: 1px solid rgba(233,185,141,.2); padding: 1rem 0; font-size: .88rem; color: var(--cream); opacity: .85; }
+@media (max-width: 760px) {
+  .foot { grid-template-columns: 1fr; gap: 1.4rem; padding: 2.4rem 0 1.4rem; }
+}
+
+/* Fixes: readable text on light cards inside the dark Rewards band; bento tiles stay near photo size */
+.sec--rewards .steps li, .sec--rewards .faq { color: var(--ink); }
+.bento { grid-auto-rows: minmax(220px, auto); }
+.bento__story { grid-row: span 2; }
+@media (max-width: 900px) {
+  .bento { grid-auto-rows: auto; }
+  .bento__story { grid-row: auto; }
+  .bento__tile { height: 170px; }
+}

@@ -99,13 +99,27 @@ def page(filename, title, desc, body):
   </main>
 
   <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <a href="{FB_URL}" target="_blank" rel="noopener">{FB_SVG}{FB_TEXT}</a>
-      <span class="dot">&middot;</span>
-      <span>&copy; 2027 JacqueNgel. All rights reserved.</span>
-      <span class="dot">&middot;</span>
-      <a href="#contact">{PIN_SVG}{ADDRESS}</a>
+    <div class="wrap foot">
+      <div class="foot__brand">
+        <a class="brand" href="#home"><img src="assets/logo.webp" alt=""><span>JACQUENGEL</span></a>
+        <p>Iced lattes, milk tea, fruit sodas and comfort food in Claveria, Cagayan.</p>
+        <a class="foot__social" href="{FB_URL}" target="_blank" rel="noopener">{FB_SVG}{FB_TEXT}</a>
+      </div>
+      <nav class="foot__col" aria-label="Footer">
+        <h2>Explore</h2>
+        <a href="#menu">Menu</a>
+        <a href="#about">About us</a>
+        <a href="#rewards">Rewards card</a>
+        <a href="#contact">Visit us</a>
+      </nav>
+      <div class="foot__col">
+        <h2>Visit</h2>
+        <p>{PIN_SVG}<span>Rodriguez St., Centro 6,<br>Claveria, Cagayan</span></p>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan" target="_blank" rel="noopener">Get directions &rarr;</a>
+        <a href="https://m.me/jacquengel" target="_blank" rel="noopener">Message us on Messenger &rarr;</a>
+      </div>
     </div>
+    <div class="foot__bar"><div class="wrap">&copy; 2027 JacqueNgel. All rights reserved.</div></div>
   </footer>
   <script src="site.js?v={ASSET_V['site.js']}"></script>
 </body>
@@ -208,20 +222,49 @@ def render_item(name, desc, photo, prices):
             </li>"""
 
 
-def render_col(sections):
+def render_card(name, desc, photo, prices):
+    if photo:
+        img = f'<img src="assets/menu/{photo}.jpg" alt="{e(name)}" loading="lazy">'
+        cls = "mcard__img"
+    else:
+        img = '<img src="assets/cup-iced.webp" alt="" loading="lazy">'
+        cls = "mcard__img mcard__img--none"
+    tags = "".join(
+        f'<span class="mcard__price">{"<small>" + e(sz) + "</small>" if sz else ""}&#8369;{p}</span>' for sz, p in prices)
+    return f"""            <li class="mcard">
+              <div class="{cls}">{img}</div>
+              <div class="mcard__body">
+                <h4>{e(name)}</h4>
+                <p>{e(desc)}</p>
+                <div class="mcard__prices">{tags}</div>
+              </div>
+            </li>"""
+
+
+def render_menu():
+    cats = {sid: (title, items) for col in (MENU_LEFT, MENU_RIGHT) for sid, title, items in col}
+    order = [sid for sid, *_ in FEATURED if sid in cats] + [sid for sid in cats if sid not in [f[0] for f in FEATURED]]
     out = []
-    for sid, title, items in sections:
-        lis = "\n".join(render_item(*it) for it in items)
-        out.append(f"""        <section class="menu-section" id="{sid}">
-          <h2 class="script-title">{e(title)}</h2>
-          <ul class="menu-list">
-{lis}
-          </ul>
-        </section>""")
+    for sid in order:
+        title, items = cats[sid]
+        thumb = next((f[2] for f in FEATURED if f[0] == sid), None)
+        lo = min(p for it in items for _, p in it[3])
+        cards = "\n".join(render_card(*it) for it in items)
+        out.append(f"""      <section class="mcat" id="{sid}">
+        <header class="mcat__head">
+          {f'<img class="mcat__thumb" src="assets/{thumb}" alt="" loading="lazy">' if thumb else ''}
+          <h3 class="script-title">{e(title)}</h3>
+          <span class="mcat__meta">{len(items)} item{"s" if len(items) != 1 else ""} &middot; from &#8369;{lo}</span>
+        </header>
+        <ul class="mcat__grid">
+{cards}
+        </ul>
+      </section>""")
     return "\n".join(out)
 
 
 # ---------------- Pages ----------------
+ITEM_COUNT = sum(len(items) for col in (MENU_LEFT, MENU_RIGHT) for _, _, items in col)
 MIN_PRICE = {sid: min(pr for it in items for _, pr in it[3]) for col in (MENU_LEFT, MENU_RIGHT) for sid, _, items in col}
 featured_tiles = "\n".join(
     f"""          <li class="gcard"><a href="#{sid}">
@@ -293,19 +336,12 @@ menu = f"""    <section class="sec sec--menu" id="menu">
 {{CHIPS}}
       </div>
     </nav>
-    <div class="wrap menu-grid">
-      <img class="stain" src="assets/stains.webp" alt="" style="left:28%;top:55%">
-      <div class="menu-col">
-{render_col(MENU_LEFT)}
-      </div>
-      <div class="menu-col">
-{render_col(MENU_RIGHT)}
-      </div>
-      <img class="stain" src="assets/stains.webp" alt="" style="right:-6%;top:6%">
+    <div class="wrap menu-cats">
+{render_menu()}
     </div>
     </section>"""
 
-about = """    <section class="sec sec--about" id="about">
+about = f"""    <section class="sec sec--about" id="about">
     <header class="sec-hero">
       <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Story</span>
       <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
@@ -315,27 +351,21 @@ about = """    <section class="sec sec--about" id="about">
         
       </div>
     </header>
-    <div class="wrap about">
-      <div class="about__text">
-        <p><strong>JacqueNgel</strong> is a neighborhood café on Rodriguez St. in Centro 6, Claveria, Cagayan &mdash; a cozy spot to slow down over a cold latte or share a hearty meal with friends and family.</p>
-        <p>Our drinks are made to order: iced coffee lattes, matcha and Thai milk tea, creamy fruit milks, fizzy fruit sodas and classic brewed iced teas. When you're hungry, we've got crispy fried chicken and porkchop meals, loaded nachos and fries, lasagna, and homemade-style cookies, cupcakes and bread pudding.</p>
+    <div class="wrap bento">
+      <div class="bento__story" data-anim="up">
+        <p class="bento__lead">A cozy neighborhood caf&eacute; on Rodriguez St., Centro 6, Claveria &mdash; for a cold latte or a hearty meal with friends and family.</p>
+        <p>Our drinks are made to order: iced coffee lattes, matcha and Thai milk tea, creamy fruit milks, fizzy fruit sodas and classic brewed iced teas. Hungry? We've got crispy fried chicken and porkchop meals, loaded nachos and fries, lasagna, and homemade-style cookies, cupcakes and bread pudding.</p>
         <p>Whether you're grabbing a quick drink or staying a while, we'd love to have you. Come say hi!</p>
-        <p><a class="btn" href="#menu">See the Menu</a></p>
+        <a class="btn" href="#menu">See the Menu</a>
       </div>
-      <div class="about__photos" aria-hidden="true">
-        <div class="about__col" data-py="-0.12">
-          <img src="assets/menu/iced-caramel-latte.jpg" alt="" loading="lazy">
-          <img src="assets/menu/fried-chicken-salad.jpg" alt="" loading="lazy">
-        </div>
-        <div class="about__col" data-py="0.1">
-          <img src="assets/menu/matcha-latte.jpg" alt="" loading="lazy">
-          <img src="assets/menu/lasagna.jpg" alt="" loading="lazy">
-        </div>
-        <div class="about__col" data-py="-0.2">
-          <img src="assets/menu/strawberry-milk.jpg" alt="" loading="lazy">
-          <img src="assets/menu/chocolate-cookies.jpg" alt="" loading="lazy">
-        </div>
-      </div>
+      <figure class="bento__tile bento__photo" data-anim="up"><img src="assets/menu/iced-caramel-latte.jpg" alt="Iced caramel latte"><figcaption>Iced lattes</figcaption></figure>
+      <div class="bento__tile bento__stat" data-anim="up" style="--d:.06s"><strong>{ITEM_COUNT}</strong><span>drinks, meals &amp; treats</span></div>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.1s"><img src="assets/menu/fried-chicken-salad.jpg" alt="Fried chicken and salad"><figcaption>Hearty meals</figcaption></figure>
+      <div class="bento__tile bento__stat bento__stat--dark" data-anim="up" style="--d:.14s"><strong>&#8369;40</strong><span>drinks from</span></div>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.18s"><img src="assets/menu/chocolate-cookies.jpg" alt="Chocolate cookies"><figcaption>Sweet treats</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.22s"><img src="assets/menu/matcha-latte.jpg" alt="Matcha latte"><figcaption>Milk tea lattes</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.26s"><img src="assets/menu/strawberry-milk.jpg" alt="Strawberry milk"><figcaption>Fruit milks</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.3s"><img src="assets/menu/lasagna.jpg" alt="Lasagna"><figcaption>Lasagna</figcaption></figure>
     </div>
     </section>"""
 

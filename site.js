@@ -74,9 +74,8 @@ document.querySelectorAll('.carousel').forEach(carousel => {
       el.classList.add('reveal');
       if (cls) el.classList.add(cls);
     });
-    mark('.menu-col:first-of-type .item', 'reveal--left');
-    mark('.menu-col:last-of-type .item', 'reveal--right');
-    mark('.menu-section .script-title');
+    mark('.mcard');
+    mark('.mcat__head');
     mark('.about__text > *');
     const io = new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
