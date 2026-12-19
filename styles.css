@@ -715,3 +715,7 @@ img { max-width: 100%; height: auto; }
 /* Polish: balanced headings, no lone last words */
 h1, h2, h3, h4, .bento__lead { text-wrap: balance; }
 p, .pick__name { text-wrap: pretty; }
+
+[data-open-status] { display: inline-block; margin-top: .2rem; font-weight: 700; color: #8a2b14; }
+[data-open-status].is-open { color: #2f6b2a; }
+.foot__col p svg { width: 18px; height: 18px; fill: currentColor; flex: 0 0 auto; }

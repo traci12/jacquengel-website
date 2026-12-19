@@ -44,6 +44,7 @@ BUSINESS_JSON = """{
   "servesCuisine": ["Coffee", "Milk tea", "Filipino"],
   "priceRange": "₱30–₱150",
   "currenciesAccepted": "PHP",
+  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "08:00", "closes": "21:00"}],
   "sameAs": ["https://www.facebook.com/jacquengel"]
 }""" % {"site": SITE, "lat": PIN_LAT, "lng": PIN_LNG, "map": PLACE_URL}
 
@@ -118,6 +119,7 @@ def page(filename, title, desc, body):
       <div class="foot__col">
         <h2>Visit</h2>
         <p>{PIN_SVG}<span>Rodriguez St., Centro 6,<br>Claveria, Cagayan</span></p>
+        <p>{CLOCK_SVG}<span>Open daily, 8am&ndash;9pm</span></p>
         <a href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>Get directions &rarr;</a>
         <a href="https://m.me/jacquengel" target="_blank" rel="noopener">Message us on Messenger &rarr;</a>
       </div>
@@ -297,7 +299,7 @@ home = f"""    <section class="scene" id="home" data-scene>
             <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>Get Directions</a>
           </div>
           <ul class="hero__facts" aria-label="Quick facts">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><a href="#contact">Rodriguez St., Claveria</a></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.1.8-1.2-4.5-2.7V7z"/></svg><a href="#contact">Open daily, 8am&ndash;9pm</a></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16v2H4zM18 3H6v10a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-1h1a3 3 0 0 0 0-6h-1V3zm0 5h1a1 1 0 0 1 0 2h-1V8z"/></svg><a href="#menu">Drinks from &#8369;40</a></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 10H4v-4h16v4zm0-6H4V8h16v2z"/></svg><a href="#rewards">Earn rewards points</a></li>
           </ul>
@@ -440,7 +442,7 @@ contact = f"""    <section class="sec sec--contact" id="contact">
             </div>
           </div>
           <p class="visit__addr">{PIN_SVG}<span>Rodriguez St., Centro 6,<br>Claveria, Cagayan</span></p>
-          <p class="visit__addr visit__hours">{CLOCK_SVG}<span>Opening hours: <a href="https://m.me/jacquengel" target="_blank" rel="noopener">message us</a></span></p>
+          <p class="visit__addr visit__hours">{CLOCK_SVG}<span>Open daily, 8:00am&ndash;9:00pm<br><small data-open-status></small></span></p>
           <div class="visit__actions">
             <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>Get directions</a>
           </div>
@@ -454,7 +456,7 @@ contact = f"""    <section class="sec sec--contact" id="contact">
       <div class="visit__cards">
         <a class="vcard" href="https://m.me/jacquengel" target="_blank" rel="noopener" data-anim="up">
           <span class="vcard__icon">{MSG_SVG}</span>
-          <span><strong>Message us</strong><small>Ask about today&rsquo;s hours, orders and new drinks on Messenger.</small></span>
+          <span><strong>Message us</strong><small>Ask about orders and new drinks on Messenger.</small></span>
           <span class="vcard__go" aria-hidden="true">&rarr;</span>
         </a>
         <a class="vcard" href="{FB_URL}" target="_blank" rel="noopener" data-anim="up" style="--d:.08s">

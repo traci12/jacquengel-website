@@ -233,3 +233,17 @@ document.querySelectorAll('[data-flip]').forEach((card) => {
   }, { threshold: 0.6 });
   io.observe(card);
 });
+
+
+// Open now / closed, using the cafe's own time (Philippines, UTC+8). Open daily 8:00am-9:00pm.
+document.querySelectorAll('[data-open-status]').forEach((el) => {
+  const update = () => {
+    const now = new Date(Date.now() + (new Date().getTimezoneOffset() + 480) * 60000);
+    const m = now.getHours() * 60 + now.getMinutes();
+    const open = m >= 480 && m < 1260;
+    el.textContent = open ? `Open now \u00b7 closes at 9pm` : (m < 480 ? 'Closed now \u00b7 opens at 8am' : 'Closed now \u00b7 opens tomorrow at 8am');
+    el.classList.toggle('is-open', open);
+  };
+  update();
+  setInterval(update, 60000);
+});
