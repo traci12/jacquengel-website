@@ -735,3 +735,10 @@ img { max-width: 100%; height: auto; }
   .mcat__head .script-title { width: 100%; text-wrap: balance; }
   .mcat__meta { margin-left: 0; }
 }
+
+/* Clarify pass */
+.visit__cards { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .visit__cards { grid-template-columns: 1fr; } }
+.visit__hours { font-weight: 400; margin-top: -.4rem; }
+.visit__hours a { color: var(--heading); font-weight: 700; text-underline-offset: .2em; }
+.bento__stat--dark span { margin: 0 0 .3rem; }

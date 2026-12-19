@@ -1,5 +1,6 @@
 """Generates the JacqueNgel static pages (shared header/footer, menu from data)."""
-import sys, html, pathlib, hashlib
+import sys, html, pathlib, hashlib, datetime
+YEAR = datetime.date.today().year
 
 # Short fingerprint of each file: its address changes whenever its content does.
 _HERE = pathlib.Path(__file__).resolve().parent
@@ -10,6 +11,8 @@ ADDRESS = "Rodriguez St., Centro 6, Claveria, Cagayan"
 FB_URL = "https://www.facebook.com/jacquengel"
 FB_TEXT = "facebook.com/jacquengel"
 
+MSG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.3S17.6 2 12 2zm1 12.4-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>'
+CLOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.1.8-1.2-4.5-2.7V7z"/></svg>'
 FB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg>'
 PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
 CUP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9zM3 20h16v2H3v-2zM8 2c1 1 1 2 0 3s-1 2 0 3H6.5c-1-1-1-2 0-3s1-2 0-3H8zm4 0c1 1 1 2 0 3s-1 2 0 3h-1.5c-1-1-1-2 0-3s1-2 0-3H12z"/></svg>'
@@ -115,11 +118,11 @@ def page(filename, title, desc, body):
       <div class="foot__col">
         <h2>Visit</h2>
         <p>{PIN_SVG}<span>Rodriguez St., Centro 6,<br>Claveria, Cagayan</span></p>
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan" target="_blank" rel="noopener">Get directions &rarr;</a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>Get directions &rarr;</a>
         <a href="https://m.me/jacquengel" target="_blank" rel="noopener">Message us on Messenger &rarr;</a>
       </div>
     </div>
-    <div class="foot__bar"><div class="wrap">&copy; 2027 JacqueNgel. All rights reserved.</div></div>
+    <div class="foot__bar"><div class="wrap">&copy; {YEAR} JacqueNgel. All rights reserved.</div></div>
   </footer>
   <script src="site.js?v={ASSET_V['site.js']}"></script>
 </body>
@@ -131,7 +134,7 @@ def page(filename, title, desc, body):
 # item: (name, description, photo or None, [(size, price), ...])
 O16 = "16 oz"
 MENU_LEFT = [
-    ("classic", "Classic", [
+    ("classic", "Iced Coffee", [
         ("Iced Café Latte", "Smooth coffee over chilled milk and ice — simple, refreshing, and balanced.", "iced-cafe-latte", [(O16, 70)]),
         ("Iced Vanilla Latte", "Fragrant vanilla syrup blended with coffee and milk for a light, mellow flavor.", "iced-vanilla-latte", [(O16, 80)]),
         ("Iced Caramel Latte", "Sweet caramel mixed with coffee and creamy milk for a comforting treat.", "iced-caramel-latte", [(O16, 80)]),
@@ -171,11 +174,11 @@ MENU_RIGHT = [
         ("Fried Porkchop & Salad", "Crispy fried porkchop with a fresh fruit and veggie salad and ketchup or mustard sauce.", "fried-porkchop-salad", [("", 150)]),
     ]),
     ("nachos", "Nachos", [
-        ("Overload", "Crunchy nachos with savory pork, cucumber and tomatoes, plus garlic or cheese sauce.", "nachos-overload", SML(75, 100, 120)),
+        ("Nachos Overload", "Crunchy nachos with savory pork, cucumber and tomatoes, plus garlic or cheese sauce.", "nachos-overload", SML(75, 100, 120)),
     ]),
     ("french-fries", "French Fries", [
-        ("Regular", "Crispy golden fries in your choice of cheese, sour cream or barbeque flavor.", "fries-regular", SML(30, 50, 75)),
-        ("Overload", "Golden fries with savory pork, cucumber and tomatoes, plus garlic or cheese sauce.", "fries-overload", SML(75, 100, 120)),
+        ("Regular Fries", "Crispy golden fries in your choice of cheese, sour cream or barbeque flavor.", "fries-regular", SML(30, 50, 75)),
+        ("Fries Overload", "Golden fries with savory pork, cucumber and tomatoes, plus garlic or cheese sauce.", "fries-overload", SML(75, 100, 120)),
     ]),
     ("cookies", "Cookies", [
         ("Chocolate Cookies", "A classic cookie loaded with chocolate chips in every bite.", "chocolate-cookies", [("", 35)]),
@@ -184,7 +187,7 @@ MENU_RIGHT = [
     ("cupcakes", "Cupcakes", [
         ("Banana Carrot Cupcake", "Soft banana carrot cupcake topped with chocolate chips and walnuts.", "banana-carrot-cupcake", [("", 40)]),
     ]),
-    ("per-serving", "Per Serving", [
+    ("per-serving", "Pasta &amp; Pudding", [
         ("Bread Pudding", "Soft, rich bread pudding topped with glazed fruits and walnuts.", "bread-pudding", [("", 60)]),
         ("Lasagna", "Layers of pasta with savory meat, mushrooms and carrots in a hearty sauce.", "lasagna", [("", 150)]),
     ]),
@@ -290,7 +293,7 @@ def render_pick(name):
     return f"""          <li class="pick"><a href="#{sid}">
             <span class="pick__img"><img src="assets/menu/{photo}.jpg" alt="" loading="lazy"></span>
             <span class="pick__cat">{e(cat)}</span>
-            <span class="pick__name">{e(cat + " " + nm if nm == "Overload" else nm)}</span>
+            <span class="pick__name">{e(nm)}</span>
             <span class="pick__price">&#8369;{lo}</span>
           </a></li>"""
 featured_tiles = "\n".join(render_pick(n) for n in PICKS)
@@ -302,14 +305,14 @@ home = f"""    <section class="scene" id="home" data-scene>
         <div class="scene__title" data-x="0" data-y="-14" data-s="0.86" data-fade>
           <img class="hero__logo" src="assets/logo.webp" alt="JacqueNgel logo">
           <h1>Iced Lattes &amp; Comfort Food</h1>
-          <p>JacqueNgel is a cozy caf&eacute; on Rodriguez St., Claveria, Cagayan &mdash; handcrafted coffee, milk tea lattes, fruit sodas and hearty meals, made fresh.</p>
+          <p>Iced lattes, Thai and matcha milk tea, honey calamansi iced tea and fizzy fruit sodas &mdash; plus fried chicken, nachos and lasagna, made fresh in Claveria.</p>
           <div class="hero__actions">
             <a class="btn btn--lg" href="#menu">See the Menu</a>
-            <a class="btn btn--ghost" href="#contact">Get Directions</a>
+            <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>Get Directions</a>
           </div>
           <ul class="hero__facts" aria-label="Quick facts">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Rodriguez St., Claveria</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16v2H4zM18 3H6v10a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-1h1a3 3 0 0 0 0-6h-1V3zm0 5h1a1 1 0 0 1 0 2h-1V8z"/></svg>Drinks from &#8369;40</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><a href="#contact">Rodriguez St., Claveria</a></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16v2H4zM18 3H6v10a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-1h1a3 3 0 0 0 0-6h-1V3zm0 5h1a1 1 0 0 1 0 2h-1V8z"/></svg><a href="#menu">Drinks from &#8369;40</a></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 10H4v-4h16v4zm0-6H4V8h16v2z"/></svg><a href="#rewards">Earn rewards points</a></li>
           </ul>
         </div>
@@ -373,9 +376,9 @@ about = f"""    <section class="sec sec--about" id="about">
         <a class="btn" href="#menu">See the Menu</a>
       </div>
       <figure class="bento__tile bento__photo" data-anim="up"><img src="assets/menu/iced-mocha-latte.jpg" alt="Iced mocha latte"><figcaption>Iced lattes</figcaption></figure>
-      <div class="bento__tile bento__stat" data-anim="up" style="--d:.06s"><strong>{ITEM_COUNT}</strong><span>drinks, meals &amp; treats</span></div>
+      <div class="bento__tile bento__stat" data-anim="up" style="--d:.06s"><strong>{ITEM_COUNT}</strong><span>drinks, meals &amp; treats on the menu</span></div>
       <figure class="bento__tile bento__photo" data-anim="up" style="--d:.1s"><img src="assets/menu/fried-porkchop-salad.jpg" alt="Fried porkchop and salad"><figcaption>Hearty meals</figcaption></figure>
-      <div class="bento__tile bento__stat bento__stat--dark" data-anim="up" style="--d:.14s"><strong>&#8369;40</strong><span>drinks from</span></div>
+      <div class="bento__tile bento__stat bento__stat--dark" data-anim="up" style="--d:.14s"><span>Drinks from</span><strong>&#8369;40</strong></div>
       <figure class="bento__tile bento__photo" data-anim="up" style="--d:.18s"><img src="assets/menu/rolled-oat-cookies.jpg" alt="Rolled oat cookies"><figcaption>Sweet treats</figcaption></figure>
       <figure class="bento__tile bento__photo" data-anim="up" style="--d:.22s"><img src="assets/menu/strawberry-matcha-latte.jpg" alt="Strawberry matcha latte"><figcaption>Milk tea lattes</figcaption></figure>
       <figure class="bento__tile bento__photo" data-anim="up" style="--d:.26s"><img src="assets/menu/blueberry-milk.jpg" alt="Blueberry milk"><figcaption>Fruit milks</figcaption></figure>
@@ -411,8 +414,8 @@ rewards = """    <section class="sec sec--rewards" id="rewards">
           <li data-anim="up" style="--d:.16s"><span class="steps__n">3</span><div><h3>Spend like cash</h3><p>Each point is worth <strong>&#8369;1 off</strong>. Tell the cashier how many points to use and they come straight off your bill.</p></div></li>
         </ol>
         <div class="rewards__facts" data-anim="up">
-          <div><strong>&#8369;100</strong><span>= 1 point</span></div>
-          <div><strong>1 point</strong><span>= &#8369;1 off</span></div>
+          <div><strong>70 points</strong><span>= a free Iced Caf&eacute; Latte</span></div>
+          <div><strong>&#8369;100</strong><span>spent = 1 point</span></div>
           <div><strong>No sign-up</strong><span>just ask at the counter</span></div>
         </div>
         <details class="faq" data-anim="up">
@@ -451,9 +454,9 @@ contact = f"""    <section class="sec sec--contact" id="contact">
             </div>
           </div>
           <p class="visit__addr">{PIN_SVG}<span>Rodriguez St., Centro 6,<br>Claveria, Cagayan</span></p>
+          <p class="visit__addr visit__hours">{CLOCK_SVG}<span>Opening hours: <a href="https://m.me/jacquengel" target="_blank" rel="noopener">message us</a></span></p>
           <div class="visit__actions">
             <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>Get directions</a>
-            <a class="btn btn--ghost" href="https://maps.google.com/?cid={PLACE_CID}" target="_blank" rel="noopener">View on Google Maps</a>
           </div>
           <button class="visit__copy" type="button" data-copy="JacqueNgel, Rodriguez St., Centro 6, Claveria, Cagayan">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h9a2 2 0 0 1 2 2v11h-2V5H8V3zm-3 4h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v11h9V9H5z"/></svg>
@@ -464,18 +467,13 @@ contact = f"""    <section class="sec sec--contact" id="contact">
 
       <div class="visit__cards">
         <a class="vcard" href="https://m.me/jacquengel" target="_blank" rel="noopener" data-anim="up">
-          <span class="vcard__icon">{FB_SVG}</span>
-          <span><strong>Message us</strong><small>Ask about orders and new drinks on Facebook Messenger.</small></span>
+          <span class="vcard__icon">{MSG_SVG}</span>
+          <span><strong>Message us</strong><small>Ask about today&rsquo;s hours, orders and new drinks on Messenger.</small></span>
           <span class="vcard__go" aria-hidden="true">&rarr;</span>
         </a>
         <a class="vcard" href="{FB_URL}" target="_blank" rel="noopener" data-anim="up" style="--d:.08s">
           <span class="vcard__icon">{FB_SVG}</span>
           <span><strong>Follow our page</strong><small>{FB_TEXT}</small></span>
-          <span class="vcard__go" aria-hidden="true">&rarr;</span>
-        </a>
-        <a class="vcard" href="#menu" data-anim="up" style="--d:.16s">
-          <span class="vcard__icon">{CUP_SVG}</span>
-          <span><strong>See the menu</strong><small>Drinks, meals and treats before you come.</small></span>
           <span class="vcard__go" aria-hidden="true">&rarr;</span>
         </a>
       </div>
