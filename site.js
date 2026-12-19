@@ -220,18 +220,6 @@ document.querySelectorAll('[data-flip]').forEach((card) => {
   };
   sync();
   card.addEventListener('click', () => { tapped = true; card.classList.toggle('is-flipped'); sync(); });
-  // A one-time hint flip when first seen, skipped once the visitor taps.
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const io = new IntersectionObserver(([en]) => {
-    if (!en.isIntersecting) return;
-    io.disconnect();
-    setTimeout(() => {
-      if (tapped) return;
-      card.classList.add('is-flipped');
-      setTimeout(() => { if (!tapped) card.classList.remove('is-flipped'); }, 1800);
-    }, 900);
-  }, { threshold: 0.6 });
-  io.observe(card);
 });
 
 
@@ -241,9 +229,30 @@ document.querySelectorAll('[data-open-status]').forEach((el) => {
     const now = new Date(Date.now() + (new Date().getTimezoneOffset() + 480) * 60000);
     const m = now.getHours() * 60 + now.getMinutes();
     const open = m >= 480 && m < 1260;
-    el.textContent = open ? `Open now \u00b7 closes at 9pm` : (m < 480 ? 'Closed now \u00b7 opens at 8am' : 'Closed now \u00b7 opens tomorrow at 8am');
+    const short = el.dataset.openStatus === 'short';
+    el.textContent = open ? (short ? 'Open now \u00b7 until 9pm' : 'Open now \u00b7 closes at 9pm')
+      : (short ? 'Closed \u00b7 opens 8am' : (m < 480 ? 'Closed now \u00b7 opens at 8am' : 'Closed now \u00b7 opens tomorrow at 8am'));
     el.classList.toggle('is-open', open);
+    el.closest('.quickbar__status')?.classList.toggle('is-open', open);
   };
   update();
   setInterval(update, 60000);
 });
+
+
+// Phone quick bar: shows once the opening screen is scrolled past, hides over the Visit section and footer.
+(() => {
+  const bar = document.querySelector('[data-quickbar]');
+  const hero = document.querySelector('[data-scene]');
+  const visit = document.getElementById('contact');
+  if (!bar || !hero) return;
+  let queued = false;
+  const render = () => {
+    queued = false;
+    const past = hero.getBoundingClientRect().bottom < 0;
+    const atVisit = visit && visit.getBoundingClientRect().top < window.innerHeight * 0.6;
+    bar.classList.toggle('is-shown', past && !atVisit);
+  };
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(render); } }, { passive: true });
+  render();
+})();

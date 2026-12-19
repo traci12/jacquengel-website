@@ -40,7 +40,7 @@ BUSINESS_JSON = """{
   },
   "geo": {"@type": "GeoCoordinates", "latitude": %(lat)s, "longitude": %(lng)s},
   "hasMap": "%(map)s",
-  "hasMenu": "%(site)s/menu",
+  "hasMenu": "%(site)s/#menu",
   "servesCuisine": ["Coffee", "Milk tea", "Filipino"],
   "priceRange": "₱30–₱150",
   "currenciesAccepted": "PHP",
@@ -102,11 +102,16 @@ def page(filename, title, desc, body):
 {body}
   </main>
 
+  <nav class="quickbar" aria-label="Quick actions" data-quickbar>
+    <a href="#menu">{CUP_SVG}<span>Menu</span></a>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>{PIN_SVG}<span>Directions</span></a>
+    <a href="#contact" class="quickbar__status"><i aria-hidden="true"></i><span data-open-status="short">Open daily 8am&ndash;9pm</span></a>
+  </nav>
   <footer class="site-footer">
     <div class="wrap foot">
       <div class="foot__brand">
         <a class="brand" href="#home"><img src="assets/logo.webp" alt=""><span>JACQUENGEL</span></a>
-        <p>Iced lattes, milk tea, fruit sodas and comfort food in Claveria, Cagayan.</p>
+        <p>A neighborhood caf&eacute; on Rodriguez St., Centro 6, Claveria, Cagayan.</p>
         <a class="foot__social" href="{FB_URL}" target="_blank" rel="noopener">{FB_SVG}{FB_TEXT}</a>
       </div>
       <nav class="foot__col" aria-label="Footer">
@@ -137,31 +142,31 @@ def page(filename, title, desc, body):
 O16 = "16 oz"
 MENU_LEFT = [
     ("classic", "Iced Coffee", [
-        ("Iced Café Latte", "Smooth coffee over chilled milk and ice — simple, refreshing, and balanced.", "iced-cafe-latte", [(O16, 70)]),
+        ("Iced Café Latte", "Smooth coffee over chilled milk and ice. Simple, refreshing, and balanced.", "iced-cafe-latte", [(O16, 70)]),
         ("Iced Vanilla Latte", "Fragrant vanilla syrup blended with coffee and milk for a light, mellow flavor.", "iced-vanilla-latte", [(O16, 80)]),
         ("Iced Caramel Latte", "Sweet caramel mixed with coffee and creamy milk for a comforting treat.", "iced-caramel-latte", [(O16, 80)]),
         ("Iced Hazelnut Latte", "Nutty aroma and rich coffee combined for a smooth, toasty finish.", "iced-hazelnut-latte", [(O16, 80)]),
-        ("Iced Mocha Latte", "Coffee with chocolate and milk — a cool, chocolatey delight.", "iced-mocha-latte", [(O16, 80)]),
-        ("Iced Butterscotch Latte", "Butterscotch syrup with coffee and milk — caramelized and cozy.", "iced-butterscotch-latte", [(O16, 80)]),
+        ("Iced Mocha Latte", "Coffee with chocolate and milk. A cool, chocolatey delight.", "iced-mocha-latte", [(O16, 80)]),
+        ("Iced Butterscotch Latte", "Butterscotch syrup with coffee and milk. Caramelized and cozy.", "iced-butterscotch-latte", [(O16, 80)]),
     ]),
     ("milk-tea-latte", "Milk Tea Latte", [
-        ("Matcha Latte", "Earthy Japanese matcha whisked with fresh milk — rich, creamy, and calming in every sip.", "matcha-latte", [(O16, 70)]),
+        ("Matcha Latte", "Earthy Japanese matcha whisked with fresh milk. Rich, creamy, and calming in every sip.", "matcha-latte", [(O16, 70)]),
         ("Thai Latte", "Authentic Thai black tea brewed to perfection, sweetened and blended with creamy milk for that signature orange glow.", "thai-latte", [(O16, 70)]),
-        ("Strawberry Matcha Latte", "Layers of sweet strawberry puree, fresh milk, and earthy matcha — a beautiful mix of fruit and tea in one cup.", "strawberry-matcha-latte", [(O16, 80)]),
-        ("Mango Thai Latte", "A tropical twist on Thai tea — smooth caramel tea flavor meets sweet, sunny mango for a refreshing fusion.", "mango-thai-latte", [(O16, 80)]),
+        ("Strawberry Matcha Latte", "Layers of sweet strawberry puree, fresh milk, and earthy matcha. A beautiful mix of fruit and tea in one cup.", "strawberry-matcha-latte", [(O16, 80)]),
+        ("Mango Thai Latte", "A tropical twist on Thai tea. Smooth caramel tea flavor meets sweet, sunny mango for a refreshing fusion.", "mango-thai-latte", [(O16, 80)]),
     ]),
     ("fruit-milk", "Fruit Milk", [
-        ("Strawberry Milk", "Sweet and refreshing — made with fresh strawberry puree blended in creamy milk.", "strawberry-milk", [(O16, 70)]),
-        ("Blueberry Milk", "Smooth and slightly tangy — rich blueberry flavor swirled in chilled milk for a cool, fruity treat.", "blueberry-milk", [(O16, 70)]),
-        ("Mango Milk", "Tropical goodness in a glass — ripe mango blended with milk for a creamy, sunshine-sweet drink.", "mango-milk", [(O16, 70)]),
+        ("Strawberry Milk", "Sweet and refreshing. Made with fresh strawberry puree blended in creamy milk.", "strawberry-milk", [(O16, 70)]),
+        ("Blueberry Milk", "Smooth and slightly tangy. Rich blueberry flavor swirled in chilled milk for a cool, fruity treat.", "blueberry-milk", [(O16, 70)]),
+        ("Mango Milk", "Tropical goodness in a glass. Ripe mango blended with milk for a creamy, sunshine-sweet drink.", "mango-milk", [(O16, 70)]),
     ]),
     ("iced-tea", "Iced Tea", [
-        ("Classic Iced Tea", "Freshly brewed black tea, lightly sweetened and poured over ice — crisp, cool, and refreshing.", "classic-iced-tea", [(O16, 50)]),
+        ("Classic Iced Tea", "Freshly brewed black tea, lightly sweetened and poured over ice. Crisp, cool, and refreshing.", "classic-iced-tea", [(O16, 50)]),
         ("Iced Milk Tea", "Smooth black tea blended with creamy milk and a touch of sweetness for a rich, mellow sip.", "iced-milk-tea", [(O16, 55)]),
-        ("Honey Calamansi Iced Tea", "Black tea with freshly squeezed calamansi and real honey — tangy, naturally sweet, and thirst-quenching.", "honey-calamansi-iced-tea", [(O16, 60)]),
+        ("Honey Calamansi Iced Tea", "Black tea with freshly squeezed calamansi and real honey. Tangy, naturally sweet, and thirst-quenching.", "honey-calamansi-iced-tea", [(O16, 60)]),
     ]),
 ]
-SML = lambda s, m, l: [("Small", s), ("Medium", m), ("Large", l)]
+SML = lambda s, m, l: [("S", s), ("M", m), ("L", l)]
 SODA = [("8 oz", 40), (O16, 70)]
 MENU_RIGHT = [
     ("fruit-soda", "Fruit Soda", [
@@ -169,60 +174,47 @@ MENU_RIGHT = [
         ("Blueberry Soda", "Fizzy soda swirled with tangy blueberry flavor.", "blueberry-soda", SODA),
         ("Mango Soda", "Fizzy soda swirled with tropical mango flavor.", "mango-soda", SODA),
     ]),
-    ("main-dish", "Main Dish", [
+    ("main-dish", "Meals", [
         ("Fried Chicken with Rice", "Crispy fried chicken with a cup of plain rice and ketchup or mustard sauce.", "fried-chicken-rice", [("", 100)]),
         ("Fried Chicken & Salad", "Crispy fried chicken with a fresh fruit and veggie salad and ketchup or mustard sauce.", "fried-chicken-salad", [("", 150)]),
         ("Fried Porkchop with Rice", "Crispy fried porkchop with a cup of plain rice and ketchup or mustard sauce.", "fried-porkchop-rice", [("", 100)]),
         ("Fried Porkchop & Salad", "Crispy fried porkchop with a fresh fruit and veggie salad and ketchup or mustard sauce.", "fried-porkchop-salad", [("", 150)]),
+        ("Lasagna", "Layers of pasta with savory meat, mushrooms and carrots in a hearty sauce.", "lasagna", [("", 150)]),
     ]),
-    ("nachos", "Nachos", [
+    ("snacks", "Nachos & Fries", [
         ("Nachos Overload", "Crunchy nachos with savory pork, cucumber and tomatoes, plus garlic or cheese sauce.", "nachos-overload", SML(75, 100, 120)),
-    ]),
-    ("french-fries", "French Fries", [
         ("Regular Fries", "Crispy golden fries in your choice of cheese, sour cream or barbeque flavor.", "fries-regular", SML(30, 50, 75)),
         ("Fries Overload", "Golden fries with savory pork, cucumber and tomatoes, plus garlic or cheese sauce.", "fries-overload", SML(75, 100, 120)),
     ]),
-    ("cookies", "Cookies", [
+    ("sweets-all", "Sweets", [
         ("Chocolate Cookies", "A classic cookie loaded with chocolate chips in every bite.", "chocolate-cookies", [("", 35)]),
         ("Rolled Oat Cookies", "Hearty rolled oats with walnuts and chocolate chips, chewy, nutty and sweet.", "rolled-oat-cookies", [("", 40)]),
-    ]),
-    ("cupcakes", "Cupcakes", [
         ("Banana Carrot Cupcake", "Soft banana carrot cupcake topped with chocolate chips and walnuts.", "banana-carrot-cupcake", [("", 40)]),
-    ]),
-    ("per-serving", "Pasta &amp; Pudding", [
         ("Bread Pudding", "Soft, rich bread pudding topped with glazed fruits and walnuts.", "bread-pudding", [("", 60)]),
-        ("Lasagna", "Layers of pasta with savory meat, mushrooms and carrots in a hearty sauce.", "lasagna", [("", 150)]),
     ]),
 ]
 
-# Featured Menu tiles = the menu's section headers. (id, name, image, is_illustration)
-FEATURED = [
-    ("classic", "Classic", "menu/iced-caramel-latte.jpg", False),
-    ("milk-tea-latte", "Milk Tea Latte", "menu/thai-latte.jpg", False),
-    ("fruit-milk", "Fruit Milk", "menu/strawberry-milk.jpg", False),
-    ("iced-tea", "Iced Tea", "menu/classic-iced-tea.jpg", False),
-    ("fruit-soda", "Fruit Soda", "menu/strawberry-soda.jpg", False),
-    ("main-dish", "Main Dish", "menu/fried-chicken-rice.jpg", False),
-    ("nachos", "Nachos", "menu/nachos-overload.jpg", False),
-    ("french-fries", "French Fries", "menu/fries-regular.jpg", False),
-    ("cookies", "Cookies", "menu/chocolate-cookies.jpg", False),
-    ("cupcakes", "Cupcakes", "menu/banana-carrot-cupcake.jpg", False),
-    ("per-serving", "Per Serving", "menu/lasagna.jpg", False),
-]
 
 e = html.escape
 
 
+_SIZES = {"S": "Small", "M": "Medium", "L": "Large"}
+def _size(sz):
+    if not sz: return ""
+    if sz in _SIZES: return f'<small><abbr title="{_SIZES[sz]}">{sz}</abbr></small>'
+    return f"<small>{e(sz)}</small>"
+
+
 def render_card(name, desc, photo, prices):
     if photo:
-        img = f'<img src="assets/menu/{photo}.jpg" alt="{e(name)}" loading="lazy">'
+        img = f'<img src="assets/menu/{photo}.jpg" alt="" loading="lazy">'
         cls = "mcard__img"
     else:
         img = '<img src="assets/cup-iced.webp" alt="" loading="lazy">'
         cls = "mcard__img mcard__img--none"
     tags = "".join(
-        f'<span class="mcard__price">{"<small>" + e(sz) + "</small>" if sz else ""}&#8369;{p}</span>' for sz, p in prices)
-    return f"""            <li class="mcard">
+        f'<span class="mcard__price">{_size(sz)}&#8369;{p}</span>' for sz, p in prices)
+    return f"""            <li class="mcard" id="item-{photo}">
               <div class="{cls}">{img}</div>
               <div class="mcard__body">
                 <h4>{e(name)}</h4>
@@ -237,8 +229,8 @@ GROUPS = [
     ("coffee", "Coffee", "Iced Coffee", ["classic"]),
     ("milk-tea", "Milk Tea", "Milk Tea &amp; Fruit Milk", ["milk-tea-latte", "fruit-milk"]),
     ("tea-soda", "Tea &amp; Soda", "Iced Tea &amp; Soda", ["iced-tea", "fruit-soda"]),
-    ("meals", "Meals", "Meals &amp; Snacks", ["main-dish", "nachos", "french-fries"]),
-    ("sweets", "Sweets", "Sweets &amp; Pasta", ["cookies", "cupcakes", "per-serving"]),
+    ("meals", "Meals", "Meals &amp; Snacks", ["main-dish", "snacks"]),
+    ("sweets", "Sweets", "Sweets", ["sweets-all"]),
 ]
 
 
@@ -278,7 +270,7 @@ _ALL = {it[2]: (sid, title, it) for col in (MENU_LEFT, MENU_RIGHT) for sid, titl
 def render_pick(name):
     sid, cat, (nm, desc, photo, prices) = _ALL[name]
     lo = min(p for _, p in prices)
-    return f"""          <li class="pick"><a href="#{sid}">
+    return f"""          <li class="pick"><a href="#item-{photo}">
             <span class="pick__img"><img src="assets/menu/{photo}.jpg" alt="" loading="lazy"></span>
             <span class="pick__cat">{e(cat)}</span>
             <span class="pick__name">{e(nm)}</span>
@@ -293,13 +285,13 @@ home = f"""    <section class="scene" id="home" data-scene>
         <div class="scene__title" data-x="0" data-y="-14" data-s="0.86" data-fade>
           <img class="hero__logo" src="assets/logo.webp" alt="JacqueNgel logo">
           <h1>Iced Lattes &amp; Comfort Food</h1>
-          <p>Iced lattes, Thai and matcha milk tea, honey calamansi iced tea and fizzy fruit sodas &mdash; plus fried chicken, nachos and lasagna, made fresh in Claveria.</p>
+          <p>Iced lattes, Thai and matcha milk tea, honey calamansi iced tea and fizzy fruit sodas, plus fried chicken, nachos and lasagna, made fresh in Claveria.</p>
           <div class="hero__actions">
-            <a class="btn btn--lg" href="#menu">See the Menu</a>
-            <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>Get Directions</a>
+            <a class="btn btn--lg" href="#menu">See the menu</a>
+            <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>Get directions</a>
           </div>
           <ul class="hero__facts" aria-label="Quick facts">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.1.8-1.2-4.5-2.7V7z"/></svg><a href="#contact">Open daily, 8am&ndash;9pm</a></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.1.8-1.2-4.5-2.7V7z"/></svg><a href="#contact" data-open-status="short">Open daily, 8am&ndash;9pm</a></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16v2H4zM18 3H6v10a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-1h1a3 3 0 0 0 0-6h-1V3zm0 5h1a1 1 0 0 1 0 2h-1V8z"/></svg><a href="#menu">Drinks from &#8369;40</a></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 10H4v-4h16v4zm0-6H4V8h16v2z"/></svg><a href="#rewards">Earn rewards points</a></li>
           </ul>
@@ -358,19 +350,12 @@ about = f"""    <section class="sec sec--about" id="about">
     </header>
     <div class="wrap bento">
       <div class="bento__story" data-anim="up">
-        <p class="bento__lead">A cozy neighborhood caf&eacute; on Rodriguez St., Centro 6, Claveria &mdash; for a cold latte or a hearty meal with friends and family.</p>
-        <p>Our drinks are made to order: iced coffee lattes, matcha and Thai milk tea, creamy fruit milks, fizzy fruit sodas and classic brewed iced teas. Hungry? We've got crispy fried chicken and porkchop meals, loaded nachos and fries, lasagna, and homemade-style cookies, cupcakes and bread pudding.</p>
+        <p class="bento__lead">A cozy neighborhood caf&eacute; on Rodriguez St., Centro 6, Claveria, for a cold latte or a hearty meal with friends and family.</p>
         <p>Whether you're grabbing a quick drink or staying a while, we'd love to have you. Come say hi!</p>
-        <a class="btn" href="#menu">See the Menu</a>
+        <a class="btn" href="#menu">See the menu</a>
       </div>
-      <figure class="bento__tile bento__photo" data-anim="up"><img src="assets/menu/iced-mocha-latte.jpg" alt="Iced mocha latte"><figcaption>Iced lattes</figcaption></figure>
       <div class="bento__tile bento__stat" data-anim="up" style="--d:.06s"><strong>{ITEM_COUNT}</strong><span>drinks, meals &amp; treats on the menu</span></div>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.1s"><img src="assets/menu/fried-porkchop-salad.jpg" alt="Fried porkchop and salad"><figcaption>Hearty meals</figcaption></figure>
       <div class="bento__tile bento__stat bento__stat--dark" data-anim="up" style="--d:.14s"><span>Drinks from</span><strong>&#8369;40</strong></div>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.18s"><img src="assets/menu/rolled-oat-cookies.jpg" alt="Rolled oat cookies"><figcaption>Sweet treats</figcaption></figure>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.22s"><img src="assets/menu/strawberry-matcha-latte.jpg" alt="Strawberry matcha latte"><figcaption>Milk tea lattes</figcaption></figure>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.26s"><img src="assets/menu/blueberry-milk.jpg" alt="Blueberry milk"><figcaption>Fruit milks</figcaption></figure>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.3s"><img src="assets/menu/banana-carrot-cupcake.jpg" alt="Banana carrot cupcake"><figcaption>Cupcakes</figcaption></figure>
     </div>
     </section>"""
 
@@ -391,8 +376,8 @@ rewards = """    <section class="sec sec--rewards" id="rewards">
             <img class="flip__face flip__back" src="assets/rewards/sample-card-back.webp" width="694" height="454" alt="Back of the JacqueNgel Rewards Value Card with menu QR code, earning rules and barcode">
           </span>
         </button>
-        <p class="rewards__badge">Sample card &middot; tap to flip</p>
-        <p class="rewards__note">This is a <strong>sample</strong> of our Rewards Value Card. Its barcode is not a working card. Get your own card at the counter.</p>
+        <p class="rewards__badge">Sample card &middot; tap or click to flip</p>
+        <p class="rewards__note">This is a <strong>sample</strong> of our Rewards Value Card, so its barcode won&rsquo;t work at the counter. Get your own card from the cashier.</p>
       </div>
 
       <div class="rewards__info">
@@ -402,10 +387,11 @@ rewards = """    <section class="sec sec--rewards" id="rewards">
           <li data-anim="up" style="--d:.16s"><span class="steps__n">3</span><div><h3>Spend like cash</h3><p>Each point is worth <strong>&#8369;1 off</strong>. Tell the cashier how many points to use and they come straight off your bill.</p></div></li>
         </ol>
         <div class="rewards__facts" data-anim="up">
-          <div><strong>70 points</strong><span>= a free Iced Caf&eacute; Latte</span></div>
           <div><strong>&#8369;100</strong><span>spent = 1 point</span></div>
+          <div><strong>1 point</strong><span>= &#8369;1 off</span></div>
           <div><strong>No sign-up</strong><span>just ask at the counter</span></div>
         </div>
+        <p class="rewards__example" data-anim="up">For example, 70 points pays for a &#8369;70 Iced Caf&eacute; Latte.</p>
         <details class="faq" data-anim="up">
           <summary>How do I check my points?</summary>
           <p>Hand your card to the cashier. They scan the barcode and tell you your balance before you pay.</p>
@@ -426,13 +412,14 @@ contact = f"""    <section class="sec sec--contact" id="contact">
     <header class="sec-hero">
       <div class="wrap">
         <h2 class="script-title" data-anim="up">Visit Us</h2>
-        <p class="sec-hero__sub" data-anim="up">Drop by for a drink or a meal, or message us on Facebook.</p>
+        <p class="sec-hero__sub" data-anim="up">Drop by for a drink or a meal, or message us on Messenger.</p>
       </div>
     </header>
     <div class="wrap visit">
       <div class="visit__map" data-anim="zoom">
         <iframe title="Map showing JacqueNgel on Rodriguez St., Centro 6, Claveria, Cagayan" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           src="https://maps.google.com/maps?q=JacqueNgel&amp;ll={PIN}&amp;z=17&amp;output=embed"></iframe>
+        <a class="visit__map-fallback" href="https://maps.google.com/?cid={PLACE_CID}" target="_blank" rel="noopener">{PIN_SVG}<span>Map didn&rsquo;t load? Open JacqueNgel in Google Maps</span></a>
         <div class="visit__panel" data-anim="left">
           <div class="visit__brand">
             <img src="assets/logo.webp" alt="" width="56" height="56">
