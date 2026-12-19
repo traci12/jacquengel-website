@@ -51,6 +51,11 @@ BUSINESS_JSON = """{
 PAGES = [("home", "Home"), ("menu", "Menu"), ("about", "About"), ("rewards", "Rewards"), ("contact", "Visit Us")]
 
 
+def _img_v(rel):
+    """Version tag from the image's bytes, so Facebook re-fetches it after any change."""
+    return hashlib.sha1((OUT / rel).read_bytes()).hexdigest()[:10]
+
+
 def page(filename, title, desc, body):
     nav = "\n".join(
         f'        <a href="#{f}" data-spy="{f}"{" class=\"nav__cta\"" if f == "contact" else ""}{" aria-current=\"true\"" if f == "home" else ""}>{n}</a>' for f, n in PAGES)
@@ -70,7 +75,9 @@ def page(filename, title, desc, body):
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{SITE}{CLEAN[filename]}">
-  <meta property="og:image" content="{SITE}/assets/share.jpg">
+  <meta property="og:image" content="{SITE}/assets/share.jpg?v={_img_v("assets/share.jpg")}">
+  <meta property="og:image:secure_url" content="{SITE}/assets/share.jpg?v={_img_v("assets/share.jpg")}">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="JacqueNgel logo beside an iced latte, strawberry milk, fried chicken with rice and nachos">
@@ -562,7 +569,9 @@ for sid, (t, d) in SHARE.items():
   <meta property="og:title" content="{e(t)}">
   <meta property="og:description" content="{e(d)}">
   <meta property="og:url" content="{SITE}/{sid}">
-  <meta property="og:image" content="{SITE}/assets/share/{sid}.jpg">
+  <meta property="og:image" content="{SITE}/assets/share/{sid}.jpg?v={_img_v(f"assets/share/{sid}.jpg")}">
+  <meta property="og:image:secure_url" content="{SITE}/assets/share/{sid}.jpg?v={_img_v(f"assets/share/{sid}.jpg")}">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{e(t)}">
