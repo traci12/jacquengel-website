@@ -1,5 +1,9 @@
 """Generates the JacqueNgel static pages (shared header/footer, menu from data)."""
-import sys, html, pathlib
+import sys, html, pathlib, hashlib
+
+# Short fingerprint of each file: its address changes whenever its content does.
+_HERE = pathlib.Path(__file__).resolve().parent
+ASSET_V = {n: hashlib.sha1((_HERE / n).read_bytes()).hexdigest()[:10] for n in ("styles.css", "site.js")}
 OUT = pathlib.Path(sys.argv[1])
 
 ADDRESS = "Rodriguez St., Centro 6, Claveria, Cagayan"
@@ -73,7 +77,7 @@ def page(filename, title, desc, body):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v={ASSET_V['styles.css']}">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
@@ -103,7 +107,7 @@ def page(filename, title, desc, body):
       <a href="#contact">{PIN_SVG}{ADDRESS}</a>
     </div>
   </footer>
-  <script src="site.js"></script>
+  <script src="site.js?v={ASSET_V['site.js']}"></script>
 </body>
 </html>
 """
@@ -196,7 +200,8 @@ def render_item(name, desc, photo, prices):
     else:
         img = '<div class="item__img item__img--none"><img src="assets/cup-iced.webp" alt="" loading="lazy"></div>'
     rows = "".join(f'<span class="size">{e(s)}</span><span class="price">&#8369;{p}</span>' for s, p in prices)
-    return f"""            <li class="item">
+    single = len(prices) == 1 and not prices[0][0]
+    return f"""            <li class="item{' item--single' if single else ''}">
               {img}
               <div><h3>{e(name)}</h3><p>{e(desc)}</p></div>
               <div class="prices">{rows}</div>
@@ -405,7 +410,7 @@ contact = f"""    <section class="sec sec--contact" id="contact">
           <p class="visit__addr">{PIN_SVG}<span>Rodriguez St., Centro 6,<br>Claveria, Cagayan</span></p>
           <div class="visit__actions">
             <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>Get directions</a>
-            <a class="btn btn--ghost" href="https://maps.google.com/?cid={PLACE_CID}" target="_blank" rel="noopener">Open in Google Maps</a>
+            <a class="btn btn--ghost" href="https://maps.google.com/?cid={PLACE_CID}" target="_blank" rel="noopener">View on Google Maps</a>
           </div>
           <button class="visit__copy" type="button" data-copy="JacqueNgel, Rodriguez St., Centro 6, Claveria, Cagayan">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h9a2 2 0 0 1 2 2v11h-2V5H8V3zm-3 4h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v11h9V9H5z"/></svg>

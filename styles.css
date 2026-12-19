@@ -515,3 +515,13 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh, 84px) + 64px)
   .prices .size:not(:first-child) { margin-left: .9rem; }
   .prices .price { font-size: 1.1rem; }
 }
+
+/* Phones: one-price items keep the price beside the name; tidier rewards facts */
+@media (max-width: 600px) {
+  .item--single { grid-template-columns: 56px 1fr auto; }
+  .item--single .prices { grid-column: auto; display: block; margin-top: 0; text-align: right; }
+  .rewards__facts { gap: .5rem; }
+  .rewards__facts div { padding: .85rem .35rem; }
+  .rewards__facts strong { font-size: clamp(.9rem, 4.4vw, 1.1rem); line-height: 1.2; white-space: nowrap; }
+  .rewards__facts span { font-size: .8rem; display: block; margin-top: .2rem; }
+}
