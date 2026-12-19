@@ -211,20 +211,6 @@ FEATURED = [
 e = html.escape
 
 
-def render_item(name, desc, photo, prices):
-    if photo:
-        img = f'<div class="item__img"><img src="assets/menu/{photo}.jpg" alt="{e(name)}" loading="lazy"></div>'
-    else:
-        img = '<div class="item__img item__img--none"><img src="assets/cup-iced.webp" alt="" loading="lazy"></div>'
-    rows = "".join(f'<span class="size">{e(s)}</span><span class="price">&#8369;{p}</span>' for s, p in prices)
-    single = len(prices) == 1 and not prices[0][0]
-    return f"""            <li class="item{' item--single' if single else ''}">
-              {img}
-              <div><h3>{e(name)}</h3><p>{e(desc)}</p></div>
-              <div class="prices">{rows}</div>
-            </li>"""
-
-
 def render_card(name, desc, photo, prices):
     if photo:
         img = f'<img src="assets/menu/{photo}.jpg" alt="{e(name)}" loading="lazy">'
