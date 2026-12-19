@@ -68,7 +68,7 @@ a { color: inherit; }
   display: none;
   background: none; border: 2px solid var(--cream); border-radius: 8px;
   color: var(--cream); font-size: 1.4rem; line-height: 1;
-  padding: .3rem .55rem; cursor: pointer;
+  min-width: 44px; min-height: 44px; padding: .3rem .55rem; cursor: pointer;
 }
 
 /* ---------- Shared bits ---------- */
@@ -221,7 +221,7 @@ a { color: inherit; }
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
   gap: .5rem 1.4rem; padding: 1.1rem 0; text-align: center;
 }
-.site-footer a { text-decoration: none; display: inline-flex; align-items: center; gap: .45rem; }
+.site-footer a { text-decoration: none; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; }
 .site-footer a:hover { text-decoration: underline; }
 .site-footer svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
 .site-footer .dot { opacity: .5; }
@@ -258,7 +258,7 @@ a { color: inherit; }
 }
 
 /* ---------- Home: pinned parallax scene ---------- */
-.scene { position: relative; height: 190vh; }
+.scene { position: relative; height: 140vh; }
 .scene__sticky {
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   display: grid; place-items: center; text-align: center; isolation: isolate;
@@ -308,7 +308,7 @@ a { color: inherit; }
 .motion .carousel__track li a { transition: transform .25s ease, box-shadow .25s ease; }
 
 @media (max-width: 760px) {
-  .scene { height: 170vh; }
+  .scene { height: 135vh; }
   .sc-p5, .sc-p6 { display: none; }
   .sc-p1 { left: 4%; top: 9%; } .sc-p2 { right: 4%; top: 8%; }
   .sc-p3 { left: 5%; bottom: 7%; } .sc-p4 { right: 5%; bottom: 6%; }
@@ -378,14 +378,14 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh, 84px) + 64px)
 
 /* Sticky menu category chips */
 .menu-chips {
-  position: sticky; top: var(--hh, 84px); z-index: 15; padding: .6rem 0;
+  position: sticky; top: var(--hh, 84px); z-index: 15; padding: .45rem 0;
   background: rgba(221, 216, 211, .86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border-block: 1px solid rgba(88, 35, 24, .1);
 }
 .menu-chips__row { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
 .menu-chips__row::-webkit-scrollbar { display: none; }
 .menu-chips .chip {
-  flex: 0 0 auto; padding: .45rem 1rem; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .92rem;
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .92rem;
   color: var(--heading); background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1px rgba(88,35,24,.15);
   transition: background-color .25s, color .25s, transform .2s;
 }
@@ -431,7 +431,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh, 84px) + 64px)
 }
 .visit__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .visit__panel {
-  position: absolute; left: 1.4rem; bottom: 1.4rem; width: min(360px, calc(100% - 2.8rem));
+  position: absolute; right: 1.4rem; bottom: 1.4rem; width: min(360px, calc(100% - 2.8rem));
   background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-radius: 22px; padding: 1.3rem; box-shadow: 0 18px 40px rgba(47,27,11,.25);
 }
@@ -444,7 +444,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh, 84px) + 64px)
 .visit__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .visit__actions .btn { padding: .65rem 1.1rem; font-size: .95rem; }
 .visit__copy {
-  margin-top: .8rem; display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .2rem;
+  margin-top: .6rem; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .2rem;
   border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .9rem; color: var(--heading);
 }
 .visit__copy svg { width: 18px; height: 18px; fill: currentColor; }
@@ -469,7 +469,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh, 84px) + 64px)
   .visit__cards { grid-template-columns: 1fr; }
   .visit__map { min-height: 0; display: flex; flex-direction: column; }
   .visit__map iframe { position: relative; height: 320px; }
-  .visit__panel { position: relative; left: auto; bottom: auto; width: auto; border-radius: 0; box-shadow: none; background: #fff; }
+  .visit__panel { position: relative; right: auto; bottom: auto; width: auto; border-radius: 0; box-shadow: none; background: #fff; }
 }
 
 /* ---------- Rewards ---------- */
@@ -503,4 +503,15 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh, 84px) + 64px)
 @media (max-width: 860px) {
   .rewards { grid-template-columns: 1fr; }
   .rewards__card { position: static; }
+}
+
+/* Featured Menu: readable starting price */
+.gcard__meta { font-size: 1rem; letter-spacing: .02em; color: #f3d19c; }
+
+/* Phones: size and price go under the description so the text gets the full width */
+@media (max-width: 600px) {
+  .item { grid-template-columns: 56px 1fr; }
+  .prices { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .4rem; text-align: left; margin-top: .3rem; }
+  .prices .size:not(:first-child) { margin-left: .9rem; }
+  .prices .price { font-size: 1.1rem; }
 }

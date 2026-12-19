@@ -50,7 +50,7 @@ document.querySelectorAll('.carousel').forEach(carousel => {
         const s = 1 + (+el.dataset.s - 1) * p, rot = (+el.dataset.r || 0) * p;
         const d = el.classList.contains('scene__title') ? 6 : el.classList.contains('sc-stain') ? 10 : 28;
         el.style.transform = `translate3d(calc(${x.toFixed(2)}vw + ${(tx * d).toFixed(1)}px), calc(${y.toFixed(2)}vh + ${(ty * d).toFixed(1)}px), 0) scale(${s.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
-        if (el.hasAttribute('data-fade')) el.style.opacity = Math.max(0, 1 - Math.max(0, p - 0.6) * 2.2).toFixed(3);
+        if (el.hasAttribute('data-fade')) el.style.opacity = Math.max(0, 1 - Math.max(0, p - 0.72) * 3.6).toFixed(3);
       }
       if (Math.abs(mx - tx) > 0.002 || Math.abs(my - ty) > 0.002) request();
     }

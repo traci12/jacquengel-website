@@ -221,7 +221,7 @@ MIN_PRICE = {sid: min(pr for it in items for _, pr in it[3]) for col in (MENU_LE
 featured_tiles = "\n".join(
     f"""          <li class="gcard"><a href="#{sid}">
             <span class="gcard__img"><img src="assets/{img}" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__num">{i:02d}</span><span class="gcard__from">from &#8369;{MIN_PRICE[sid]}</span></span>
+            <span class="gcard__meta"><span class="gcard__from">From &#8369;{MIN_PRICE[sid]}</span></span>
             <span class="gcard__name">{e(name)}</span>
           </a></li>""" for i, (sid, name, img, illus) in enumerate(FEATURED, 1))
 
@@ -231,8 +231,8 @@ home = f"""    <section class="scene" id="home" data-scene>
         <img class="sc-stain sc-stain--b" src="assets/stains.webp" alt="" aria-hidden="true" data-x="8" data-y="10" data-s="1.6" data-r="30">
         <div class="scene__title" data-x="0" data-y="-14" data-s="0.86" data-fade>
           <img class="hero__logo" src="assets/logo.webp" alt="JacqueNgel logo">
-          <h1>Welcome to JacqueNgel</h1>
-          <p>Handcrafted coffee, milk tea lattes, fruit drinks and comfort food &mdash; made fresh in Claveria, Cagayan.</p>
+          <h1>Iced Lattes &amp; Comfort Food</h1>
+          <p>JacqueNgel is a cozy caf&eacute; on Rodriguez St., Claveria, Cagayan &mdash; handcrafted coffee, milk tea lattes, fruit sodas and hearty meals, made fresh.</p>
           <div class="hero__actions">
             <a class="btn" href="#menu">View Our Menu</a>
             <a class="btn btn--ghost" href="#contact">Visit Us</a>
@@ -362,7 +362,7 @@ rewards = """    <section class="sec sec--rewards" id="rewards">
         <div class="rewards__facts" data-anim="up">
           <div><strong>&#8369;100</strong><span>= 1 point</span></div>
           <div><strong>1 point</strong><span>= &#8369;1 off</span></div>
-          <div><strong>0</strong><span>sign-up needed</span></div>
+          <div><strong>No sign-up</strong><span>just ask at the counter</span></div>
         </div>
         <details class="faq" data-anim="up">
           <summary>How do I check my points?</summary>
