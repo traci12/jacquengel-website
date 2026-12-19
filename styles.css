@@ -6,6 +6,12 @@
   --cream: #ddd8d3;      /* text on the dark header */
   --paper: #dfd8d3;
   --accent: #a0522d;     /* links, buttons */
+  --accent-text: #7a3e1d;/* small labels on paper: 5.8:1 contrast */
+  --gold: #e9b98d;
+  --gold-soft: #f3d19c;
+  --card: rgba(255,255,255,.78);
+  --radius: 20px;
+  --ease: cubic-bezier(.2,.7,.2,1);
   --script: "Kaushan Script", "Brush Script MT", cursive;
   --wrap: 1180px;
 }
@@ -372,7 +378,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh, 84px) + 64px)
   color: transparent; -webkit-text-stroke: 1.5px rgba(88, 35, 24, .16); will-change: transform; z-index: -1;
 }
 .sec-hero__stain { position: absolute; width: clamp(200px, 26vw, 360px); right: 4%; top: -10%; opacity: .45; will-change: transform; z-index: -1; }
-.sec-hero__eyebrow { margin: 0; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .85rem; color: #a0643f; }
+.sec-hero__eyebrow { margin: 0; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .85rem; color: var(--accent-text); }
 .sec-hero .script-title { font-size: clamp(3rem, 7vw, 5rem); margin: .2rem 0 0; }
 .sec-hero__sub { margin: .5rem auto 0; max-width: 36rem; font-size: 1.1rem; line-height: 1.5; }
 
@@ -524,4 +530,71 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh, 84px) + 64px)
   .rewards__facts div { padding: .85rem .35rem; }
   .rewards__facts strong { font-size: clamp(.9rem, 4.4vw, 1.1rem); line-height: 1.2; white-space: nowrap; }
   .rewards__facts span { font-size: .8rem; display: block; margin-top: .2rem; }
+}
+
+/* ================= UI UX Pro Max pass (brand colors kept) ================= */
+
+/* Keyboard focus is always visible */
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px;
+}
+.site-header a:focus-visible, .site-header button:focus-visible,
+.gallery a:focus-visible, .site-footer a:focus-visible { outline-color: var(--gold); }
+
+/* Buttons: clear hover, press and keyboard states */
+.btn { cursor: pointer; transition: transform .2s var(--ease), background-color .2s, color .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(88,35,24,.25); }
+.btn:active { transform: translateY(0) scale(.97); box-shadow: none; }
+.btn--ghost:hover { background: var(--heading); color: var(--cream); }
+.btn--lg { padding: 1rem 2rem; font-size: 1.08rem; }
+
+/* Header: "Visit Us" is the one always-visible action */
+.nav a.nav__cta { background: var(--gold); color: var(--strip); }
+.nav a.nav__cta:hover { background: var(--gold-soft); }
+.nav a.nav__cta[aria-current="true"] { background: var(--cream); color: var(--strip); box-shadow: inset 0 0 0 2px var(--gold); }
+@media (max-width: 760px) { .nav a.nav__cta { margin-top: .4rem; text-align: center; } }
+
+/* Hero quick facts */
+.hero__facts {
+  list-style: none; margin: 1.4rem auto 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem;
+}
+.hero__facts li {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem .95rem;
+  border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1px rgba(88,35,24,.14);
+  font-weight: 700; font-size: .92rem; color: var(--ink);
+}
+.hero__facts svg { width: 18px; height: 18px; fill: var(--heading); flex: 0 0 auto; }
+.hero__facts a { color: inherit; text-decoration: underline; text-decoration-color: rgba(88,35,24,.35); text-underline-offset: 3px; }
+
+/* One card language across sections */
+.steps li, .vcard, .faq, .visit__panel { border-radius: var(--radius); }
+.steps li, .vcard { background: var(--card); box-shadow: 0 8px 20px rgba(47,27,11,.1), inset 0 0 0 1px rgba(88,35,24,.06); }
+
+/* Photos reserve their space before loading */
+img { max-width: 100%; height: auto; }
+.item__img img, .gcard__img img, .about__photos img { height: 100%; }
+
+/* Reduced motion: stop automatic and looping animation, keep scrolling effects small */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .btn, .vcard, .steps li, .item, .chip, .flip__inner { transition-duration: .15s !important; }
+  .btn:hover, .vcard:hover, .steps li:hover, .item:hover { transform: none; }
+}
+
+/* Hero fits one screen with its quick facts */
+.scene__title { z-index: 3; }
+.scene__title .hero__logo { width: clamp(104px, 12vw, 160px); }
+.scene__title h1 { margin-top: .4rem; margin-bottom: .6rem; }
+.scene__title p { margin-bottom: 1.2rem; }
+.hero__facts { margin-top: 1.1rem; }
+@media (max-height: 760px) and (min-width: 761px) { .scene__title .hero__logo { width: 96px; } }
+@media (max-width: 760px) {
+  .scene__title p { font-size: 1rem; }
+  .hero__facts { gap: .4rem; }
+  .hero__facts li { min-height: 36px; padding: .3rem .75rem; font-size: .8rem; }
+  .hero__facts svg { width: 15px; height: 15px; }
+  .sc-cup--hot { top: 12%; left: -6%; width: 80px; }
+  .sc-cup--iced { top: 11%; right: -3%; width: 56px; }
+  .sc-p3, .sc-p4 { bottom: 2%; }
 }

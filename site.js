@@ -276,6 +276,7 @@ document.querySelectorAll('[data-flip]').forEach((card) => {
   let tapped = false;
   card.addEventListener('click', () => { tapped = true; card.classList.toggle('is-flipped'); });
   // A one-time hint flip when first seen, skipped once the visitor taps.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const io = new IntersectionObserver(([en]) => {
     if (!en.isIntersecting) return;
     io.disconnect();

@@ -44,12 +44,12 @@ BUSINESS_JSON = """{
   "sameAs": ["https://www.facebook.com/jacquengel"]
 }""" % {"site": SITE, "lat": PIN_LAT, "lng": PIN_LNG, "map": PLACE_URL}
 
-PAGES = [("home", "Home"), ("menu", "Menu"), ("about", "About"), ("rewards", "Rewards"), ("contact", "Contact")]
+PAGES = [("home", "Home"), ("menu", "Menu"), ("about", "About"), ("rewards", "Rewards"), ("contact", "Visit Us")]
 
 
 def page(filename, title, desc, body):
     nav = "\n".join(
-        f'        <a href="#{f}" data-spy="{f}"{" aria-current=\"true\"" if f == "home" else ""}>{n}</a>' for f, n in PAGES)
+        f'        <a href="#{f}" data-spy="{f}"{" class=\"nav__cta\"" if f == "contact" else ""}{" aria-current=\"true\"" if f == "home" else ""}>{n}</a>' for f, n in PAGES)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -239,9 +239,14 @@ home = f"""    <section class="scene" id="home" data-scene>
           <h1>Iced Lattes &amp; Comfort Food</h1>
           <p>JacqueNgel is a cozy caf&eacute; on Rodriguez St., Claveria, Cagayan &mdash; handcrafted coffee, milk tea lattes, fruit sodas and hearty meals, made fresh.</p>
           <div class="hero__actions">
-            <a class="btn" href="#menu">View Our Menu</a>
-            <a class="btn btn--ghost" href="#contact">Visit Us</a>
+            <a class="btn btn--lg" href="#menu">See the Menu</a>
+            <a class="btn btn--ghost" href="#contact">Get Directions</a>
           </div>
+          <ul class="hero__facts" aria-label="Quick facts">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Rodriguez St., Claveria</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16v2H4zM18 3H6v10a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-1h1a3 3 0 0 0 0-6h-1V3zm0 5h1a1 1 0 0 1 0 2h-1V8z"/></svg>Drinks from &#8369;40</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 10H4v-4h16v4zm0-6H4V8h16v2z"/></svg><a href="#rewards">Earn rewards points</a></li>
+          </ul>
         </div>
         <div class="sc-layer" aria-hidden="true">
         <img class="sc-cup sc-cup--hot" src="assets/cup-hot.webp" alt="" data-x="-15" data-y="6" data-s="1.45" data-r="-12">
@@ -446,6 +451,25 @@ menu = menu.replace("{CHIPS}", CHIPS)
 body = home + "\n\n" + menu + "\n\n" + about + "\n\n" + rewards + "\n\n" + contact
 (OUT / "index.html").write_text(page("index.html", "JacqueNgel — Café in Claveria, Cagayan",
     "JacqueNgel café in Claveria, Cagayan: iced coffee, milk tea lattes, fruit drinks, meals and treats. See the menu and find us.", body), encoding="utf-8")
+from PIL import Image as _Image
+import re as _re
+_dims = {}
+def _with_size(m):
+    tag, src = m.group(0), m.group(1)
+    if " width=" in tag or src.startswith("http"):
+        return tag
+    if src not in _dims:
+        try:
+            with _Image.open(OUT / src) as im:
+                _dims[src] = im.size
+        except OSError:
+            _dims[src] = None
+    if not _dims[src]:
+        return tag
+    w, h = _dims[src]
+    return tag.replace("<img ", f'<img width="{w}" height="{h}" ', 1)
+_idx = OUT / "index.html"
+_idx.write_text(_re.sub(r'<img [^>]*?src="([^"]+)"[^>]*>', _with_size, _idx.read_text(encoding="utf-8")), encoding="utf-8")
 print("wrote index.html")
 
 # Share links with their own preview picture. Facebook and Messenger ignore
