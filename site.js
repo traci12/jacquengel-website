@@ -243,8 +243,9 @@ document.querySelectorAll('[data-directions]').forEach((link) => {
       done = true;
       busy = false;
       link.href = url;
-      const tab = window.open(url, '_blank', 'noopener');
+      const tab = window.open(url, '_blank');
       if (tab) {
+        tab.opener = null; // Google Maps can't reach back into this page
         link.textContent = label;
         link.href = base;
       } else {
