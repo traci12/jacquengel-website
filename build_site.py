@@ -107,6 +107,7 @@ def page(filename, title, desc, body):
     <a href="https://www.google.com/maps/dir/?api=1&amp;destination=JacqueNgel%2C%20Rodriguez%20Street%2C%20Claveria%2C%20Cagayan&amp;travelmode=driving" target="_blank" rel="noopener" data-directions>{PIN_SVG}<span>Directions</span></a>
     <a href="#contact" class="quickbar__status"><i aria-hidden="true"></i><span data-open-status="short">Open daily 8am&ndash;9pm</span></a>
   </nav>
+  <button class="totop" type="button" aria-label="Back to top" data-totop><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5 4.5 13l1.6 1.6L11 9.7V19h2V9.7l4.9 4.9 1.6-1.6z"/></svg></button>
   <footer class="site-footer">
     <div class="wrap foot">
       <div class="foot__brand">

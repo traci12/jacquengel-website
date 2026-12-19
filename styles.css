@@ -527,16 +527,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 img { max-width: 100%; height: auto; }
 
 
-/* Reduced motion: stop automatic and looping animation, keep scrolling effects small */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-  .btn, .vcard, .steps li, .chip, .flip__inner { transition-duration: .15s !important; }
-  .btn:hover, .vcard:hover, .steps li:hover, .mcard:hover { transform: none; }
-  .scene { height: auto; }
-  .scene__sticky { position: relative; top: 0; min-height: calc(100svh - var(--hh, 84px)); height: auto; padding: 2rem 0; }
-  .mcard__img img, .bento__photo img, .pick__img img { transition: none; }
-  html { scroll-behavior: auto; }
-}
 
 /* Hero fits one screen with its quick facts */
 .scene__title { z-index: 3; }
@@ -733,7 +723,7 @@ p, .pick__name { text-wrap: pretty; }
 }
 
 /* Menu: tapped item from "Try these first" gets a short highlight */
-.mcard:target { animation: target-glow 2.4s ease-out 1; }
+.mcard:target, .mcard.is-target { animation: target-glow 2.4s ease-out 1; }
 @keyframes target-glow { 0%, 40% { box-shadow: 0 0 0 3px var(--gold), var(--shadow-1); background: #fff8ee; } 100% { box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line); } }
 .mcard__price abbr { text-decoration: none; }
 
@@ -773,7 +763,6 @@ p, .pick__name { text-wrap: pretty; }
   .quickbar [data-open-status] { color: #fff; margin: 0; font-weight: 700; }
   .site-footer { padding-bottom: 4.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .quickbar { transition: none; } .mcard:target { animation: none; box-shadow: 0 0 0 3px var(--gold); } }
 /* Opening fit: content never runs past the shorter scene */
 .scene { height: calc(100svh - var(--hh, 84px) - 56px); min-height: 600px; }
 .scene__title .hero__logo { width: clamp(84px, 9vw, 124px); }
@@ -794,3 +783,18 @@ p, .pick__name { text-wrap: pretty; }
   .sc-photo { display: block; }
   .sc-p5, .sc-p6 { display: none; }
 }
+
+/* Back to top */
+.totop {
+  position: fixed; right: 1.1rem; bottom: calc(1.1rem + env(safe-area-inset-bottom)); z-index: 41;
+  width: 50px; height: 50px; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; background: var(--heading); color: #fff;
+  box-shadow: 0 0 0 3px var(--gold), 0 10px 26px rgba(0,0,0,.3);
+  opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
+  transition: opacity .3s ease, transform .35s cubic-bezier(.22,1,.36,1), background .2s;
+}
+.totop.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover { background: #7a3a24; }
+.totop:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
+.totop svg { width: 22px; height: 22px; fill: currentColor; }
+@media (max-width: 760px) { .totop { bottom: calc(5.2rem + env(safe-area-inset-bottom)); right: .9rem; width: 46px; height: 46px; } }

@@ -21,7 +21,7 @@ if (toggle && nav) {
 
 // ---------- Pinned parallax scene & motion ----------
 (() => {
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = false; // motion on for every visitor (owner's choice)
   document.documentElement.classList.add('motion');
 
   const scene = document.querySelector('[data-scene]');
@@ -91,7 +91,7 @@ if (toggle && nav) {
   const drift = [...document.querySelectorAll('[data-py], [data-px]')];
   const nav = document.querySelector('.nav');
   const toggle = document.querySelector('.nav-toggle');
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = false; // motion on for every visitor (owner's choice)
   let queued = false, lastChip = null;
 
   // Close the phone menu after picking a section
@@ -255,4 +255,73 @@ document.querySelectorAll('[data-open-status]').forEach((el) => {
   };
   window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(render); } }, { passive: true });
   render();
+})();
+
+
+// Smooth, eased scrolling for every in-page link and the back-to-top button.
+(() => {
+  const root = document.documentElement;
+  root.style.scrollBehavior = 'auto';
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let anim = 0;
+  const glide = (y, done) => {
+    cancelAnimationFrame(anim);
+    const start = window.scrollY;
+    const max = root.scrollHeight - window.innerHeight;
+    const end = Math.max(0, Math.min(max, y));
+    const dist = end - start;
+    if (Math.abs(dist) < 2) { done && done(); return; }
+    const dur = Math.min(1100, Math.max(450, Math.abs(dist) * 0.35));
+    let t0 = null;
+    const step = (now) => {
+      if (t0 === null) t0 = now;
+      const t = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, start + dist * easeInOut(t));
+      if (t < 1) anim = requestAnimationFrame(step); else done && done();
+    };
+    anim = requestAnimationFrame(step);
+  };
+  // Stop gliding if the visitor scrolls by hand
+  ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, () => cancelAnimationFrame(anim), { passive: true }));
+
+  const offset = () => {
+    const pad = parseFloat(getComputedStyle(root).scrollPaddingTop);
+    return isNaN(pad) ? 90 : pad;
+  };
+  const go = (id, push) => {
+    const el = id === 'home' || id === '' ? null : document.getElementById(id);
+    if (id && id !== 'home' && !el) return false;
+    const y = el ? el.getBoundingClientRect().top + window.scrollY - offset() : 0;
+    if (push) history.pushState(null, '', id ? `#${id}` : location.pathname);
+    document.querySelectorAll('.is-target').forEach((x) => x.classList.remove('is-target'));
+    glide(y, () => {
+      if (!el) return;
+      if (el.classList.contains('mcard')) { void el.offsetWidth; el.classList.add('is-target'); }
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      el.focus({ preventScroll: true });
+    });
+    return true;
+  };
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    if (go(id, true)) e.preventDefault();
+  });
+  window.addEventListener('popstate', () => go(location.hash.slice(1), false));
+
+  // Back-to-top button
+  const top = document.querySelector('[data-totop]');
+  if (top) {
+    top.addEventListener('click', () => {
+      history.pushState(null, '', location.pathname);
+      glide(0, () => document.querySelector('.site-header a')?.focus({ preventScroll: true }));
+    });
+    let q = false;
+    const show = () => { q = false; top.classList.toggle('is-shown', window.scrollY > window.innerHeight * 1.2); };
+    window.addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(show); } }, { passive: true });
+    show();
+  }
 })();
