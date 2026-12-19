@@ -223,24 +223,48 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
 });
 
 
-// Get directions: start the route from the visitor's current location.
+// Get directions: route from the visitor's current location to JacqueNgel.
+// The location prompt is asked here, on this page, so the visitor can see and
+// answer it. (Opening a blank tab first hid the prompt behind that tab, and the
+// blank tab then waited forever.)
 document.querySelectorAll('[data-directions]').forEach((link) => {
+  const base = link.href;
+  const label = link.textContent;
+  let busy = false;
   link.addEventListener('click', (e) => {
-    if (!navigator.geolocation) return; // Google Maps will ask for a starting point
+    if (link.dataset.ready || !navigator.geolocation) return; // plain link: open Google Maps
     e.preventDefault();
-    const base = link.href;
-    const label = link.textContent;
-    // Open the tab right away so pop-up blockers allow it, then point it at the route.
-    const tab = window.open('', '_blank');
-    link.textContent = 'Finding you…';
-    const go = (url) => {
-      link.textContent = label;
-      if (tab && !tab.closed) tab.location.href = url; else window.location.href = url;
+    if (busy) return;
+    busy = true;
+    link.textContent = 'Finding your location…';
+    let done = false;
+    const finish = (url, found) => {
+      if (done) return;
+      done = true;
+      busy = false;
+      link.href = url;
+      const tab = window.open(url, '_blank', 'noopener');
+      if (tab) {
+        link.textContent = label;
+        link.href = base;
+      } else {
+        // The browser blocked the new tab (the wait was too long): one more tap opens it.
+        link.dataset.ready = '1';
+        link.textContent = found ? 'Open route in Google Maps' : 'Open Google Maps';
+        link.addEventListener('click', () => {
+          setTimeout(() => { delete link.dataset.ready; link.textContent = label; link.href = base; }, 500);
+        }, { once: true });
+      }
     };
+    // If the visitor never answers the prompt, don't leave them waiting.
+    const giveUp = setTimeout(() => finish(base, false), 15000);
     navigator.geolocation.getCurrentPosition(
-      (pos) => go(`${base}&origin=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`),
-      () => go(base), // location refused or unavailable: Google uses "Your location" or asks
-      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 },
+      (pos) => {
+        clearTimeout(giveUp);
+        finish(`${base}&origin=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`, true);
+      },
+      () => { clearTimeout(giveUp); finish(base, false); }, // refused or unavailable: Google asks for a start
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
     );
   });
 });
