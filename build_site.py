@@ -73,8 +73,10 @@ def page(filename, title, desc, body):
   <meta property="og:image" content="{SITE}/assets/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="JacqueNgel logo beside an iced latte, strawberry milk, fried chicken with rice and nachos">
   <meta property="og:locale" content="en_PH">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="JacqueNgel logo beside an iced latte, strawberry milk, fried chicken with rice and nachos">
   <script type="application/ld+json">
 {BUSINESS_JSON}
   </script>
@@ -479,11 +481,42 @@ contact = f"""    <section class="sec sec--contact" id="contact">
     </div>
     </section>"""
 
+def _business_json():
+    import json
+    cats = {sid: items for col in (MENU_LEFT, MENU_RIGHT) for sid, _t, items in col}
+    sections = []
+    for _gid, _chip, gtitle, sids in GROUPS:
+        items = []
+        for sid in sids:
+            for nm, desc, photo, prices in cats[sid]:
+                offers = [{"@type": "Offer", "price": str(pr), "priceCurrency": "PHP",
+                           **({"name": {"S": "Small", "M": "Medium", "L": "Large"}.get(sz, sz)} if sz else {})}
+                          for sz, pr in prices]
+                item = {"@type": "MenuItem", "name": html.unescape(nm), "description": html.unescape(desc), "offers": offers}
+                if photo:
+                    item["image"] = f"{SITE}/assets/menu/{photo}.jpg"
+                items.append(item)
+        sections.append({"@type": "MenuSection", "name": html.unescape(gtitle), "hasMenuItem": items})
+    data = json.loads(BUSINESS_JSON)
+    data["description"] = ("Family caf\u00e9 in Claveria, Cagayan, opened by Jacqueline and Angelo in their home. "
+                           "Iced coffee, milk tea lattes, fruit milk, iced tea, fruit soda and comfort food.")
+    data["hasMenu"] = {"@type": "Menu", "name": "JacqueNgel Menu", "url": f"{SITE}/#menu", "hasMenuSection": sections}
+    return json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+
 CHIPS = "\n".join(f'        <a class="chip" href="#{gid}" data-chip="{gid}">{chip}</a>' for gid, chip, _, _ in GROUPS)
 menu = menu.replace("{CHIPS}", CHIPS)
 body = home + "\n\n" + menu + "\n\n" + about + "\n\n" + rewards + "\n\n" + contact
-(OUT / "index.html").write_text(page("index.html", "JacqueNgel — Café in Claveria, Cagayan",
-    "JacqueNgel café in Claveria, Cagayan: iced coffee, milk tea lattes, fruit drinks, meals and treats. See the menu and find us.", body), encoding="utf-8")
+BUSINESS_JSON = _business_json()
+(OUT / "index.html").write_text(page("index.html", "JacqueNgel — Coffee, Milk Tea &amp; Meals in Claveria, Cagayan",
+    "Family caf&eacute; in Claveria, Cagayan, open daily 8am&ndash;9pm: iced lattes, milk tea, fruit sodas, fried chicken, nachos and sweets. See the menu and get directions.", body), encoding="utf-8")
+
+# Sitemap with today's date, so search engines see when the page changed.
+(OUT / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{SITE}/</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>
+</urlset>
+""", encoding="utf-8")
 from PIL import Image as _Image
 import re as _re
 _dims = {}
@@ -512,7 +545,7 @@ SHARE = {
     "menu": ("Our Menu — JacqueNgel", "Iced lattes, milk tea, fruit sodas, hearty meals and sweet treats at JacqueNgel in Claveria, Cagayan."),
     "about": ("About JacqueNgel — Café in Claveria, Cagayan", "JacqueNgel is a family café in Claveria, Cagayan, opened by Jacqueline and Angelo in their own home, with lattes, milk tea and hearty meals."),
     "rewards": ("JacqueNgel Rewards — Earn points on every order", "Earn 1 point for every ₱100 you spend. Each point is ₱1 off your next order. Get your card at the counter."),
-    "contact": ("Visit JacqueNgel — Rodriguez St., Claveria, Cagayan", "Find JacqueNgel on Rodriguez St., Centro 6, Claveria, Cagayan. Get directions or message us on Facebook."),
+    "contact": ("Visit JacqueNgel — Rodriguez St., Claveria, Cagayan", "Find JacqueNgel on Rodriguez St., Centro 6, Claveria, Cagayan. Get directions or message us on Messenger."),
 }
 for sid, (t, d) in SHARE.items():
     (OUT / f"{sid}.html").write_text(f"""<!DOCTYPE html>
@@ -532,6 +565,7 @@ for sid, (t, d) in SHARE.items():
   <meta property="og:image" content="{SITE}/assets/share/{sid}.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{e(t)}">
   <meta property="og:locale" content="en_PH">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#311402">
