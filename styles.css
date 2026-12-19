@@ -264,7 +264,7 @@ a { color: inherit; }
 }
 
 /* ---------- Home: pinned parallax scene ---------- */
-.scene { position: relative; height: 140vh; }
+.scene { position: relative; height: 110vh; }
 .scene__sticky {
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   display: grid; place-items: center; text-align: center; isolation: isolate;
@@ -314,49 +314,35 @@ a { color: inherit; }
 .motion .carousel__track li a { transition: transform .25s ease, box-shadow .25s ease; }
 
 @media (max-width: 760px) {
-  .scene { height: 135vh; }
+  .scene { height: 105vh; }
   .sc-p5, .sc-p6 { display: none; }
   .sc-p1 { left: 4%; top: 9%; } .sc-p2 { right: 4%; top: 8%; }
   .sc-p3 { left: 5%; bottom: 7%; } .sc-p4 { right: 5%; bottom: 6%; }
   .sc-cup--hot { left: -4%; top: 34%; width: 92px; } .sc-cup--iced { right: -2%; top: 30%; width: 64px; }
 }
 
-/* ---------- Home: Featured Menu pinned horizontal gallery ---------- */
-.gallery { position: relative; background: var(--strip); color: var(--cream); }
-.gallery__sticky {
-  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: center; gap: clamp(1rem, 3vh, 2rem);
-  padding-top: 64px; box-sizing: border-box;
-  background: var(--strip) url("assets/doodles.webp") center / 420px auto repeat;
-}
-.gallery__head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
-.gallery__eyebrow { margin: 0 0 .2rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .85rem; color: #e9b98d; }
-.gallery__head h2 { margin: 0; font-family: var(--script); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.05; color: #fff; }
-.gallery__head .btn--ghost { color: #fff; border-color: rgba(255,255,255,.7); }
-.gallery__track {
-  list-style: none; margin: 0; padding: 1.5rem max(1.25rem, calc((100vw - 1140px) / 2));
-  display: flex; gap: clamp(1rem, 2.4vw, 2rem); width: max-content; will-change: transform;
-}
-.gcard { flex: 0 0 auto; width: clamp(200px, 21vw, 290px); will-change: transform, opacity; text-align: center; }
-.gcard a { display: block; color: inherit; text-decoration: none; }
-.gcard__img {
-  display: block; position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 50%;
-  border: 6px solid #f6efe8; background: #f6efe8; box-shadow: 0 24px 40px rgba(0,0,0,.35);
-}
-.gcard__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .5s ease; }
-.gcard a:hover .gcard__img img { scale: 1.06; }
-.gcard__meta { display: flex; justify-content: center; gap: .8rem; margin-top: .9rem; font-size: .85rem; letter-spacing: .08em; color: #e9b98d; font-weight: 700; }
-.gcard__name { display: block; font-family: var(--script); font-size: clamp(1.7rem, 2.6vw, 2.3rem); color: #fff; line-height: 1.15; }
-.gallery__bar { height: 3px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
-.gallery__bar span { display: block; height: 100%; width: 100%; background: #e9b98d; transform-origin: left; transform: scaleX(0); }
-
-/* Phones: no pinning, swipe the cards sideways */
+/* ---------- Home: five picks (plain row, swipes on phones) ---------- */
+.picks { background: var(--strip) url("assets/doodles.webp") center / 420px auto; color: var(--cream); padding: clamp(3rem, 7vw, 4.5rem) 0; }
+.picks__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+.picks__head h2 { margin: 0; font-family: var(--script); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; color: #fff; text-wrap: balance; }
+.picks__all { color: var(--gold-soft); font-weight: 700; text-decoration: none; white-space: nowrap; padding: .6rem 0; }
+.picks__all:hover { text-decoration: underline; text-underline-offset: .25em; }
+.picks__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.8rem, 2vw, 1.4rem); }
+.pick a { display: flex; flex-direction: column; gap: .2rem; color: inherit; text-decoration: none; border-radius: 18px; }
+.pick__img { display: block; aspect-ratio: 1; max-width: 220px; width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: .6rem; background: #f6efe8; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.pick__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s cubic-bezier(.22,1,.36,1); }
+.pick a:hover .pick__img img { transform: scale(1.05); }
+.pick__cat { font-size: .82rem; font-weight: 700; color: var(--gold); }
+.pick__name { font-weight: 700; font-size: 1.08rem; line-height: 1.25; color: #fff; text-wrap: balance; }
+.pick__price { font-weight: 700; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+.picks a:focus-visible { outline-color: var(--gold); }
 @media (max-width: 760px) {
-  .gallery__sticky { position: relative; height: auto; padding: 3rem 0; }
-  .gallery__track { overflow-x: auto; width: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .gallery__track::-webkit-scrollbar { display: none; }
-  .gcard { width: 66vw; scroll-snap-align: center; }
-  .gallery__head .btn--ghost { display: none; }
+  .picks__row {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 -1.25rem; padding: 0 1.25rem .4rem; scroll-padding: 0 1.25rem;
+  }
+  .picks__row::-webkit-scrollbar { display: none; }
+  .pick { flex: 0 0 42vw; scroll-snap-align: start; }
 }
 
 /* ---------- One-page layout ---------- */
@@ -378,7 +364,6 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh, 84px) + 64px)
   color: transparent; -webkit-text-stroke: 1.5px rgba(88, 35, 24, .16); will-change: transform; z-index: -1;
 }
 .sec-hero__stain { position: absolute; width: clamp(200px, 26vw, 360px); right: 4%; top: -10%; opacity: .45; will-change: transform; z-index: -1; }
-.sec-hero__eyebrow { margin: 0; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .85rem; color: var(--accent-text); }
 .sec-hero .script-title { font-size: clamp(3rem, 7vw, 5rem); margin: .2rem 0 0; }
 .sec-hero__sub { margin: .5rem auto 0; max-width: 36rem; font-size: 1.1rem; line-height: 1.5; }
 
@@ -512,7 +497,6 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh, 84px) + 64px)
 }
 
 /* Featured Menu: readable starting price */
-.gcard__meta { font-size: 1rem; letter-spacing: .02em; color: #f3d19c; }
 
 /* Phones: size and price go under the description so the text gets the full width */
 @media (max-width: 600px) {
@@ -539,7 +523,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px;
 }
 .site-header a:focus-visible, .site-header button:focus-visible,
-.gallery a:focus-visible, .site-footer a:focus-visible { outline-color: var(--gold); }
+.site-footer a:focus-visible { outline-color: var(--gold); }
 
 /* Buttons: clear hover, press and keyboard states */
 .btn { cursor: pointer; transition: transform .2s var(--ease), background-color .2s, color .2s, box-shadow .2s; }
@@ -573,7 +557,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 
 /* Photos reserve their space before loading */
 img { max-width: 100%; height: auto; }
-.item__img img, .gcard__img img, .about__photos img { height: 100%; }
+.item__img img, .about__photos img { height: 100%; }
 
 /* Reduced motion: stop automatic and looping animation, keep scrolling effects small */
 @media (prefers-reduced-motion: reduce) {
@@ -675,7 +659,6 @@ img { max-width: 100%; height: auto; }
 .sec--rewards::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 25% 40%, rgba(233,185,141,.18), transparent 60%); pointer-events: none; }
 .sec--rewards .sec-hero__word { -webkit-text-stroke-color: rgba(233,185,141,.18); }
 .sec--rewards .sec-hero__stain { opacity: .12; }
-.sec--rewards .sec-hero__eyebrow { color: var(--gold); }
 .sec--rewards .script-title { color: #fff; }
 .sec--rewards .sec-hero__sub { color: var(--cream); }
 .sec--rewards .rewards { position: relative; }

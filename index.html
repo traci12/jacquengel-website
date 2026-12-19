@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=ff7eaedbaf">
+  <link rel="stylesheet" href="styles.css?v=c0a9ce835b">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
@@ -101,73 +101,44 @@
       </div>
     </section>
 
-    <section class="gallery" data-gallery aria-labelledby="featured-title">
-      <div class="gallery__sticky">
-        <div class="wrap gallery__head">
-          <div>
-            <p class="gallery__eyebrow">Featured Menu</p>
-            <h2 id="featured-title">Something for every craving</h2>
-          </div>
-          <a class="btn btn--ghost" href="#menu">View all</a>
+    <section class="picks" aria-labelledby="featured-title">
+      <div class="wrap">
+        <div class="picks__head">
+          <h2 id="featured-title">Try these first</h2>
+          <a class="picks__all" href="#menu">Full menu &rarr;</a>
         </div>
-        <ul class="gallery__track" data-track>
-          <li class="gcard"><a href="#classic">
-            <span class="gcard__img"><img width="240" height="240" src="assets/menu/iced-caramel-latte.jpg" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;70</span></span>
-            <span class="gcard__name">Classic</span>
+        <ul class="picks__row">
+          <li class="pick"><a href="#classic">
+            <span class="pick__img"><img width="240" height="240" src="assets/menu/iced-caramel-latte.jpg" alt="" loading="lazy"></span>
+            <span class="pick__cat">Classic</span>
+            <span class="pick__name">Iced Caramel Latte</span>
+            <span class="pick__price">&#8369;80</span>
           </a></li>
-          <li class="gcard"><a href="#milk-tea-latte">
-            <span class="gcard__img"><img width="240" height="240" src="assets/menu/thai-latte.jpg" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;70</span></span>
-            <span class="gcard__name">Milk Tea Latte</span>
+          <li class="pick"><a href="#milk-tea-latte">
+            <span class="pick__img"><img width="240" height="240" src="assets/menu/mango-thai-latte.jpg" alt="" loading="lazy"></span>
+            <span class="pick__cat">Milk Tea Latte</span>
+            <span class="pick__name">Mango Thai Latte</span>
+            <span class="pick__price">&#8369;80</span>
           </a></li>
-          <li class="gcard"><a href="#fruit-milk">
-            <span class="gcard__img"><img width="240" height="240" src="assets/menu/strawberry-milk.jpg" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;70</span></span>
-            <span class="gcard__name">Fruit Milk</span>
+          <li class="pick"><a href="#iced-tea">
+            <span class="pick__img"><img width="240" height="240" src="assets/menu/honey-calamansi-iced-tea.jpg" alt="" loading="lazy"></span>
+            <span class="pick__cat">Iced Tea</span>
+            <span class="pick__name">Honey Calamansi Iced Tea</span>
+            <span class="pick__price">&#8369;60</span>
           </a></li>
-          <li class="gcard"><a href="#iced-tea">
-            <span class="gcard__img"><img width="240" height="240" src="assets/menu/classic-iced-tea.jpg" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;50</span></span>
-            <span class="gcard__name">Iced Tea</span>
+          <li class="pick"><a href="#fruit-milk">
+            <span class="pick__img"><img width="240" height="240" src="assets/menu/strawberry-milk.jpg" alt="" loading="lazy"></span>
+            <span class="pick__cat">Fruit Milk</span>
+            <span class="pick__name">Strawberry Milk</span>
+            <span class="pick__price">&#8369;70</span>
           </a></li>
-          <li class="gcard"><a href="#fruit-soda">
-            <span class="gcard__img"><img width="240" height="240" src="assets/menu/strawberry-soda.jpg" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;40</span></span>
-            <span class="gcard__name">Fruit Soda</span>
-          </a></li>
-          <li class="gcard"><a href="#main-dish">
-            <span class="gcard__img"><img width="240" height="240" src="assets/menu/fried-chicken-rice.jpg" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;100</span></span>
-            <span class="gcard__name">Main Dish</span>
-          </a></li>
-          <li class="gcard"><a href="#nachos">
-            <span class="gcard__img"><img width="240" height="240" src="assets/menu/nachos-overload.jpg" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;75</span></span>
-            <span class="gcard__name">Nachos</span>
-          </a></li>
-          <li class="gcard"><a href="#french-fries">
-            <span class="gcard__img"><img width="240" height="240" src="assets/menu/fries-regular.jpg" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;30</span></span>
-            <span class="gcard__name">French Fries</span>
-          </a></li>
-          <li class="gcard"><a href="#cookies">
-            <span class="gcard__img"><img width="240" height="240" src="assets/menu/chocolate-cookies.jpg" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;35</span></span>
-            <span class="gcard__name">Cookies</span>
-          </a></li>
-          <li class="gcard"><a href="#cupcakes">
-            <span class="gcard__img"><img width="240" height="240" src="assets/menu/banana-carrot-cupcake.jpg" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;40</span></span>
-            <span class="gcard__name">Cupcakes</span>
-          </a></li>
-          <li class="gcard"><a href="#per-serving">
-            <span class="gcard__img"><img width="240" height="240" src="assets/menu/lasagna.jpg" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;60</span></span>
-            <span class="gcard__name">Per Serving</span>
+          <li class="pick"><a href="#nachos">
+            <span class="pick__img"><img width="240" height="240" src="assets/menu/nachos-overload.jpg" alt="" loading="lazy"></span>
+            <span class="pick__cat">Nachos</span>
+            <span class="pick__name">Nachos Overload</span>
+            <span class="pick__price">&#8369;75</span>
           </a></li>
         </ul>
-        <div class="wrap"><div class="gallery__bar"><span data-bar></span></div></div>
       </div>
     </section>
 
@@ -176,7 +147,6 @@
       <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Menu</span>
       <img width="900" height="869" class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
-        <p class="sec-hero__eyebrow" data-anim="up">Drinks &middot; Meals &middot; Treats</p>
         <h2 class="script-title" data-anim="up">Our Menu</h2>
         <p class="sec-hero__sub" data-anim="up">All prices in Philippine pesos.</p>
       </div>
@@ -549,10 +519,7 @@
 
     <section class="sec sec--about" id="about">
     <header class="sec-hero">
-      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Story</span>
-      <img width="900" height="869" class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
-        <p class="sec-hero__eyebrow" data-anim="up">Our story</p>
         <h2 class="script-title" data-anim="up">About Us</h2>
         
       </div>
@@ -577,10 +544,7 @@
 
     <section class="sec sec--rewards" id="rewards">
     <header class="sec-hero">
-      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Rewards</span>
-      <img width="900" height="869" class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
-        <p class="sec-hero__eyebrow" data-anim="up">Loyalty card</p>
         <h2 class="script-title" data-anim="up">JacqueNgel Rewards</h2>
         <p class="sec-hero__sub" data-anim="up">Every order brings you closer to your next treat. Collect points with your Rewards Value Card and use them like cash on your next visit.</p>
       </div>
@@ -626,10 +590,7 @@
 
     <section class="sec sec--contact" id="contact">
     <header class="sec-hero">
-      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Visit</span>
-      <img width="900" height="869" class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
-        <p class="sec-hero__eyebrow" data-anim="up">Find us</p>
         <h2 class="script-title" data-anim="up">Visit Us</h2>
         <p class="sec-hero__sub" data-anim="up">Drop by for a drink or a meal, or message us on Facebook.</p>
       </div>
@@ -702,6 +663,6 @@
     </div>
     <div class="foot__bar"><div class="wrap">&copy; 2027 JacqueNgel. All rights reserved.</div></div>
   </footer>
-  <script src="site.js?v=82de669622"></script>
+  <script src="site.js?v=c6c973bea3"></script>
 </body>
 </html>

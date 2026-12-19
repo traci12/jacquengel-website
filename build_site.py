@@ -266,12 +266,18 @@ def render_menu():
 # ---------------- Pages ----------------
 ITEM_COUNT = sum(len(items) for col in (MENU_LEFT, MENU_RIGHT) for _, _, items in col)
 MIN_PRICE = {sid: min(pr for it in items for _, pr in it[3]) for col in (MENU_LEFT, MENU_RIGHT) for sid, _, items in col}
-featured_tiles = "\n".join(
-    f"""          <li class="gcard"><a href="#{sid}">
-            <span class="gcard__img"><img src="assets/{img}" alt="" loading="lazy" data-inner></span>
-            <span class="gcard__meta"><span class="gcard__from">From &#8369;{MIN_PRICE[sid]}</span></span>
-            <span class="gcard__name">{e(name)}</span>
-          </a></li>""" for i, (sid, name, img, illus) in enumerate(FEATURED, 1))
+PICKS = ["iced-caramel-latte", "mango-thai-latte", "honey-calamansi-iced-tea", "strawberry-milk", "nachos-overload"]  # by photo slug
+_ALL = {it[2]: (sid, title, it) for col in (MENU_LEFT, MENU_RIGHT) for sid, title, items in col for it in items if it[2]}
+def render_pick(name):
+    sid, cat, (nm, desc, photo, prices) = _ALL[name]
+    lo = min(p for _, p in prices)
+    return f"""          <li class="pick"><a href="#{sid}">
+            <span class="pick__img"><img src="assets/menu/{photo}.jpg" alt="" loading="lazy"></span>
+            <span class="pick__cat">{e(cat)}</span>
+            <span class="pick__name">{e(cat + " " + nm if nm == "Overload" else nm)}</span>
+            <span class="pick__price">&#8369;{lo}</span>
+          </a></li>"""
+featured_tiles = "\n".join(render_pick(n) for n in PICKS)
 
 home = f"""    <section class="scene" id="home" data-scene>
       <div class="scene__sticky">
@@ -305,19 +311,15 @@ home = f"""    <section class="scene" id="home" data-scene>
       </div>
     </section>
 
-    <section class="gallery" data-gallery aria-labelledby="featured-title">
-      <div class="gallery__sticky">
-        <div class="wrap gallery__head">
-          <div>
-            <p class="gallery__eyebrow">Featured Menu</p>
-            <h2 id="featured-title">Something for every craving</h2>
-          </div>
-          <a class="btn btn--ghost" href="#menu">View all</a>
+    <section class="picks" aria-labelledby="featured-title">
+      <div class="wrap">
+        <div class="picks__head">
+          <h2 id="featured-title">Try these first</h2>
+          <a class="picks__all" href="#menu">Full menu &rarr;</a>
         </div>
-        <ul class="gallery__track" data-track>
+        <ul class="picks__row">
 {featured_tiles}
         </ul>
-        <div class="wrap"><div class="gallery__bar"><span data-bar></span></div></div>
       </div>
     </section>"""
 
@@ -326,7 +328,6 @@ menu = f"""    <section class="sec sec--menu" id="menu">
       <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Menu</span>
       <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
-        <p class="sec-hero__eyebrow" data-anim="up">Drinks &middot; Meals &middot; Treats</p>
         <h2 class="script-title" data-anim="up">Our Menu</h2>
         <p class="sec-hero__sub" data-anim="up">All prices in Philippine pesos.</p>
       </div>
@@ -343,10 +344,7 @@ menu = f"""    <section class="sec sec--menu" id="menu">
 
 about = f"""    <section class="sec sec--about" id="about">
     <header class="sec-hero">
-      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Story</span>
-      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
-        <p class="sec-hero__eyebrow" data-anim="up">Our story</p>
         <h2 class="script-title" data-anim="up">About Us</h2>
         
       </div>
@@ -373,10 +371,7 @@ PIN = "18.6108531,121.0857476"  # JacqueNgel pin on Google Maps
 PLACE_CID = "17739842546133205343"  # Google Maps place id (cid) for JacqueNgel
 rewards = """    <section class="sec sec--rewards" id="rewards">
     <header class="sec-hero">
-      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Rewards</span>
-      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
-        <p class="sec-hero__eyebrow" data-anim="up">Loyalty card</p>
         <h2 class="script-title" data-anim="up">JacqueNgel Rewards</h2>
         <p class="sec-hero__sub" data-anim="up">Every order brings you closer to your next treat. Collect points with your Rewards Value Card and use them like cash on your next visit.</p>
       </div>
@@ -422,10 +417,7 @@ rewards = """    <section class="sec sec--rewards" id="rewards">
 
 contact = f"""    <section class="sec sec--contact" id="contact">
     <header class="sec-hero">
-      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Visit</span>
-      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
-        <p class="sec-hero__eyebrow" data-anim="up">Find us</p>
         <h2 class="script-title" data-anim="up">Visit Us</h2>
         <p class="sec-hero__sub" data-anim="up">Drop by for a drink or a meal, or message us on Facebook.</p>
       </div>
