@@ -241,24 +241,40 @@ def render_card(name, desc, photo, prices):
             </li>"""
 
 
+# Five groups for the menu (chip label, heading, categories in order).
+GROUPS = [
+    ("coffee", "Coffee", "Iced Coffee", ["classic"]),
+    ("milk-tea", "Milk Tea", "Milk Tea &amp; Fruit Milk", ["milk-tea-latte", "fruit-milk"]),
+    ("tea-soda", "Tea &amp; Soda", "Iced Tea &amp; Soda", ["iced-tea", "fruit-soda"]),
+    ("meals", "Meals", "Meals &amp; Snacks", ["main-dish", "nachos", "french-fries"]),
+    ("sweets", "Sweets", "Sweets &amp; Pasta", ["cookies", "cupcakes", "per-serving"]),
+]
+
+
 def render_menu():
     cats = {sid: (title, items) for col in (MENU_LEFT, MENU_RIGHT) for sid, title, items in col}
-    order = [sid for sid, *_ in FEATURED if sid in cats] + [sid for sid in cats if sid not in [f[0] for f in FEATURED]]
+    assert sorted(c for g in GROUPS for c in g[3]) == sorted(cats)
     out = []
-    for sid in order:
-        title, items = cats[sid]
-        thumb = next((f[2] for f in FEATURED if f[0] == sid), None)
-        lo = min(p for it in items for _, p in it[3])
-        cards = "\n".join(render_card(*it) for it in items)
-        out.append(f"""      <section class="mcat" id="{sid}">
-        <header class="mcat__head">
-          {f'<img class="mcat__thumb" src="assets/{thumb}" alt="" loading="lazy">' if thumb else ''}
-          <h3 class="script-title">{e(title)}</h3>
-          <span class="mcat__meta">{len(items)} item{"s" if len(items) != 1 else ""} &middot; from &#8369;{lo}</span>
-        </header>
-        <ul class="mcat__grid">
+    for gid, _chip, heading, sids in GROUPS:
+        items_all = [it for sid in sids for it in cats[sid][1]]
+        lo = min(p for it in items_all for _, p in it[3])
+        n = len(items_all)
+        subs = []
+        for sid in sids:
+            title, items = cats[sid]
+            cards = "\n".join(render_card(*it) for it in items)
+            label = "" if len(sids) == 1 else f'\n          <h4 class="mcat__sub">{e(title)}</h4>'
+            subs.append(f"""        <div class="mcat__part" id="{sid}">{label}
+          <ul class="mcat__grid">
 {cards}
-        </ul>
+          </ul>
+        </div>""")
+        out.append(f"""      <section class="mcat" id="{gid}" aria-labelledby="{gid}-h">
+        <header class="mcat__head">
+          <h3 class="script-title" id="{gid}-h">{heading}</h3>
+          <span class="mcat__meta">{n} item{"s" if n != 1 else ""} &middot; from &#8369;{lo}</span>
+        </header>
+{chr(10).join(subs)}
       </section>""")
     return "\n".join(out)
 
@@ -300,9 +316,9 @@ home = f"""    <section class="scene" id="home" data-scene>
         <div class="sc-layer" aria-hidden="true">
         <img class="sc-cup sc-cup--hot" src="assets/cup-hot.webp" alt="" data-x="-15" data-y="6" data-s="1.45" data-r="-12">
         <img class="sc-cup sc-cup--iced" src="assets/cup-iced.webp" alt="" data-x="15" data-y="-4" data-s="1.5" data-r="12">
-        <img class="sc-photo sc-p1" src="assets/menu/iced-caramel-latte.jpg" alt="" data-x="-23" data-y="-20" data-s="1.7" data-r="-24">
-        <img class="sc-photo sc-p2" src="assets/menu/strawberry-milk.jpg" alt="" data-x="22" data-y="-22" data-s="1.6" data-r="22">
-        <img class="sc-photo sc-p3" src="assets/menu/nachos-overload.jpg" alt="" data-x="-25" data-y="19" data-s="1.8" data-r="18">
+        <img class="sc-photo sc-p1" src="assets/menu/iced-hazelnut-latte.jpg" alt="" data-x="-23" data-y="-20" data-s="1.7" data-r="-24">
+        <img class="sc-photo sc-p2" src="assets/menu/mango-milk.jpg" alt="" data-x="22" data-y="-22" data-s="1.6" data-r="22">
+        <img class="sc-photo sc-p3" src="assets/menu/fries-regular.jpg" alt="" data-x="-25" data-y="19" data-s="1.8" data-r="18">
         <img class="sc-photo sc-p4" src="assets/menu/fried-chicken-rice.jpg" alt="" data-x="24" data-y="20" data-s="1.7" data-r="-20">
         <img class="sc-photo sc-p5" src="assets/menu/matcha-latte.jpg" alt="" data-x="-7" data-y="-30" data-s="1.4" data-r="-10">
         <img class="sc-photo sc-p6" src="assets/menu/chocolate-cookies.jpg" alt="" data-x="8" data-y="31" data-s="1.5" data-r="14">
@@ -356,14 +372,14 @@ about = f"""    <section class="sec sec--about" id="about">
         <p>Whether you're grabbing a quick drink or staying a while, we'd love to have you. Come say hi!</p>
         <a class="btn" href="#menu">See the Menu</a>
       </div>
-      <figure class="bento__tile bento__photo" data-anim="up"><img src="assets/menu/iced-caramel-latte.jpg" alt="Iced caramel latte"><figcaption>Iced lattes</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up"><img src="assets/menu/iced-mocha-latte.jpg" alt="Iced mocha latte"><figcaption>Iced lattes</figcaption></figure>
       <div class="bento__tile bento__stat" data-anim="up" style="--d:.06s"><strong>{ITEM_COUNT}</strong><span>drinks, meals &amp; treats</span></div>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.1s"><img src="assets/menu/fried-chicken-salad.jpg" alt="Fried chicken and salad"><figcaption>Hearty meals</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.1s"><img src="assets/menu/fried-porkchop-salad.jpg" alt="Fried porkchop and salad"><figcaption>Hearty meals</figcaption></figure>
       <div class="bento__tile bento__stat bento__stat--dark" data-anim="up" style="--d:.14s"><strong>&#8369;40</strong><span>drinks from</span></div>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.18s"><img src="assets/menu/chocolate-cookies.jpg" alt="Chocolate cookies"><figcaption>Sweet treats</figcaption></figure>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.22s"><img src="assets/menu/matcha-latte.jpg" alt="Matcha latte"><figcaption>Milk tea lattes</figcaption></figure>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.26s"><img src="assets/menu/strawberry-milk.jpg" alt="Strawberry milk"><figcaption>Fruit milks</figcaption></figure>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.3s"><img src="assets/menu/lasagna.jpg" alt="Lasagna"><figcaption>Lasagna</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.18s"><img src="assets/menu/rolled-oat-cookies.jpg" alt="Rolled oat cookies"><figcaption>Sweet treats</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.22s"><img src="assets/menu/strawberry-matcha-latte.jpg" alt="Strawberry matcha latte"><figcaption>Milk tea lattes</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.26s"><img src="assets/menu/blueberry-milk.jpg" alt="Blueberry milk"><figcaption>Fruit milks</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.3s"><img src="assets/menu/banana-carrot-cupcake.jpg" alt="Banana carrot cupcake"><figcaption>Cupcakes</figcaption></figure>
     </div>
     </section>"""
 
@@ -466,9 +482,7 @@ contact = f"""    <section class="sec sec--contact" id="contact">
     </div>
     </section>"""
 
-CHIPS = "\n".join(f'        <a class="chip" href="#{sid}" data-chip="{sid}">{e(title)}</a>' for col in (MENU_LEFT, MENU_RIGHT) for sid, title, _ in col)
-ORDER = [sid for sid, *_ in FEATURED]
-CHIPS = "\n".join(sorted(CHIPS.split("\n"), key=lambda l: ORDER.index(l.split('data-chip="')[1].split('"')[0]) if l.split('data-chip="')[1].split('"')[0] in ORDER else 99))
+CHIPS = "\n".join(f'        <a class="chip" href="#{gid}" data-chip="{gid}">{chip}</a>' for gid, chip, _, _ in GROUPS)
 menu = menu.replace("{CHIPS}", CHIPS)
 body = home + "\n\n" + menu + "\n\n" + about + "\n\n" + rewards + "\n\n" + contact
 (OUT / "index.html").write_text(page("index.html", "JacqueNgel — Café in Claveria, Cagayan",

@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=0e917727ed">
+  <link rel="stylesheet" href="styles.css?v=4fa381a8c9">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
@@ -90,9 +90,9 @@
         <div class="sc-layer" aria-hidden="true">
         <img width="360" height="423" class="sc-cup sc-cup--hot" src="assets/cup-hot.webp" alt="" data-x="-15" data-y="6" data-s="1.45" data-r="-12">
         <img width="300" height="456" class="sc-cup sc-cup--iced" src="assets/cup-iced.webp" alt="" data-x="15" data-y="-4" data-s="1.5" data-r="12">
-        <img width="240" height="240" class="sc-photo sc-p1" src="assets/menu/iced-caramel-latte.jpg" alt="" data-x="-23" data-y="-20" data-s="1.7" data-r="-24">
-        <img width="240" height="240" class="sc-photo sc-p2" src="assets/menu/strawberry-milk.jpg" alt="" data-x="22" data-y="-22" data-s="1.6" data-r="22">
-        <img width="240" height="240" class="sc-photo sc-p3" src="assets/menu/nachos-overload.jpg" alt="" data-x="-25" data-y="19" data-s="1.8" data-r="18">
+        <img width="240" height="240" class="sc-photo sc-p1" src="assets/menu/iced-hazelnut-latte.jpg" alt="" data-x="-23" data-y="-20" data-s="1.7" data-r="-24">
+        <img width="240" height="240" class="sc-photo sc-p2" src="assets/menu/mango-milk.jpg" alt="" data-x="22" data-y="-22" data-s="1.6" data-r="22">
+        <img width="240" height="240" class="sc-photo sc-p3" src="assets/menu/fries-regular.jpg" alt="" data-x="-25" data-y="19" data-s="1.8" data-r="18">
         <img width="240" height="240" class="sc-photo sc-p4" src="assets/menu/fried-chicken-rice.jpg" alt="" data-x="24" data-y="20" data-s="1.7" data-r="-20">
         <img width="240" height="240" class="sc-photo sc-p5" src="assets/menu/matcha-latte.jpg" alt="" data-x="-7" data-y="-30" data-s="1.4" data-r="-10">
         <img width="240" height="240" class="sc-photo sc-p6" src="assets/menu/chocolate-cookies.jpg" alt="" data-x="8" data-y="31" data-s="1.5" data-r="14">
@@ -153,27 +153,21 @@
     </header>
     <nav class="menu-chips" aria-label="Menu sections">
       <div class="wrap menu-chips__row" data-chips>
-        <a class="chip" href="#classic" data-chip="classic">Classic</a>
-        <a class="chip" href="#milk-tea-latte" data-chip="milk-tea-latte">Milk Tea Latte</a>
-        <a class="chip" href="#fruit-milk" data-chip="fruit-milk">Fruit Milk</a>
-        <a class="chip" href="#iced-tea" data-chip="iced-tea">Iced Tea</a>
-        <a class="chip" href="#fruit-soda" data-chip="fruit-soda">Fruit Soda</a>
-        <a class="chip" href="#main-dish" data-chip="main-dish">Main Dish</a>
-        <a class="chip" href="#nachos" data-chip="nachos">Nachos</a>
-        <a class="chip" href="#french-fries" data-chip="french-fries">French Fries</a>
-        <a class="chip" href="#cookies" data-chip="cookies">Cookies</a>
-        <a class="chip" href="#cupcakes" data-chip="cupcakes">Cupcakes</a>
-        <a class="chip" href="#per-serving" data-chip="per-serving">Per Serving</a>
+        <a class="chip" href="#coffee" data-chip="coffee">Coffee</a>
+        <a class="chip" href="#milk-tea" data-chip="milk-tea">Milk Tea</a>
+        <a class="chip" href="#tea-soda" data-chip="tea-soda">Tea &amp; Soda</a>
+        <a class="chip" href="#meals" data-chip="meals">Meals</a>
+        <a class="chip" href="#sweets" data-chip="sweets">Sweets</a>
       </div>
     </nav>
     <div class="wrap menu-cats">
-      <section class="mcat" id="classic">
+      <section class="mcat" id="coffee" aria-labelledby="coffee-h">
         <header class="mcat__head">
-          <img width="240" height="240" class="mcat__thumb" src="assets/menu/iced-caramel-latte.jpg" alt="" loading="lazy">
-          <h3 class="script-title">Classic</h3>
+          <h3 class="script-title" id="coffee-h">Iced Coffee</h3>
           <span class="mcat__meta">6 items &middot; from &#8369;70</span>
         </header>
-        <ul class="mcat__grid">
+        <div class="mcat__part" id="classic">
+          <ul class="mcat__grid">
             <li class="mcard">
               <div class="mcard__img"><img width="240" height="240" src="assets/menu/iced-cafe-latte.jpg" alt="Iced Café Latte" loading="lazy"></div>
               <div class="mcard__body">
@@ -222,15 +216,17 @@
                 <div class="mcard__prices"><span class="mcard__price"><small>16 oz</small>&#8369;80</span></div>
               </div>
             </li>
-        </ul>
+          </ul>
+        </div>
       </section>
-      <section class="mcat" id="milk-tea-latte">
+      <section class="mcat" id="milk-tea" aria-labelledby="milk-tea-h">
         <header class="mcat__head">
-          <img width="240" height="240" class="mcat__thumb" src="assets/menu/thai-latte.jpg" alt="" loading="lazy">
-          <h3 class="script-title">Milk Tea Latte</h3>
-          <span class="mcat__meta">4 items &middot; from &#8369;70</span>
+          <h3 class="script-title" id="milk-tea-h">Milk Tea &amp; Fruit Milk</h3>
+          <span class="mcat__meta">7 items &middot; from &#8369;70</span>
         </header>
-        <ul class="mcat__grid">
+        <div class="mcat__part" id="milk-tea-latte">
+          <h4 class="mcat__sub">Milk Tea Latte</h4>
+          <ul class="mcat__grid">
             <li class="mcard">
               <div class="mcard__img"><img width="240" height="240" src="assets/menu/matcha-latte.jpg" alt="Matcha Latte" loading="lazy"></div>
               <div class="mcard__body">
@@ -263,15 +259,11 @@
                 <div class="mcard__prices"><span class="mcard__price"><small>16 oz</small>&#8369;80</span></div>
               </div>
             </li>
-        </ul>
-      </section>
-      <section class="mcat" id="fruit-milk">
-        <header class="mcat__head">
-          <img width="240" height="240" class="mcat__thumb" src="assets/menu/strawberry-milk.jpg" alt="" loading="lazy">
-          <h3 class="script-title">Fruit Milk</h3>
-          <span class="mcat__meta">3 items &middot; from &#8369;70</span>
-        </header>
-        <ul class="mcat__grid">
+          </ul>
+        </div>
+        <div class="mcat__part" id="fruit-milk">
+          <h4 class="mcat__sub">Fruit Milk</h4>
+          <ul class="mcat__grid">
             <li class="mcard">
               <div class="mcard__img"><img width="240" height="240" src="assets/menu/strawberry-milk.jpg" alt="Strawberry Milk" loading="lazy"></div>
               <div class="mcard__body">
@@ -296,15 +288,17 @@
                 <div class="mcard__prices"><span class="mcard__price"><small>16 oz</small>&#8369;70</span></div>
               </div>
             </li>
-        </ul>
+          </ul>
+        </div>
       </section>
-      <section class="mcat" id="iced-tea">
+      <section class="mcat" id="tea-soda" aria-labelledby="tea-soda-h">
         <header class="mcat__head">
-          <img width="240" height="240" class="mcat__thumb" src="assets/menu/classic-iced-tea.jpg" alt="" loading="lazy">
-          <h3 class="script-title">Iced Tea</h3>
-          <span class="mcat__meta">3 items &middot; from &#8369;50</span>
+          <h3 class="script-title" id="tea-soda-h">Iced Tea &amp; Soda</h3>
+          <span class="mcat__meta">6 items &middot; from &#8369;40</span>
         </header>
-        <ul class="mcat__grid">
+        <div class="mcat__part" id="iced-tea">
+          <h4 class="mcat__sub">Iced Tea</h4>
+          <ul class="mcat__grid">
             <li class="mcard">
               <div class="mcard__img"><img width="240" height="240" src="assets/menu/classic-iced-tea.jpg" alt="Classic Iced Tea" loading="lazy"></div>
               <div class="mcard__body">
@@ -329,15 +323,11 @@
                 <div class="mcard__prices"><span class="mcard__price"><small>16 oz</small>&#8369;60</span></div>
               </div>
             </li>
-        </ul>
-      </section>
-      <section class="mcat" id="fruit-soda">
-        <header class="mcat__head">
-          <img width="240" height="240" class="mcat__thumb" src="assets/menu/strawberry-soda.jpg" alt="" loading="lazy">
-          <h3 class="script-title">Fruit Soda</h3>
-          <span class="mcat__meta">3 items &middot; from &#8369;40</span>
-        </header>
-        <ul class="mcat__grid">
+          </ul>
+        </div>
+        <div class="mcat__part" id="fruit-soda">
+          <h4 class="mcat__sub">Fruit Soda</h4>
+          <ul class="mcat__grid">
             <li class="mcard">
               <div class="mcard__img"><img width="240" height="240" src="assets/menu/strawberry-soda.jpg" alt="Strawberry Soda" loading="lazy"></div>
               <div class="mcard__body">
@@ -362,15 +352,17 @@
                 <div class="mcard__prices"><span class="mcard__price"><small>8 oz</small>&#8369;40</span><span class="mcard__price"><small>16 oz</small>&#8369;70</span></div>
               </div>
             </li>
-        </ul>
+          </ul>
+        </div>
       </section>
-      <section class="mcat" id="main-dish">
+      <section class="mcat" id="meals" aria-labelledby="meals-h">
         <header class="mcat__head">
-          <img width="240" height="240" class="mcat__thumb" src="assets/menu/fried-chicken-rice.jpg" alt="" loading="lazy">
-          <h3 class="script-title">Main Dish</h3>
-          <span class="mcat__meta">4 items &middot; from &#8369;100</span>
+          <h3 class="script-title" id="meals-h">Meals &amp; Snacks</h3>
+          <span class="mcat__meta">7 items &middot; from &#8369;30</span>
         </header>
-        <ul class="mcat__grid">
+        <div class="mcat__part" id="main-dish">
+          <h4 class="mcat__sub">Main Dish</h4>
+          <ul class="mcat__grid">
             <li class="mcard">
               <div class="mcard__img"><img width="240" height="240" src="assets/menu/fried-chicken-rice.jpg" alt="Fried Chicken with Rice" loading="lazy"></div>
               <div class="mcard__body">
@@ -403,15 +395,11 @@
                 <div class="mcard__prices"><span class="mcard__price">&#8369;150</span></div>
               </div>
             </li>
-        </ul>
-      </section>
-      <section class="mcat" id="nachos">
-        <header class="mcat__head">
-          <img width="240" height="240" class="mcat__thumb" src="assets/menu/nachos-overload.jpg" alt="" loading="lazy">
-          <h3 class="script-title">Nachos</h3>
-          <span class="mcat__meta">1 item &middot; from &#8369;75</span>
-        </header>
-        <ul class="mcat__grid">
+          </ul>
+        </div>
+        <div class="mcat__part" id="nachos">
+          <h4 class="mcat__sub">Nachos</h4>
+          <ul class="mcat__grid">
             <li class="mcard">
               <div class="mcard__img"><img width="240" height="240" src="assets/menu/nachos-overload.jpg" alt="Overload" loading="lazy"></div>
               <div class="mcard__body">
@@ -420,15 +408,11 @@
                 <div class="mcard__prices"><span class="mcard__price"><small>Small</small>&#8369;75</span><span class="mcard__price"><small>Medium</small>&#8369;100</span><span class="mcard__price"><small>Large</small>&#8369;120</span></div>
               </div>
             </li>
-        </ul>
-      </section>
-      <section class="mcat" id="french-fries">
-        <header class="mcat__head">
-          <img width="240" height="240" class="mcat__thumb" src="assets/menu/fries-regular.jpg" alt="" loading="lazy">
-          <h3 class="script-title">French Fries</h3>
-          <span class="mcat__meta">2 items &middot; from &#8369;30</span>
-        </header>
-        <ul class="mcat__grid">
+          </ul>
+        </div>
+        <div class="mcat__part" id="french-fries">
+          <h4 class="mcat__sub">French Fries</h4>
+          <ul class="mcat__grid">
             <li class="mcard">
               <div class="mcard__img"><img width="240" height="240" src="assets/menu/fries-regular.jpg" alt="Regular" loading="lazy"></div>
               <div class="mcard__body">
@@ -445,15 +429,17 @@
                 <div class="mcard__prices"><span class="mcard__price"><small>Small</small>&#8369;75</span><span class="mcard__price"><small>Medium</small>&#8369;100</span><span class="mcard__price"><small>Large</small>&#8369;120</span></div>
               </div>
             </li>
-        </ul>
+          </ul>
+        </div>
       </section>
-      <section class="mcat" id="cookies">
+      <section class="mcat" id="sweets" aria-labelledby="sweets-h">
         <header class="mcat__head">
-          <img width="240" height="240" class="mcat__thumb" src="assets/menu/chocolate-cookies.jpg" alt="" loading="lazy">
-          <h3 class="script-title">Cookies</h3>
-          <span class="mcat__meta">2 items &middot; from &#8369;35</span>
+          <h3 class="script-title" id="sweets-h">Sweets &amp; Pasta</h3>
+          <span class="mcat__meta">5 items &middot; from &#8369;35</span>
         </header>
-        <ul class="mcat__grid">
+        <div class="mcat__part" id="cookies">
+          <h4 class="mcat__sub">Cookies</h4>
+          <ul class="mcat__grid">
             <li class="mcard">
               <div class="mcard__img"><img width="240" height="240" src="assets/menu/chocolate-cookies.jpg" alt="Chocolate Cookies" loading="lazy"></div>
               <div class="mcard__body">
@@ -470,15 +456,11 @@
                 <div class="mcard__prices"><span class="mcard__price">&#8369;40</span></div>
               </div>
             </li>
-        </ul>
-      </section>
-      <section class="mcat" id="cupcakes">
-        <header class="mcat__head">
-          <img width="240" height="240" class="mcat__thumb" src="assets/menu/banana-carrot-cupcake.jpg" alt="" loading="lazy">
-          <h3 class="script-title">Cupcakes</h3>
-          <span class="mcat__meta">1 item &middot; from &#8369;40</span>
-        </header>
-        <ul class="mcat__grid">
+          </ul>
+        </div>
+        <div class="mcat__part" id="cupcakes">
+          <h4 class="mcat__sub">Cupcakes</h4>
+          <ul class="mcat__grid">
             <li class="mcard">
               <div class="mcard__img"><img width="240" height="240" src="assets/menu/banana-carrot-cupcake.jpg" alt="Banana Carrot Cupcake" loading="lazy"></div>
               <div class="mcard__body">
@@ -487,15 +469,11 @@
                 <div class="mcard__prices"><span class="mcard__price">&#8369;40</span></div>
               </div>
             </li>
-        </ul>
-      </section>
-      <section class="mcat" id="per-serving">
-        <header class="mcat__head">
-          <img width="240" height="240" class="mcat__thumb" src="assets/menu/lasagna.jpg" alt="" loading="lazy">
-          <h3 class="script-title">Per Serving</h3>
-          <span class="mcat__meta">2 items &middot; from &#8369;60</span>
-        </header>
-        <ul class="mcat__grid">
+          </ul>
+        </div>
+        <div class="mcat__part" id="per-serving">
+          <h4 class="mcat__sub">Per Serving</h4>
+          <ul class="mcat__grid">
             <li class="mcard">
               <div class="mcard__img"><img width="240" height="240" src="assets/menu/bread-pudding.jpg" alt="Bread Pudding" loading="lazy"></div>
               <div class="mcard__body">
@@ -512,7 +490,8 @@
                 <div class="mcard__prices"><span class="mcard__price">&#8369;150</span></div>
               </div>
             </li>
-        </ul>
+          </ul>
+        </div>
       </section>
     </div>
     </section>
@@ -531,14 +510,14 @@
         <p>Whether you're grabbing a quick drink or staying a while, we'd love to have you. Come say hi!</p>
         <a class="btn" href="#menu">See the Menu</a>
       </div>
-      <figure class="bento__tile bento__photo" data-anim="up"><img width="240" height="240" src="assets/menu/iced-caramel-latte.jpg" alt="Iced caramel latte"><figcaption>Iced lattes</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up"><img width="240" height="240" src="assets/menu/iced-mocha-latte.jpg" alt="Iced mocha latte"><figcaption>Iced lattes</figcaption></figure>
       <div class="bento__tile bento__stat" data-anim="up" style="--d:.06s"><strong>31</strong><span>drinks, meals &amp; treats</span></div>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.1s"><img width="240" height="240" src="assets/menu/fried-chicken-salad.jpg" alt="Fried chicken and salad"><figcaption>Hearty meals</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.1s"><img width="240" height="240" src="assets/menu/fried-porkchop-salad.jpg" alt="Fried porkchop and salad"><figcaption>Hearty meals</figcaption></figure>
       <div class="bento__tile bento__stat bento__stat--dark" data-anim="up" style="--d:.14s"><strong>&#8369;40</strong><span>drinks from</span></div>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.18s"><img width="240" height="240" src="assets/menu/chocolate-cookies.jpg" alt="Chocolate cookies"><figcaption>Sweet treats</figcaption></figure>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.22s"><img width="240" height="240" src="assets/menu/matcha-latte.jpg" alt="Matcha latte"><figcaption>Milk tea lattes</figcaption></figure>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.26s"><img width="240" height="240" src="assets/menu/strawberry-milk.jpg" alt="Strawberry milk"><figcaption>Fruit milks</figcaption></figure>
-      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.3s"><img width="240" height="240" src="assets/menu/lasagna.jpg" alt="Lasagna"><figcaption>Lasagna</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.18s"><img width="240" height="240" src="assets/menu/rolled-oat-cookies.jpg" alt="Rolled oat cookies"><figcaption>Sweet treats</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.22s"><img width="240" height="240" src="assets/menu/strawberry-matcha-latte.jpg" alt="Strawberry matcha latte"><figcaption>Milk tea lattes</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.26s"><img width="240" height="240" src="assets/menu/blueberry-milk.jpg" alt="Blueberry milk"><figcaption>Fruit milks</figcaption></figure>
+      <figure class="bento__tile bento__photo" data-anim="up" style="--d:.3s"><img width="240" height="240" src="assets/menu/banana-carrot-cupcake.jpg" alt="Banana carrot cupcake"><figcaption>Cupcakes</figcaption></figure>
     </div>
     </section>
 
