@@ -847,3 +847,29 @@ p, .pick__name { text-wrap: pretty; }
   .values { grid-template-columns: 1fr; }
   .story__stats .bento__stat { min-height: 130px; }
 }
+
+/* About: family portrait in the name card */
+.story__name { justify-content: flex-start; padding: 2rem 1.4rem 0; }
+.story__name .story__tag { border-top: 0; padding-top: 0; margin-bottom: .4rem; }
+.story__portrait { position: relative; margin: auto 0 0; width: min(100%, 330px); }
+.story__portrait::before {
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: 0; height: 78%;
+  border-radius: 50% 50% 0 0; background: radial-gradient(circle at 50% 40%, rgba(243,209,156,.55), rgba(233,185,141,.15) 70%);
+}
+.story__portrait img { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 24px rgba(0,0,0,.35)); }
+.story__portrait figcaption {
+  position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); white-space: nowrap;
+  padding: .45rem 1rem; border-radius: 999px; background: var(--gold); color: var(--strip);
+  font-weight: 700; font-size: .9rem; box-shadow: 0 6px 16px rgba(0,0,0,.3);
+}
+@media (max-width: 900px) { .story__portrait { width: min(80%, 300px); } }
+/* Portrait sits in an arch so the photo's cut edges line up with the frame */
+.story__portrait { width: min(100%, 300px); margin: auto 0 1.4rem; aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: 999px 999px 22px 22px; background: radial-gradient(circle at 50% 35%, #f3d19c, #e9b98d 60%, #c98d5e);
+  box-shadow: 0 0 0 4px rgba(243,209,156,.35), 0 18px 40px rgba(0,0,0,.4); }
+.story__portrait::before { display: none; }
+.story__portrait img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; filter: none; }
+.story__portrait figcaption { bottom: .9rem; }
+@media (max-width: 900px) { .story__portrait { width: min(78%, 280px); } }
+.story__portrait { aspect-ratio: 640 / 1080; width: min(100%, 290px); }
+@media (max-width: 900px) { .story__portrait { width: min(74%, 270px); } }

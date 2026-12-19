@@ -361,10 +361,12 @@ about = f"""    <section class="sec sec--about" id="about">
         <p class="story__sign">Jacqueline &amp; Angelo</p>
       </article>
       <aside class="story__name" data-anim="up" style="--d:.08s" aria-label="Where our name comes from">
-        <img src="assets/logo.webp" alt="" width="120" height="120" loading="lazy">
         <p class="story__parts"><span><b>Jacque</b><small>Jacqueline</small></span><i aria-hidden="true">+</i><span><b>Ngel</b><small>Angelo</small></span></p>
-        <p class="story__namenote">Our name is our story: two names, one home, and a door that&rsquo;s always open.</p>
         <p class="story__tag">Come as a customer,<br>stay as family.</p>
+        <figure class="story__portrait">
+          <img src="assets/family-portrait.webp" alt="A smiling member of the JacqueNgel family" width="640" height="990" loading="lazy">
+          <figcaption>Welcome to our home</figcaption>
+        </figure>
       </aside>
     </div>
     <ul class="wrap values" role="list">
