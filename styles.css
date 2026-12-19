@@ -266,7 +266,7 @@ a { color: inherit; }
 /* ---------- Home: pinned parallax scene ---------- */
 .scene { position: relative; height: 110vh; }
 .scene__sticky {
-  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  position: sticky; top: var(--hh, 84px); height: calc(100vh - var(--hh, 84px)); height: calc(100svh - var(--hh, 84px)); overflow: hidden;
   display: grid; place-items: center; text-align: center; isolation: isolate;
 }
 .scene [data-x] { will-change: transform; }
@@ -563,7 +563,11 @@ img { max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .btn, .vcard, .steps li, .item, .chip, .flip__inner { transition-duration: .15s !important; }
-  .btn:hover, .vcard:hover, .steps li:hover, .item:hover { transform: none; }
+  .btn:hover, .vcard:hover, .steps li:hover, .item:hover, .mcard:hover { transform: none; }
+  .scene { height: auto; }
+  .scene__sticky { position: relative; top: 0; min-height: calc(100svh - var(--hh, 84px)); height: auto; padding: 2rem 0; }
+  .mcard__img img, .bento__photo img, .pick__img img { transition: none; }
+  html { scroll-behavior: auto; }
 }
 
 /* Hero fits one screen with its quick facts */
@@ -694,3 +698,8 @@ img { max-width: 100%; height: auto; }
   .bento__story { grid-row: auto; }
   .bento__tile { height: 170px; }
 }
+
+/* Harden: long text never overflows cards; copy fallback is selectable */
+.mcard__body, .pick a, .vcard > span { min-width: 0; overflow-wrap: anywhere; }
+.visit__copy.is-fallback [data-copy-label] { user-select: all; font-weight: 700; }
+.nav-toggle { font-size: 1.5rem; line-height: 1; }

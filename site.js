@@ -1,30 +1,22 @@
 // Mobile nav toggle
 const toggle = document.querySelector('.nav-toggle');
 const nav = document.querySelector('.nav');
+const setNav = (open, focusToggle) => {
+  nav.classList.toggle('is-open', open);
+  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  toggle.innerHTML = open ? '&times;' : '&#9776;';
+  if (focusToggle) toggle.focus();
+};
 if (toggle && nav) {
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', open);
+  toggle.addEventListener('click', () => setNav(!nav.classList.contains('is-open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) setNav(false, true);
+  });
+  document.addEventListener('click', (e) => {
+    if (nav.classList.contains('is-open') && !nav.contains(e.target) && !toggle.contains(e.target)) setNav(false);
   });
 }
-
-
-// Featured Menu carousel arrows
-document.querySelectorAll('.carousel').forEach(carousel => {
-  const track = carousel.querySelector('.carousel__track');
-  const prev = carousel.querySelector('.carousel__btn--prev');
-  const next = carousel.querySelector('.carousel__btn--next');
-  const step = () => track.clientWidth * 0.85;
-  const update = () => {
-    prev.disabled = track.scrollLeft <= 4;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-  };
-  prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
-  next.addEventListener('click', () => track.scrollBy({ left: step() }));
-  track.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-});
 
 
 // ---------- Pinned parallax scene & motion ----------
@@ -40,7 +32,7 @@ document.querySelectorAll('.carousel').forEach(carousel => {
 
   const render = () => {
     queued = false;
-    if (scene) {
+    if (scene && !calm) {
       const r = scene.getBoundingClientRect();
       const run = Math.max(r.height - window.innerHeight, window.innerHeight * 0.7);
       const p = ease(Math.min(1, Math.max(0, -r.top / run)));
@@ -85,17 +77,6 @@ document.querySelectorAll('.carousel').forEach(carousel => {
     document.querySelectorAll('[data-anim]').forEach((el) => el.classList.add('is-in'));
   }
 
-  // Featured tiles tilt toward the pointer
-  if (finePointer && !calm) {
-    document.querySelectorAll('.carousel__track li a').forEach((a) => {
-      a.addEventListener('mousemove', (e) => {
-        const b = a.getBoundingClientRect();
-        const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-        a.style.transform = `perspective(700px) rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 12).toFixed(2)}deg) translateY(-6px)`;
-      });
-      a.addEventListener('mouseleave', () => { a.style.transform = ''; });
-    });
-  }
 })();
 
 
@@ -110,12 +91,11 @@ document.querySelectorAll('.carousel').forEach(carousel => {
   const drift = [...document.querySelectorAll('[data-py], [data-px]')];
   const nav = document.querySelector('.nav');
   const toggle = document.querySelector('.nav-toggle');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let queued = false, lastChip = null;
 
   // Close the phone menu after picking a section
-  links.forEach((a) => a.addEventListener('click', () => {
-    nav?.classList.remove('is-open'); toggle?.setAttribute('aria-expanded', 'false');
-  }));
+  links.forEach((a) => a.addEventListener('click', () => { if (nav && toggle) setNav(false); }));
 
   const render = () => {
     queued = false;
@@ -131,16 +111,17 @@ document.querySelectorAll('.carousel').forEach(carousel => {
 
     // Which menu category is in view
     let cat = null;
-    for (const s of cats) if (s.getBoundingClientRect().top <= 180) cat = s.id;
+    const line = (header?.offsetHeight || 84) + 64 + vh * 0.2;
+    for (const s of cats) if (s.getBoundingClientRect().top <= line) cat = s.id;
     if (cat !== lastChip) {
       lastChip = cat;
       chips.forEach((c) => c.classList.toggle('is-active', c.dataset.chip === cat));
       const on = chips.find((c) => c.dataset.chip === cat);
-      if (on) on.parentElement.scrollTo({ left: on.offsetLeft - 24, behavior: 'smooth' });
+      if (on) on.parentElement.scrollTo({ left: on.offsetLeft - 24, behavior: calm ? 'auto' : 'smooth' });
     }
 
     // Elements that drift with scroll relative to their place on screen
-    for (const el of drift) {
+    if (!calm) for (const el of drift) {
       const r = el.parentElement.getBoundingClientRect();
       const off = (r.top + r.height / 2) - vh / 2;
       const py = parseFloat(el.dataset.py) || 0, px = parseFloat(el.dataset.px) || 0;
@@ -162,13 +143,19 @@ document.querySelectorAll('.carousel').forEach(carousel => {
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', async () => {
     const label = btn.querySelector('[data-copy-label]');
+    if (btn.classList.contains('is-fallback')) { // second tap: back to normal
+      btn.classList.remove('is-fallback'); label.textContent = 'Copy address'; return;
+    }
     try {
       await navigator.clipboard.writeText(btn.dataset.copy);
       btn.classList.add('is-done'); label.textContent = 'Address copied!';
+      setTimeout(() => { btn.classList.remove('is-done'); label.textContent = 'Copy address'; }, 2500);
     } catch {
-      label.textContent = btn.dataset.copy;
+      // Clipboard blocked: show the address selected so it can be copied by hand.
+      btn.classList.add('is-fallback'); label.textContent = btn.dataset.copy;
+      const range = document.createRange(); range.selectNodeContents(label);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
     }
-    setTimeout(() => { btn.classList.remove('is-done'); label.textContent = 'Copy address'; }, 2500);
   });
 });
 
@@ -224,7 +211,15 @@ document.querySelectorAll('[data-directions]').forEach((link) => {
 // Flip the sample rewards card: tap shows the back, tap again shows the front.
 document.querySelectorAll('[data-flip]').forEach((card) => {
   let tapped = false;
-  card.addEventListener('click', () => { tapped = true; card.classList.toggle('is-flipped'); });
+  const front = 'Sample rewards card, front: Rewards Value Card. Flip to see the back.';
+  const back = 'Sample rewards card, back: menu QR code, earning rules and a sample barcode. Flip to see the front.';
+  const sync = () => {
+    const flipped = card.classList.contains('is-flipped');
+    card.setAttribute('aria-pressed', flipped);
+    card.setAttribute('aria-label', flipped ? back : front);
+  };
+  sync();
+  card.addEventListener('click', () => { tapped = true; card.classList.toggle('is-flipped'); sync(); });
   // A one-time hint flip when first seen, skipped once the visitor taps.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const io = new IntersectionObserver(([en]) => {
