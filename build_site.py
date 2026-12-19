@@ -442,3 +442,43 @@ body = home + "\n\n" + menu + "\n\n" + about + "\n\n" + rewards + "\n\n" + conta
 (OUT / "index.html").write_text(page("index.html", "JacqueNgel — Café in Claveria, Cagayan",
     "JacqueNgel café in Claveria, Cagayan: iced coffee, milk tea lattes, fruit drinks, meals and treats. See the menu and find us.", body), encoding="utf-8")
 print("wrote index.html")
+
+# Share links with their own preview picture. Facebook and Messenger ignore
+# "#rewards" in a link, so /rewards etc. carry their own title and image,
+# then send visitors on to that section of the page.
+SHARE = {
+    "menu": ("Our Menu — JacqueNgel", "Iced lattes, milk tea, fruit sodas, hearty meals and sweet treats at JacqueNgel in Claveria, Cagayan."),
+    "about": ("About JacqueNgel — Café in Claveria, Cagayan", "A cozy neighborhood café on Rodriguez St., Centro 6, Claveria, Cagayan for cold lattes and hearty meals."),
+    "rewards": ("JacqueNgel Rewards — Earn points on every order", "Earn 1 point for every ₱100 you spend. Each point is ₱1 off your next order. Get your card at the counter."),
+    "contact": ("Visit JacqueNgel — Rodriguez St., Claveria, Cagayan", "Find JacqueNgel on Rodriguez St., Centro 6, Claveria, Cagayan. Get directions or message us on Facebook."),
+}
+for sid, (t, d) in SHARE.items():
+    (OUT / f"{sid}.html").write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(t)}</title>
+  <meta name="description" content="{e(d)}">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{SITE}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JacqueNgel">
+  <meta property="og:title" content="{e(t)}">
+  <meta property="og:description" content="{e(d)}">
+  <meta property="og:url" content="{SITE}/{sid}">
+  <meta property="og:image" content="{SITE}/assets/share/{sid}.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_PH">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#311402">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <script>location.replace('/#{sid}')</script>
+</head>
+<body style="background:#311402;color:#fff;font-family:sans-serif;text-align:center;padding:3rem">
+  <p><a href="/#{sid}" style="color:#f3d19c">Continue to {e(t)}</a></p>
+</body>
+</html>
+""", encoding="utf-8")
+print("wrote share pages:", ", ".join(SHARE))
