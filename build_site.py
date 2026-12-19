@@ -343,6 +343,8 @@ menu = f"""    <section class="sec sec--menu" id="menu">
 
 about = f"""    <section class="sec sec--about" id="about">
     <header class="sec-hero">
+      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Story</span>
+      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
         <h2 class="script-title" data-anim="up">About Us</h2>
         
@@ -363,6 +365,8 @@ PIN = "18.6108531,121.0857476"  # JacqueNgel pin on Google Maps
 PLACE_CID = "17739842546133205343"  # Google Maps place id (cid) for JacqueNgel
 rewards = """    <section class="sec sec--rewards" id="rewards">
     <header class="sec-hero">
+      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Rewards</span>
+      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
         <h2 class="script-title" data-anim="up">JacqueNgel Rewards</h2>
         <p class="sec-hero__sub" data-anim="up">Every order brings you closer to your next treat. Collect points with your Rewards Value Card and use them like cash on your next visit.</p>
@@ -410,6 +414,8 @@ rewards = """    <section class="sec sec--rewards" id="rewards">
 
 contact = f"""    <section class="sec sec--contact" id="contact">
     <header class="sec-hero">
+      <span class="sec-hero__word" aria-hidden="true" data-px="-0.25">Visit</span>
+      <img class="sec-hero__stain" src="assets/stains.webp" alt="" aria-hidden="true" data-py="0.18">
       <div class="wrap">
         <h2 class="script-title" data-anim="up">Visit Us</h2>
         <p class="sec-hero__sub" data-anim="up">Drop by for a drink or a meal, or message us on Messenger.</p>

@@ -32,9 +32,9 @@ if (toggle && nav) {
 
   const render = () => {
     queued = false;
-    if (scene && !calm) {
+    if (scene) {
       const r = scene.getBoundingClientRect();
-      const run = Math.max(r.height - window.innerHeight, window.innerHeight * 0.7);
+      const run = Math.max(1, r.height - window.innerHeight);
       const p = ease(Math.min(1, Math.max(0, -r.top / run)));
       tx += (mx - tx) * 0.08; ty += (my - ty) * 0.08;
       for (const el of movers) {
@@ -121,7 +121,7 @@ if (toggle && nav) {
     }
 
     // Elements that drift with scroll relative to their place on screen
-    if (!calm) for (const el of drift) {
+    for (const el of drift) {
       const r = el.parentElement.getBoundingClientRect();
       const off = (r.top + r.height / 2) - vh / 2;
       const py = parseFloat(el.dataset.py) || 0, px = parseFloat(el.dataset.px) || 0;

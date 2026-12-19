@@ -783,3 +783,14 @@ p, .pick__name { text-wrap: pretty; }
   .scene__sticky { height: auto; padding: 2.2rem 0 2.4rem; }
 }
 @media (max-width: 760px) { .scene__sticky { min-height: 0 !important; display: block; } .scene__title { margin: 0 auto; } }
+
+/* Parallax back for everyone (owner's choice): pinned opening, drifting section words */
+.scene { height: 140vh; min-height: 0; }
+.scene__sticky { position: sticky; top: var(--hh, 84px); height: calc(100svh - var(--hh, 84px)); min-height: 0 !important; padding: 0; display: grid; place-items: center; }
+.hero__scroll { display: block; }
+@media (max-width: 760px) {
+  .scene { height: 130vh; }
+  .scene__sticky { display: grid; padding: 0; height: calc(100svh - var(--hh, 68px)); }
+  .sc-photo { display: block; }
+  .sc-p5, .sc-p6 { display: none; }
+}
